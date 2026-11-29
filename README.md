@@ -1,5 +1,11 @@
 # Antivenom
 
+[On The Reception of the Study of Pseudo-Profound Bullshit](https://standardgalactic.github.io/antivenom/rhetoric/unwarranted-disbelief.pdf)
+
+Definitions, Elementary Results, and an Empirical Programme for the Measurement of Unwarranted Disbelief
+
+* [The Flawed Science of Bullshit Detection](https://standardgalactic.github.io/antivenom/rhetoric/unwarranted-disbelief-oscilloscope.html)
+
 [Moral Coherence and the Boundary of the Moral Community](https://standardgalactic.github.io/antivenom/ethics/moral-coherence.pdf)
 
 * [Why Animal Ethics Fail Mathematical Logic](https://standardgalactic.github.io/antivenom/ethics/)                                                                 
