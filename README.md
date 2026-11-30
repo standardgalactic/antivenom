@@ -1,5 +1,9 @@
 # Antivenom
 
+[Manufactured Leisure and the Neglect of the Living World](https://standardgalactic.github.io/antivenom/rhetoric/manufactured-leisure.pdf)
+
+* [The Price of Getting Away](https://standardgalactic.github.io/antivenom/rhetoric/manufactured-leisure-oscilloscope.html)
+
 [On The Reception of the Study of Pseudo-Profound Bullshit](https://standardgalactic.github.io/antivenom/rhetoric/unwarranted-disbelief.pdf)
 
 Definitions, Elementary Results, and an Empirical Programme for the Measurement of Unwarranted Disbelief
