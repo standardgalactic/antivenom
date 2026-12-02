@@ -1,5 +1,9 @@
 # Antivenom
 
+[The Combinatorial Impossibility of Universal Self-Promotion](https://standardgalactic.github.io/antivenom/economics/universal-self-promotion.pdf)
+
+* [Why the Creator Economy Is Mathematically Impossible](https://standardgalactic.github.io/antivenom/economics/universal-self-promotion-oscilloscope.html)
+
 [Manufactured Leisure and the Neglect of the Living World](https://standardgalactic.github.io/antivenom/rhetoric/manufactured-leisure.pdf)
 
 * [The Price of Getting Away](https://standardgalactic.github.io/antivenom/rhetoric/manufactured-leisure-oscilloscope.html)

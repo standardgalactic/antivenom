@@ -1,16 +1,18 @@
-# Antivenom Economics
+[The Combinatorial Impossibility of Universal Self-Promotion](https://standardgalactic.github.io/antivenom/economics/universal-self-promotion.pdf)
+
+* [Why the Creator Economy Is Mathematically Impossible](https://standardgalactic.github.io/antivenom/economics/universal-self-promotion-oscilloscope.html)
 
 [Proof Terms and Perpetual Motion](https://standardgalactic.github.io/antivenom/economics/proof_terms_and_perpetual_motion.pdf)
 
-* [The Mathematical Proof Against Perpetual Motion](https://standardgalactic.github.io/antivenom/economics/player.html?track=2) — *Audio Overview*
+* [The Mathematical Proof Against Perpetual Motion](https://standardgalactic.github.io/antivenom/economics/player.html?track=2)
 
 [Sufficient Projections](https://standardgalactic.github.io/antivenom/economics/sufficient_projections.pdf)
 
-* [Why Today's Summaries Fail Tomorrow](https://standardgalactic.github.io/antivenom/economics/player.html?track=3) — *Audio Overview*
+* [Why Today's Summaries Fail Tomorrow](https://standardgalactic.github.io/antivenom/economics/player.html?track=3)
 
 [Revenue Without Returns](https://standardgalactic.github.io/antivenom/economics/revenue_without_returns.pdf)
 
-* [How Platforms Profit From Your Failure](https://standardgalactic.github.io/antivenom/economics/player.html?track=1) — *Audio Overview*
+* [How Platforms Profit From Your Failure](https://standardgalactic.github.io/antivenom/economics/player.html?track=1)
 <!--
 ![](blank-line.png)
 
