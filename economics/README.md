@@ -1,3 +1,7 @@
+[The Abolition of Employment Without the Abolition of Work](https://standardgalactic.github.io/antivenom/economics/abolition-of-employment.pdf)
+
+* [How Algorithms Unbundled Work From Employment](https://standardgalactic.github.io/antivenom/economics/abolition-of-employment-oscilloscope.html)
+
 [The Combinatorial Impossibility of Universal Self-Promotion](https://standardgalactic.github.io/antivenom/economics/universal-self-promotion.pdf)
 
 * [Why the Creator Economy Is Mathematically Impossible](https://standardgalactic.github.io/antivenom/economics/universal-self-promotion-oscilloscope.html)
