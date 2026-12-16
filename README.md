@@ -1,5 +1,9 @@
 # Antivenom
 
+[Participatory Economies at Scale](https://standardgalactic.github.io/antivenom/economics/participatory-economies-at-scale.pdf)
+
+* [Paying People for Everyday Science](https://standardgalactic.github.io/antivenom/economics/participatory-economies-oscilloscope.html)
+
 [The Abolition of Employment Without the Abolition of Work](https://standardgalactic.github.io/antivenom/economics/abolition-of-employment.pdf)
 
 * [How Algorithms Unbundled Work From Employment](https://standardgalactic.github.io/antivenom/economics/abolition-of-employment-oscilloscope.html)        

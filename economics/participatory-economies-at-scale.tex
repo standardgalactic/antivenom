@@ -1,0 +1,813 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,float}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usetikzlibrary{3d,calc,arrows.meta,shadings}
+\definecolor{inkblue}{RGB}{28,52,98}
+\definecolor{slate}{RGB}{96,120,160}
+\definecolor{mist}{RGB}{214,224,240}
+\newcommand{\isoslab}[6]{%
+ \pgfmathsetmacro{\aa}{3.2-2*#1}\pgfmathsetmacro{\xo}{#1}\pgfmathsetmacro{\xa}{\xo+\aa}%
+ \filldraw[fill=#5, draw=black!55, line width=0.4pt] (\xa,\xo,#2)--(\xa,\xa,#2)--(\xa,\xa,#3)--(\xa,\xo,#3)--cycle;%
+ \filldraw[fill=#6, draw=black!55, line width=0.4pt] (\xo,\xa,#2)--(\xa,\xa,#2)--(\xa,\xa,#3)--(\xo,\xa,#3)--cycle;%
+ \filldraw[fill=#4, draw=black!55, line width=0.4pt] (\xo,\xo,#3)--(\xa,\xo,#3)--(\xa,\xa,#3)--(\xo,\xa,#3)--cycle;%
+}
+
+\setstretch{1.12}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.2em}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+
+\title{Participatory Economies at Scale}
+\author{Flyxion\\Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+Scientific knowledge is ordinarily produced by a small professional population and delivered to everyone else as a finished commodity, while the largest present economic claim on public attention is the extraction of engagement. A participatory epistemic economy is an arrangement in which a large share of the population is compensated, above an unconditional floor of provision, for producing, verifying, organizing and acquiring reliable knowledge about the material conditions of its own existence. The monograph develops the conditions under which such an arrangement could function. Medicine is treated as continuous infrastructure with longitudinal individual baselines and explicit limits on testing frequency, radiation and false alarm, and observation is distinguished from the diagnostic, therapeutic, economic and continuity-of-care achievements on which its benefit depends. Compensation for observation is derived from the expected reduction in uncertainty that an observation protocol yields given the existing corpus, separated from rewards for independently verified discovery and bounded by a prior set of admissible protocols. Verification is analysed as a deterrence problem under imperfect detection, with distinct treatment of honest error. Universal competence is distinguished from universal licensure, the scanning of folded and crumpled media is treated as an experimental programme with certified parameters, discarded objects are treated as infrastructurally contingent waste whose recovery generates knowledge, ordinary trades are treated as sites of genuine inquiry, and assistance is matched to the activity, including a right to computational absence. The indefinite audience of any recorded material is met by separating preservation, analysis, attribution and circulation, and extraction is analysed as adversarial compression. Contributions that restructure knowledge are measured by description-length gain subject to preservation of relevant queries. Formal results on diminishing returns to mass participation, recursive audit and proxy gaming indicate that the principal failure modes grow with scale, and they are stated without claiming to support the proposal. Tranquillity is treated as a positive objective, since the most productive society may not be the one that demands the most epistemic activity from its members.
+\end{abstract}
+
+\vspace{2.2em}
+\noindent\textbf{Keywords:} attention economy, citizen science, longitudinal medicine, value of information, verification, occupational knowledge, epistemic bounties, data commons, scaling
+
+\clearpage
+\setcounter{page}{1}
+
+\section{Distributed Scientific Participation}
+
+The prevailing arrangement for the production of scientific knowledge assigns discovery to a comparatively small population of credentialed professionals, assigns certification to institutions such as journals, regulators and professional bodies, and assigns reception to everyone else. A textbook, a clinical guideline, a nutrition label and a news summary are all finished commodities in this sense: the reader receives a conclusion whose evidential basis was assembled elsewhere and cannot realistically be inspected. The arrangement has substantial achievements to its credit, and nothing in what follows denies the value of specialized training or of institutional review. It nevertheless leaves unused a very large body of attention, manual skill and first-hand access to material conditions that no research institution can reproduce. A person who has repaired interior walls for decades has handled the behaviour of gypsum compound, moisture, adhesion and drying more often than most materials scientists will ever do, and a person who has inhabited one body for forty years has been present for every day of its physiology. Almost none of this contact is captured as evidence, and most of it is lost when the person who held it ceases to work.
+
+A society organized around distributed scientific participation would treat that contact as a resource. Its characteristic institutions would not be larger versions of the existing laboratory, university and publishing system, but arrangements by which ordinary activity could yield reliable records, by which ordinary people could acquire demonstrable competence in the sciences that bear on their own lives, and by which both could be compensated according to what they actually contribute to collective knowledge. The phrase participatory epistemic economy is used here for such an arrangement, and the arrangement can be given a working definition.
+
+\begin{definition}
+A \emph{participatory epistemic economy} is an economic arrangement in which a substantial share of the population receives compensation, over and above an unconditional provision that does not depend on participation, for producing observations, acquiring and demonstrating competence, documenting reproducible procedures, verifying the contributions of others, or organizing existing knowledge into more usable form, and in which the value assigned to each such activity is determined by its effect on the reliability and usability of a shared corpus of knowledge.
+\end{definition}
+
+Four terms in the definition require fixed meanings. An \emph{observation} is a recorded measurement or description of a material state or process, together with enough information about how it was obtained that its reliability can be assessed. A \emph{corpus} is the collection of observations, procedures, generalizations and corrections that a community holds in common and can query. A \emph{competence} is a demonstrated capacity to perform a task or to explain a body of knowledge accurately, as distinct from a record of exposure such as hours of instruction or pages read. A \emph{verification} is an independent act that raises or lowers confidence in a contribution, whether by replication, audit or comparison with other records. The definition deliberately omits any commitment to a particular payment mechanism, technology or scale, because the central question is not whether such an economy is imaginable but which design conditions determine whether it would resemble its stated purpose or merely counterfeit it.
+
+The question has become pressing because the dominant alternative has proved so effective at directing human attention. The advertising-supported platform economy compensates people, indirectly and often inadvertently, for generating controversy, novelty and compulsive engagement, and it measures its success by the retention of audiences rather than by the improvement of anything those audiences know or can do. A parallel arrangement could in principle reward the production of observations, the development of practical competence, the documentation of reproducible processes and the preservation of knowledge. Whether it would do so depends on details of measurement and incentive that earlier proposals of this general kind have often neglected, and the sections that follow treat those details as the substance of the matter.
+
+\section{From Attention Extraction to Epistemic Contribution}
+
+The phrase attention economy entered economic discussion through observations that a wealth of information creates a poverty of attention \cite{simon1971} and through the argument that attention would become the scarce good around which commercial activity organized itself \cite{goldhaber1997}. Subsequent platform practice confirmed the diagnosis in an especially literal form. Systems that sell attention to advertisers are rewarded for whatever maximizes the time and return frequency of their audiences, and creators who supply the content are rewarded in turn for whatever the system measures as engagement. The consequence is not merely that some content is frivolous. It is that the reward signal is structurally decoupled from the truth, usefulness or durability of what is produced. A false but arresting claim can outperform a true but ordinary one, and a reaction to a reaction can outperform the original observation on which both depend. Behavioural data extracted from the audience is then converted into predictive products, so that the participant is simultaneously the producer of the content, the object of its measurement and the target of its delivery \cite{zuboff2019}.
+
+One of the more curious achievements of contemporary civilization is a planetary nervous system constructed without any especially compelling purpose for its excitation. In a considerable portion of its commercial use, a great deal of ingenuity has gone into predicting which arrangement of coloured rectangles will induce a person to touch a piece of glass, and comparatively little into determining which materials in that person's dwelling are deteriorating, which physiological changes precede illness, or which recurrent expenditures of human effort could be eliminated. The objection is not to the sophistication of the apparatus, which is considerable, but to the modesty of the objective it is most often asked to serve.
+
+A participatory epistemic economy can be defined by systematic substitution of the quantities that are rewarded. Engagement is replaced by informational contribution, so that the relevant question about an observation is how much it changes what the community can reliably say rather than how long it held a viewer. Virality is replaced by reproducibility, so that an observation whose procedure can be repeated by strangers earns more than one that merely spreads. Sensational novelty is replaced by empirically useful novelty, a distinction examined in detail below. Personal branding is replaced by demonstrated competence, reaction content by corrective analysis, audience retention by knowledge preservation, continuous solicitation by voluntary participation, and commercial surveillance by consensual scientific observation. The correspondence is summarized in Table~\ref{tab:substitution}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{p{0.42\textwidth}p{0.42\textwidth}}
+\toprule
+Attention economy & Participatory epistemic economy\\
+\midrule
+Engagement & Informational contribution\\
+Virality & Reproducibility\\
+Sensational novelty & Empirically useful novelty\\
+Personal branding & Demonstrated competence\\
+Reaction content & Corrective analysis\\
+Audience retention & Knowledge preservation\\
+Continuous solicitation & Voluntary participation\\
+Commercial surveillance & Consensual scientific observation\\
+\bottomrule
+\end{tabular}
+\caption{Quantities rewarded in the attention economy and the quantities that replace them in a participatory epistemic economy.}
+\label{tab:substitution}
+\end{table}
+
+Each substitution is intended as a change in what is measured and not in what it is called. Engagement measures how long attention was held, whereas informational contribution measures how far a record changed what can reliably be said. Virality measures how widely an item travelled, whereas reproducibility measures whether a stranger who follows the procedure obtains the same result. Sensational novelty rewards departure from expectation, whereas empirically useful novelty rewards reduction of uncertainty, which can be greatest for the ordinary. Personal branding rewards the cultivation of an audience's recognition of a person, whereas demonstrated competence rewards a verifiable capacity. Reaction content depends on there being something to react to, whereas corrective analysis improves the thing reacted to. Audience retention is valuable only while the audience stays, whereas preserved knowledge outlives it. Continuous solicitation reduces a person's control over participation, which voluntary participation restores, and commercial surveillance and consensual scientific observation differ in who authorizes the observation and who may use its results.
+
+The substitution is not guaranteed by renaming. Any reward signal that can be measured will be optimized by the people it rewards, and a measured proxy for knowledge production will be optimized in ways that diverge from knowledge production once the proxy becomes a target. This regularity has been stated in several forms, among them the observation that a social indicator used for decision making becomes subject to corruption pressures that distort the process it was meant to monitor \cite{campbell1979} and the observation that a measure which becomes a target ceases to be a good measure \cite{strathern1997}. The practical consequence for the present proposal is that the number of observations submitted, the number of lessons completed and the number of participants enrolled must not serve as the quantities that the system optimizes, since they would simply recreate engagement metrics under a more respectable name. The design problem is therefore less one of persuading people to participate than one of constructing a reward that tracks the thing wanted closely enough to survive being gamed. The remaining sections return to that problem repeatedly, because it recurs in every domain considered.
+
+A single design criterion organizes the remedy and recurs throughout: the cost of making a useful record should approach the cost of the activity being recorded. In the attention economy an observation that takes thirty seconds to make can require hours of editing, promotion and management of an audience before it has any value, so that the cost of the record is many times the cost of the activity. A participatory arrangement succeeds to the extent that the ratio of the two approaches one, which means that recording must be embedded in the activity, that structuring and checking must be carried by the infrastructure and not by the participant, and that any payment must be sufficient to cover the residual effort without becoming the reason for the activity. The criterion applies to food documentation, to the trades, to assisted activity and to the transition from pilots to institutions, and it supplies a measurable test: the additional time a participant spends per useful record, relative to the time the activity itself requires.
+
+\section{Medicine as Continuous Infrastructure}
+
+\subsection{The episodic character of present practice}
+
+Medicine as presently organized is substantially episodic. A person who feels unwell, or who has a scheduled examination, travels to a specialized building where measurements are taken, interpreted against population reference values, and followed by an intervention or by reassurance. The hospital is the paradigmatic form of this arrangement, and its design reflects legitimate requirements concerning sanitation, circulation of patients and staff, equipment placement and clinical supervision. The same requirements can produce corridors, surfaces, lighting and spatial sequences that are psychologically alienating, and there is evidence that features of the physical environment bear on recovery in ways that conventional design does not prioritize \cite{ulrich1984}. The cited evidence is a comparison of surgical patients assigned to rooms with different views, a modest observational result that supports the weak claim that the environment is relevant to recovery and not the superiority of any particular design. More fundamentally, the hospital is a destination to which people are transported when something has already gone wrong. Physiological deterioration is continuous, and often begins long before it produces symptoms, yet the principal institution of medicine is organized around discrete failures.
+
+The criticism is not that hospitals are dispensable. Acute trauma, surgery, obstetrics and intensive care require concentrated equipment and personnel, and no distributed arrangement would remove that requirement. The criticism is that an infrastructure concentrated on acute failure is poorly placed to observe the long approach to failure, and that the observation of that approach is where much preventable harm resides. A complementary infrastructure of continuous, low-burden observation would shift part of medicine from the interpretation of isolated measurements to the interpretation of trajectories.
+
+\subsection{Longitudinal baselines}
+
+A single measurement of a blood constituent reports the state of one person at one moment, and its clinical interpretation depends on comparison with an interval derived from a reference population. That comparison is informative only to the extent that the variation between individuals is small relative to the variation within them. For many analytes the opposite holds: each person fluctuates within a narrow personal range that is itself displaced from the population range, so that a clinically meaningful change can occur entirely inside the population interval \cite{fraser1989}. The ratio of within-person to between-person variation is conventionally called the index of individuality, and where it is low, the population interval is an insensitive instrument for detecting change in a particular person. The appropriate comparison is then the person's own history.
+
+A sufficiently extensive longitudinal record supplies that history. It establishes an individual baseline and its ordinary fluctuation, records responses to changes in diet, season, exertion and sleep, and makes gradual deviations visible that no single sample could reveal. Research programmes that have followed individuals densely over time have shown that personal profiles contain structure, including characteristic responses to infection and to metabolic challenge, that population-level interpretation obscures \cite{chen2012}. Detection of departure from a personal baseline can be formalized with sequential methods developed for industrial monitoring. For a standardized observation $z_t$ with reference shift $k$ and decision threshold $h$, the cumulative sum
+\[
+S_t = \max\bigl(0,\; S_{t-1} + z_t - k\bigr)
+\]
+accumulates small persistent deviations that would not individually exceed any alarm threshold, and signals when $S_t > h$ \cite{page1954}. The same logic applies to any sequence of repeated measurements on one person, and it explains why frequent inexpensive sampling can reveal a change that infrequent expensive sampling would miss. The method presupposes a reference shift $k$, conventionally set near half the smallest change worth detecting, and in personal monitoring the relevant shift is exactly what is unknown, so that the choice of $k$ and $h$ is itself a design problem, addressed by fixing them for each analyte from the smallest clinically meaningful change or by using adaptive variants.
+
+\subsection{Limits on observation}
+
+Continuous observation differs from indiscriminate testing, and the difference is the principal constraint on this part of the proposal. Three considerations determine an appropriate frequency for any given measurement. The first is physical risk. Ionizing imaging carries a cumulative dose, and the working assumption adopted by expert review bodies for low doses is that risk increases with dose without a threshold \cite{beir2006}, so that daily radiographic imaging of healthy people would impose an avoidable and accumulating hazard for little informational return. The second is the arithmetic of false alarms. If $m$ independent tests are each performed at significance level $\alpha$ on a person with no abnormality, the probability that at least one registers positive is
+\[
+1-(1-\alpha)^m,
+\]
+which for twenty tests at the conventional level of five percent already exceeds one half. The third is the predictive value of a positive result. For a test with sensitivity $s$ and specificity $c$ applied where the condition has prevalence $\pi$, the probability that a positive result is correct is
+\[
+\mathrm{PPV}=\frac{s\pi}{s\pi + (1-c)(1-\pi)},
+\]
+which falls steeply as prevalence falls. Screening of unselected populations therefore requires the conditions of validity long set out for population screening programmes \cite{wilson1968}, and it generates unnecessary investigation and clinical workload when applied carelessly.
+
+Personal baselines improve sensitivity to change within a person, since a result compared against the same person's previous values has a much narrower reference range than the same result compared against a population. They do not by themselves improve predictive value, which improves only to the extent that detected deviations are meaningfully associated with the condition of interest, and they do not remove the arithmetic of repeated testing. The same arithmetic governs a deviation from a personal baseline: in a person without the condition such a deviation is still a false alarm, and its predictive value depends on the prior probability that the person has the condition, which for a healthy person remains low. The gain from baselines lies in signal relative to noise and not in the prior, so that baselines alone do not solve the false-alarm problem. Sequential monitoring additionally requires calibration for autocorrelation, seasonality, measurement drift and the number of tests performed. The more frequent sampling that baselines require must therefore be restricted to measurements whose risks are negligible and whose informational value is high. Non-invasive sensing, small-volume sampling and targeted analysis are accordingly central, and the burden of a measurement class should determine how often it is offered. Table~\ref{tab:classes} sets out an ordering by burden together with the principle governing cadence for each class.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{p{0.2\textwidth}p{0.27\textwidth}p{0.4\textwidth}}
+\toprule
+Measurement class & Principal burden & Governing principle for cadence\\
+\midrule
+Passive environmental and wearable sensing & Privacy of continuous records & Collection restricted to quantities with demonstrated informational value\\
+Saliva and urine specimens & Inconvenience, handling & Frequent sampling acceptable where analytes show meaningful within-person variation\\
+Capillary blood, small volume & Minor discomfort, repeated puncture & Cadence set by analyte dynamics and by the cost of a false alarm\\
+Venous blood panels & Discomfort, larger volume, clinical workload & Targeted panels on indication or at intervals justified by trajectory\\
+Ionizing imaging & Cumulative radiation dose & On clinical indication or within evidence-based screening programmes, never as indiscriminate routine surveillance\\
+\bottomrule
+\end{tabular}
+\caption{Measurement classes ordered by burden, with the principle that should govern their frequency.}
+\label{tab:classes}
+\end{table}
+
+The objective of the arrangement is to increase useful physiological observability without converting ordinary existence into a condition of perpetual medical alarm. A population that is continuously monitored and continuously told that something may be wrong has not been served by the monitoring. The interface through which longitudinal records are reported to their owners should accordingly suppress findings below an actionable threshold, report trajectories in terms of the person's own variation, and present uncertainty plainly. These properties are design requirements of the infrastructure rather than refinements to be added once it exists.
+
+\subsection{Diagnostic and Therapeutic Accessibility}
+
+Improved observation of the body does not by itself improve its treatment, and five institutional achievements are easily conflated. Physiological observability is the capacity to detect and record the state of a body. Diagnostic competence is the capacity to interpret those records correctly. Therapeutic capacity is the existence of effective treatment together with the means to deliver it. Economic accessibility is the ability of a person to obtain treatment without ruin or dependence, and continuity of care is the maintenance of a relationship and a record across time and across providers. These are separate achievements, and improvement in one does not imply improvement in the others. A participatory arrangement could generate extraordinarily detailed physiological records while leaving the distribution of therapeutic resources unchanged. A person compensated for supplying blood samples might learn from them that a serious illness is developing and then be unable to afford the prescribed treatment, so that the system would have improved knowledge of the deterioration without improving the person's material circumstances, and might have worsened the person's position by supplying knowledge that cannot be acted upon. Continuous observation is defensible only when joined with provision of the other four, and the knowledge it produces imposes a corresponding obligation on the institutions that hold it.
+
+Rationing mechanisms for scarce appointments, such as a daily telephone lottery in which callers compete for a fixed number of slots and the record of attempts is discarded each night, show how institutions can externalize the cost of scarcity onto applicants, but improved queueing treats a symptom. A persistent queue changes who bears the cost of scarcity without changing the scarcity, and the remedies that matter are structural and aimed at capacity. Making medical education free removes a financial barrier to increasing the number of practitioners, although supply also depends on the number of clinical training places and of supervising practitioners, which tuition alone does not create, so that the funding must extend to training capacity. Building many more hospitals and clinics raises therapeutic capacity and reduces the travel and waiting by which access is at present rationed. Recording what happens inside hospitals, including interventions, observations, timings and outcomes, with the consent of patients and suitable protections for staff, would turn the largest concentration of medical activity into a continuous source of evidence. A health system that learns from its own routine operation has been described as a learning healthcare system \cite{olsen2007}, and its premise is that each recorded case improves the interpretation of later ones. Under that premise the growth of medical knowledge could accelerate as the corpus of recorded care expands, since larger records support finer comparisons, although the rate at which it would do so is an empirical question and does not follow from the premise alone. Recording on this scale also concentrates the hazards of surveillance, both of patients at their most vulnerable and of staff at work, so that the separation of preservation, analysis, attribution and circulation developed later applies with full force: records of care should be preserved and analysed for the improvement of care without being circulated or used to monitor individual workers for purposes unrelated to safety.
+
+\section{Observation as Remunerated Work}
+
+\subsection{Evidential quality of food documentation}
+
+A proposal to compensate people for documenting what they eat is easily mistaken for a proposal to pay people to photograph meals, and the mistake conceals the central design problem. A photograph of a completed dish establishes little about its ingredients, their quantities, the transformations they underwent, the temperatures reached, the losses incurred in preparation or the portion actually consumed. A documented preparation sequence establishes a great deal more: it records ingredient masses, the order and duration of operations, heating conditions, the mass before and after cooking and the fate of residues. The nutritional and practical properties of a food are not in general recoverable from its appearance or from a list of its ingredients, because the transformation history matters, a point developed at length in earlier work on conversion pathways in food systems \cite{flyxion2026conv}. Compensation that depends upon the evidential quality of an observation, rather than upon its mere existence, therefore requires some ordering of observations by what they can establish. Table~\ref{tab:ladder} gives an ordering for food documentation.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{p{0.3\textwidth}p{0.27\textwidth}p{0.27\textwidth}}
+\toprule
+Record & Establishes & Leaves undetermined\\
+\midrule
+Photograph of finished dish & That a dish of some appearance existed & Composition, quantities, preparation, consumption\\
+Ingredient list & Which materials were used & Quantities, transformations, losses\\
+Weighed ingredients with ordered preparation steps & Inputs and procedure & Thermal history, mass change, portion eaten\\
+Preceding record with times, temperatures and mass before and after cooking & Transformation history and yield & Actual consumption, composition of the product\\
+Preceding record with portions eaten and residues weighed & Quantity consumed & Analytical composition\\
+Preceding record with an assayed sample & Measured content of the analytes assayed in the sample taken & Unmeasured analytes, representativeness of the sample, bioavailability, digestibility, individual metabolic response\\
+\bottomrule
+\end{tabular}
+\caption{An ordering of food documentation by what each record establishes and what it leaves undetermined.}
+\label{tab:ladder}
+\end{table}
+
+The ordering is cumulative, and a higher rung is more costly to produce, so that an economy of observation must assign a larger reward to records that establish more. The payment structure is also an instrument for teaching: the participant learns what a reliable record consists of by discovering what is paid for.
+
+\subsection{The value of a contribution}
+
+A natural first proposal expresses the value of an observation $x$ as a product of four factors,
+\[
+V(x)=Q(x)\,N(x)\,I(x)\,R(x),
+\]
+where $Q$ denotes evidential quality, $N$ novelty relative to existing observations, $I$ informational usefulness and $R$ reproducibility or verifiability. The form is illustrative and it has defects that are instructive. A product is zero whenever any factor is zero, so that a reliable and highly useful record of an ordinary meal receives no reward merely because it is not novel. It collapses distinct properties into one number, concealing which of them is deficient and inviting optimization of whichever is cheapest to inflate. It supplies no account of why the factors should combine multiplicatively rather than otherwise. For these reasons the four properties are better retained as a multidimensional profile, and any payment rule must be derived from a more basic quantity.
+
+That quantity is the reduction in uncertainty about matters of interest that an observation protocol is expected to bring, given everything already in the corpus. A distinction between the prospective and the realized quantity is essential. Let $\Theta$ denote the unknown quantities of interest, $D$ the existing corpus, $a$ a proposed observation protocol, $X$ the random outcome of that protocol and $x$ a particular realized outcome. The prospective information gain of the protocol is the conditional mutual information
+\[
+G(a\mid D)=I(\Theta;X\mid D,a)=\mathbb{E}_{X\mid D,a}\Bigl[D_{\mathrm{KL}}\bigl(p(\theta\mid D,X,a)\,\Vert\,p(\theta\mid D)\bigr)\Bigr],
+\]
+the expected reduction in uncertainty about $\Theta$. After an outcome has been obtained, its realized gain is
+\[
+g(x\mid D,a)=D_{\mathrm{KL}}\bigl(p(\theta\mid D,x,a)\,\Vert\,p(\theta\mid D)\bigr),
+\]
+which measures how far that particular result moved the posterior. The first quantity determines whether an experiment is worth proposing and is known before the experiment is run. The second describes what a particular result did. Where observations feed decisions, the corresponding measure is the expected value of information, the expected improvement in decision outcomes attributable to learning $x$ \cite{howard1966}. Quality enters through the likelihood $p(x\mid\theta,a)$: a poorly documented observation is one whose measurement model has large noise or unknown bias, and it carries correspondingly less information. Reproducibility enters through the probability that the observation is confirmed under independent repetition, which determines how much weight the corpus can place on it. Novelty enters implicitly, because a protocol whose outcome is already nearly determined by the corpus has a small prospective gain.
+
+Paying directly for realized gain would nevertheless introduce a perverse incentive. A participant paid according to how far a result moves the posterior earns more from producing surprising results than from carefully conducting experiments whose outcomes confirm existing knowledge, and the cheapest route to a surprising result is to manufacture one. A defensible mechanism therefore separates two payments. Payment for executing an informative protocol is a function of the prospective gain $G(a\mid D)$, of verified adherence to the protocol and of documented quality, and it is independent of the outcome, so that a carefully executed experiment with a null result is paid in full. An additional reward for a discovery is paid only after independent verification, and it depends on the realized gain of the verified result and not of the submitted one. All payment rules in this monograph are approximations to ideals that cannot be computed, since the corpus cannot evaluate either quantity exactly, and the design problem is to select approximations that are monotone in the ideal, bounded to prevent runaway payments, revisable as the corpus grows, and subadditive across a participant's own submissions so that correlated records from one source are not paid as though independent.
+
+A further requirement is order invariance. Because the corpus changes as a result of the submissions being paid for, a protocol that pays the high initial gain to the first $k$ submissions and little to the $(k+1)$th gives participants an incentive to submit before the corpus fills up, and gives the institution an incentive to delay updating the corpus so as to keep paying the higher rate. The incentive disappears if payment does not depend on position in the sequence. Two arrangements achieve this. A posted schedule can be fixed when the protocol is commissioned, stating the payment and the number of submissions that will be admitted, with corpus updates published on a fixed cadence so that the institution cannot defer them. Alternatively, the joint gain of a batch, $I(\Theta;X_{1:k}\mid D,a)$, can be settled at the final state of the corpus for the question and divided among the contributing submissions equally or by a symmetric rule such as the Shapley value, which gives each submission the same share whichever arrived first.
+
+\subsection{Admissible protocols}
+
+Information gain is not sufficient to establish social value. An observation can reduce uncertainty about something that nobody has a legitimate reason to know, and highly intrusive surveillance of an individual's behaviour might yield large information gain while contributing nothing to the individual's welfare. An experiment might likewise yield considerable information about a physiological mechanism while imposing costs or risks that exceed its usefulness. Expected gain should therefore operate within a prior structure of admissibility and not determine admissibility itself. Let $u$ denote the participant's consent and circumstances, and let $\mathcal{A}(D,u)$ denote the set of protocols that are admissible given the corpus, the participant's consent and circumstances, and the applicable ethical constraints. The selection problem is
+\[
+a^{*}\in\operatorname*{arg\,max}_{a\in\mathcal{A}(D,u)}\bigl[V(a\mid D)-C(a,u)\bigr],
+\]
+where $V$ denotes expected epistemic or practical value, which includes the decision relevance of the information, and $C$ denotes the costs borne by the participant and the institution. The critical feature is that inadmissible protocols are excluded before optimization. Privacy, bodily autonomy and the right to tranquillity should not become negatively weighted terms that a sufficiently valuable observation can outweigh, since a weighted term is a price, and a price can always be met by a large enough expected gain. The constraints are boundaries of the feasible set, in the same way that a person's refusal is not a cost to be offset.
+
+\subsection{A worked case}
+
+A simple case shows the consequences. Suppose a population parameter $\mu$ has a Gaussian posterior with variance $\sigma_{n-1}^2$ after $n-1$ observations, and the next observation is a measurement of $\mu$ with Gaussian error of variance $\sigma^2$. The posterior variance becomes
+\[
+\sigma_n^2=\frac{\sigma_{n-1}^2\,\sigma^2}{\sigma_{n-1}^2+\sigma^2},
+\]
+and the prospective information gain of the $n$th observation is
+\[
+G_n=\tfrac12\ln\frac{\sigma_{n-1}^2}{\sigma_n^2}=\tfrac12\ln\!\Bigl(1+\frac{\sigma_{n-1}^2}{\sigma^2}\Bigr).
+\]
+Figure~\ref{fig:gain} shows the gain as a surface over the two quantities, and three properties follow immediately. Gain decreases as uncertainty about the parameter shrinks, so that the thousandth identical observation is worth little. Gain decreases as measurement noise grows, so that careless documentation is worth little. And gain depends on remaining uncertainty about the relevant quantity in the relevant population, so that an ordinary observation made in a population about which little is known can be worth far more than a spectacular observation about a quantity already well determined. A weighed and timed preparation of a staple dish by a participant in a region or demographic group that the corpus barely covers contributes more than another record of the same dish in a heavily sampled group. A rule built on conditional information gain thereby rewards what the influencer economy neglects, which is the repeated and careful observation of the ordinary, and it does not reproduce that economy's incentive to seek the unusual for its own sake.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.86\textwidth, height=8.2cm, view={-48}{24}, font=\footnotesize,
+ xlabel={Remaining variance $\sigma_{n-1}^2$}, ylabel={Noise variance $\sigma^2$}, zlabel={Gain (nats)},
+ xmin=0, xmax=4, ymin=0.25, ymax=2, zmin=0, zmax=1.5,
+ colormap={ink}{rgb255=(226,234,246) rgb255=(120,150,200) rgb255=(22,44,92)},
+ grid=major, grid style={black!12}, tick label style={font=\scriptsize}, label style={font=\footnotesize},
+ z buffer=sort]
+\addplot3[surf, shader=faceted, faceted color=black!22, line width=0.2pt, domain=0.05:4, domain y=0.25:2, samples=30, samples y=20] {0.5*ln(1+x/y)};
+\end{axis}
+\end{tikzpicture}
+\caption{Prospective information gain of one further measurement, $\tfrac12\ln(1+\sigma_{n-1}^2/\sigma^2)$, as a surface over remaining uncertainty and measurement noise. Gain rises with remaining uncertainty and falls with noise.}
+\label{fig:gain}
+\end{figure}
+
+\section{Verification and the Prevention of Fabrication}
+
+Any arrangement that pays for observations pays also for the fabrication of observations, and the incentive grows with the reward. The difficulty is aggravated by the fact that the cheapest forms of fabrication are often hard to distinguish from honest noise. A system that ignored the problem would be filled with plausible invented records within a short time, and a system that responded with indiscriminate suspicion would burden honest participants and discourage the participation it required. The problem can nevertheless be treated as one of deterrence, for which a simple model supplies the governing inequality.
+
+Suppose a fabricated observation earns reward $r$ if it is accepted. An audit samples a fraction $\rho$ of submissions, and an audited fabrication is identified with probability $q$, the sensitivity of the verification procedure. Detection is then effective with probability $\rho q$, and a detected fabrication imposes a penalty $s$ that includes forfeited rewards and loss of standing. Suppose also that producing a convincing fabrication costs $c_f$. The expected gain from fabricating is
+\[
+g_f=(1-\rho q)\,r-\rho q\,s-c_f,
+\]
+and fabrication is unprofitable whenever $g_f\le 0$, that is, whenever
+\[
+\rho q \;\ge\; \frac{r-c_f}{r+s}.
+\]
+The inequality makes explicit an assumption that simpler statements conceal, namely that every audited fabrication is recognized. What deters is the product $\rho q$ and not the audit rate alone, and since $\rho\le 1$, deterrence is impossible whenever $q<(r-c_f)/(r+s)$, however many submissions are audited. A weak verification procedure cannot be compensated by auditing more. The levers are accordingly the quality of the procedure, the audit rate, the penalty and the reward. Raising penalties is limited by the legitimate fear of honest error, since if ordinary measurement noise leads to occasional failure to replicate, a large penalty attached to non-replication would fall on honest participants. Lowering reward is also costly, since it reduces the incentive to produce high-quality records at all. The remaining lever, the sensitivity of verification, is where much of the institutional effort must be placed.
+
+The penalty $s$ is not exogenous in a voluntary arrangement. Because an unconditional floor of provision cannot be forfeited without defeating its purpose, the institution can impose only the loss of future compensation and standing, and cannot levy fines or imprisonment without becoming an enforcement agency. A penalty bounded by future earnings from the system is lower for a participant with little to lose, so that the deterrence inequality is hardest to satisfy for the people to whom payment matters most. The difficulty is mitigated, though not removed, because the reward $r$ is also smaller for low-value submissions, and because a holdback can be used: if a fraction $\theta$ of each payment is withheld until verification is complete, forfeiting it imposes a penalty of at least $\theta r$ on every participant in proportion to what the submission would have earned, whatever the participant's other prospects. Deterrence then rests on the audit product $\rho q$ and on small individual payments more than on severity of punishment.
+
+Several mechanisms can supply verification at acceptable cost, and they raise $q$ as well as $\rho$. Random replication by independent participants, paid at rates comparable to original observation, converts verification itself into a remunerated activity and gives it its own quality criteria. Comparison with redundant records exploits the fact that many observations in a shared domain are expected to agree, so that outliers can be audited preferentially. Where direct verification is impossible, scoring mechanisms that reward agreement with independent reports, constructed so that truthful reporting maximizes expected reward, can be employed in the manner of peer-prediction schemes \cite{miller2005}, and the use of proper scoring rules ensures that stated confidence is rewarded only to the extent that it is calibrated \cite{gneiting2007}. Peer-prediction schemes presuppose that participants hold private signals about a common latent quantity and that the scoring rule is common knowledge, and where the institution commissions protocols whose outcomes are fixed by the protocol the information structure is different, so that these schemes are better suited to subjective or free-form reports such as descriptions and classifications than to protocol-governed measurement, for which replication and consistency checks are primary. Each mechanism has known limitations, in particular vulnerability to collusion among participants, and none should be relied upon alone.
+
+Detection has a second error that must be treated separately, the false accusation. Honest participants produce inconsistent measurements, anomalous results and incomplete records. If these are systematically interpreted as evidence of fabrication, the institution will select for participants whose observations conform to existing expectations, and it will punish precisely the discoveries it was designed to encourage. The verification architecture must therefore distinguish four findings. Honest error is a mistake without intent to mislead, and it is handled by correction. Unresolved discrepancy is disagreement between records whose cause is not yet known, and it is handled by further observation, with both records retained and neither participant penalized. Methodological inadequacy is a record produced by a procedure too weak to support its claims, and it is handled by instruction and by payment conditioned on adequate execution. Demonstrated deception is inconsistency with raw artifacts, impossible timing, duplication or contradiction with independently held data, and it alone attracts the penalty $s$. Penalties that attach to the first three findings would convert verification into a conformity filter.
+
+Verification also has a bearing on the scientific record as a whole. Large fractions of published research findings in some fields have failed to reproduce when independently repeated \cite{ioannidis2005,osc2015}, and the causes include flexible analysis, selective reporting and low statistical power. A participatory arrangement that valued reproducibility explicitly, and that paid replication at parity with first observation, would address a structural defect of the existing system, in which novelty is rewarded and repetition is not \cite{merton1957}. Whether it would succeed depends on the same details of measurement and audit as the rest of the proposal, and the possibility that it would merely transfer the incentive for exaggeration to a new setting cannot be dismissed in advance.
+
+A final consideration concerns the effect of payment on motivation. Experimental and field evidence indicates that introducing monetary compensation for an activity previously undertaken from intrinsic or civic motives can reduce participation, as when small fines for late collection of children at a day-care centre increased lateness \cite{gneezy2000fine}, as when small payments for effort in a charitable collection task produced less effort than no payment, while large payments produced more \cite{gneezy2000pay}, and as when payment for blood donation was argued to reduce the supply and quality of donations \cite{titmuss1970}. A synthesis of experiments on rewards found that tangible rewards contingent on task performance tended to undermine intrinsic motivation \cite{deci1999}. The mechanism in the day-care case is that the fine replaced a moral obligation with a price. It predicts something stronger than that the form of payment matters: any introduction of a price for a previously norm-governed contribution risks converting the norm into a commodity, and the risk is greatest when the payment is small relative to the intrinsic stake. A proposal to pay for observation of the ordinary and the repeated lies precisely in the domain where intrinsic and civic motivation is doing the work, so the design must say what prevents the price from becoming the operative motive. Four features are relied upon. Payment is framed and sized as compensation for time, equipment and inconvenience, and either set high enough to be taken seriously or not offered, since small payments for effort can yield less effort than none. The unconditional floor ensures that no payment is the reason a person participates. Recognition is carried by the corpus, in that contributions are attributed within the verifying community and contributors can see their records used. And tasks are organized as collaboration among known participants and not as anonymous piece-rate work. Whether these features suffice is an empirical question that the pilots must answer, and the analysis gives no assurance in advance that a payment scheme will not erode the motive it hopes to supplement.
+
+\section{Universal Scientific and Medical Literacy}
+
+The expectation that nearly everyone should become medically competent is distinct from the expectation that everyone should become a licensed physician, and the distinction is essential to the plausibility of the proposal. Competence in anatomy, physiology, pharmacology, emergency response, epidemiology, injury assessment and the interpretation of medical evidence can be raised across a population without eliminating specialized practitioners, in the same way that widespread literacy in arithmetic did not eliminate accountants. Licensed practice implies legal responsibility, supervised training, defined scope and accountability, and nothing in the present argument would remove those features. The point is rather that the present division between professionals and patients leaves a large quantity of potential human intelligence unused. A person may spend forty years inhabiting, maintaining and observing a body while receiving remarkably little systematic education about its operation, and may be left to interpret symptoms, medication labels and clinical advice with no principled understanding of what they mean.
+
+The value of lay competence is not merely individual. Studies of the relation between expertise and public participation have shown that people without formal credentials can develop forms of specialized knowledge that bear on technical decisions, as in the case of patient communities who acquired detailed command of the clinical research process and altered trial design in consequence \cite{epstein1996}, and a framework distinguishing contributory expertise from interactional expertise has been proposed to account for such cases \cite{collins2002}. A population with broadly distributed medical competence would contain many more people able to recognize that an instruction is wrong, that an explanation is incomplete or that a symptom matches a documented pattern. It would also be better prepared to participate in the observational activities described above, since the quality of a record depends on the recorder's understanding of what matters.
+
+Compensation for acquiring competence raises a design problem that is the educational counterpart of the problem of fabricated observation. Payment for hours watched, pages read or videos uploaded rewards the appearance of study rather than its achievement, and would generate an industry of counterfeit educational participation within a short time. Compensation should depend upon demonstrated understanding, established by examinations that test application and explanation, by the production of accurate explanations that can be checked against independent sources, and by the identification of errors in educational materials, which is an activity that is both a test of competence and a service to every later reader. Supervised participation in research, in which a learner performs defined tasks under the review of a practitioner, supplies a further form of demonstration and connects education to the observational economy described earlier. The role of tacit knowledge deserves emphasis in this connection. Much of what a competent practitioner knows cannot be stated in rules and is acquired only through practice \cite{polanyi1966}, so that a curriculum that consisted wholly of reading would leave out the part of competence that matters most. Educational payment should therefore include credit for supervised practice and for the accurate documentation of that practice.
+
+The resulting economy of education would pay for being able to do and to explain, and would pay again for improving the materials from which others learn. It would not pay for attention as such, and the sharp contrast with the present arrangement, in which most educational content is produced under incentives of retention and sale, is a principal reason for pursuing it.
+
+\section{The Scientific Augmentation of Ordinary Occupations}
+
+The treatment of trades is what prevents the proposal from becoming a further hierarchy in which intellectual occupations are privileged over manual ones. A person repairing drywall confronts questions concerning adhesion of compound to paper and to substrate, migration of moisture through a wall assembly, the geometry of a surface that must appear flat under raking light, the kinetics of drying under varying humidity, the propagation of cracks from a stress concentration, the ergonomics of tools and the optimization of labour across a job. These are genuine problems of materials science and engineering, and they are solved daily by people without institutional research affiliation, using methods of trial, comparison and adjustment that differ from laboratory practice mainly in being undocumented. The same holds for plumbing, cooking, agriculture, carpentry, sanitation and the maintenance of buildings and machines. Reflection in the course of practice has long been recognized as a form of inquiry in its own right \cite{schon1983}, and the quality of craft knowledge as a source of reliable understanding has been argued at length \cite{sennett2008}.
+
+Two obstacles keep this knowledge from entering a common corpus. The first is that it is rarely recorded, because the practitioner is paid for the finished repair and not for the account of how and why it worked. The second is that it is rarely recorded in a form that permits comparison, because there is no shared vocabulary of conditions, materials and outcomes. The user-innovation literature has documented the extent to which practitioners originate improvements in tools and methods and share them informally when the cost of doing so is low \cite{vonhippel2005}, which suggests that an infrastructure lowering that cost could yield a large return. An augmented tradesperson would perform productive work while conducting small controlled comparisons, such as applying two compounds under matching conditions, recording drying times and cracking after a stated interval, and contributing the result to a technical corpus that other practitioners could query. The discovery of an unexpected material behaviour would then become an ordinary dimension of working life rather than an occupation segregated from it.
+
+Several conditions determine whether such augmentation would be beneficial. The documentation burden must be small relative to the work, since a practitioner whose hours are consumed by recording has simply acquired a second job. The instruments must be inexpensive, robust and operable by the person doing the work. The corpus must return value to contributors, in the form of better information about which methods succeed under which conditions, so that participation yields more than a payment. Finally, the augmentation must not alter the dignity or autonomy of the trade, which depends upon the practitioner's own judgement and which a regime of external measurement could erode. Earlier work on occupational suffering and the priorities of technological innovation \cite{flyxion2026occ} argued that the burdens of maintenance labour receive little attention in the direction of technical development, and the augmentation of trades can be understood as one means by which that neglect might be repaired, since the people who bear the burdens are best placed to specify them. The relation of this proposal to the larger question of how work is organized and compensated in an automated economy is considered in a companion treatment of employment and work \cite{flyxion2026abol}.
+
+\section{Material Triage and the Recovery of Latent Utility}
+
+\subsection{Waste as infrastructurally contingent}
+
+The failure that the preceding sections describe for knowledge has a material counterpart. Something is discarded because the infrastructure needed to identify, preserve and redistribute its remaining value is absent, and not because the value is exhausted. A broken television has ceased to satisfy its original function, but it remains an assembly that may contain working electronic components, structural materials, fasteners, cables, recoverable metals and parts useful for experiment or repair. Its classification as garbage reflects the economics of recovering those things under existing institutional arrangements. The point can be made exact. Let $x$ be an object, $\mathcal{I}$ an infrastructure, and $\mathcal{T}_{\mathcal{I}}(x)$ the set of transformations available to $x$ under $\mathcal{I}$, including the null transformation of leaving it as it is. The recoverable value of the object is
+\[
+V_{\mathcal{I}}(x)=\sup_{\tau\in\mathcal{T}_{\mathcal{I}}(x)}\bigl[\,U(\tau(x))-C_{\mathcal{I}}(\tau,x)\,\bigr],
+\]
+where $U$ is the utility of the recovered product and $C_{\mathcal{I}}$ is the cost of performing the transformation, including identification, transport, labour, storage and energy. An object is economically unrecoverable when every accessible pathway costs more than the utility it yields. That is a statement about the relation between the object and the infrastructure and not about the object alone. A neighbourhood reception centre changes $\mathcal{T}_{\mathcal{I}}$ by making consolidated transport available, automated component identification enlarges it further, and a searchable inventory raises $U$ by finding recipients for recovered parts. The same physical object can therefore pass from waste to resource without undergoing any physical change. The qualification is that thermodynamic degradation, contamination and hazardous materials impose real limits, and complete circularity of material is not physically achievable. The defensible thesis is the narrower one that a substantial category of present waste is infrastructurally contingent waste, a point developed for food in the earlier treatment of conversion pathways \cite{flyxion2026conv}.
+
+\subsection{Externalized logistics and neighbourhood reception}
+
+The requirement that every household in a city and its surroundings transport small quantities of discarded material to a distant disposal site is a further example of institutional labour externalized onto individuals. A municipality may operate an efficient central facility while the system as a whole remains inefficient, because the costs borne by households, namely fuel, vehicle depreciation, travel time, loading, unloading and the interruption of other activities, do not appear in the facility's accounts. If in some period $n$ household trips are made over a round-trip distance $2d$ at a cost $\kappa$ per unit distance, the household cost is $2n\kappa d$. A network of reception points at mean round-trip distance $2d_r$, feeding consolidated freight at cost $F$, costs $2n\kappa d_r+F$, and consolidation lowers the aggregate cost whenever $2n\kappa(d-d_r)>F$. The relevant optimization is accordingly the aggregate cost of moving material from the places where it stops being useful to the places where it can become useful again, and not the operating cost of the disposal site. Neighbourhood reception facilities could consolidate small flows into larger shipments carried by trucks, by rail where volumes and existing track justify it, and in specialized containers between processing sites. Whether any of these is economical in a given city depends on distances, storage costs, sorting accuracy, contamination and the actual demand for salvaged material, and they are candidate mechanisms and not universally optimal ones.
+
+The logistical sophistication of contemporary commerce is such that an inexpensive plastic object can be located in a warehouse on another continent, carried through several jurisdictions and delivered to a particular doorstep within days. Once the object breaks, the logistical intelligence of the civilization that delivered it appears to terminate at the boundary of the purchaser's property, and the individual is expected to become a materials classifier, salvage merchant, freight operator and specialist in municipal disposal regulations. The asymmetry is pronounced enough to suggest that matter has economic significance only while travelling toward a consumer.
+
+Such a facility would also remove an asymmetry between acquiring and relinquishing objects. A person can buy almost anything through retail networks, warehouses, searchable inventories, delivery services and payment systems, but once an object ceases to be useful the infrastructure for returning it to circulation is comparatively poor, and the reverse supply chain is frequently delegated to the consumer, who must judge resale value, photograph the object, advertise it, negotiate, arrange transport and learn recycling restrictions. A reception centre allows people to relinquish objects without first becoming experts in their residual value, and it opens participation to people who do not own vehicles, have physical disabilities or cannot spend hours transporting unwanted household material.
+
+\subsection{Material triage centres}
+
+A pawn shop appraises an object by its resale potential in its present configuration. A public institution of the kind proposed would appraise it by the whole range of transformations through which its utility might be recovered, and might be called a material triage centre. It would combine the functions of a pawn shop, repair workshop, recycling depot, salvage yard, public warehouse and freight consolidation terminal, and everything entering it would be scanned and assigned a recovery pathway, as in Table~\ref{tab:triage}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{p{0.38\textwidth}p{0.42\textwidth}}
+\toprule
+Classification & Recovery pathway\\
+\midrule
+Functional object & Direct redistribution or resale\\
+Repairable object & Restoration to original function\\
+Repurposable object & Adaptation to a different function\\
+Partially functional assembly & Component harvesting\\
+Structurally useful material & Reuse in fabrication or construction\\
+Recoverable raw material & Industrial reprocessing\\
+Organic material & Biological conversion\\
+Hazardous or contaminated material & Specialized treatment\\
+Unrecoverable residue & Controlled disposal\\
+\bottomrule
+\end{tabular}
+\caption{Classifications assigned at a material triage centre and the recovery pathway for each.}
+\label{tab:triage}
+\end{table}
+
+The important feature is that conventional waste management often begins by destroying distinctions that a recovery system would try to preserve. A cabinet is crushed into wood waste before anyone determines whether its hinges, drawers, panels or handles are useful, and an electronic assembly is shredded before anyone establishes whether its components still work, so that the act of disposal can destroy more utility than the original failure. Recovery should accordingly preserve utility at the highest practicable organizational level before resorting to lower-level transformations, a principle that resembles the waste hierarchies adopted in regulation \cite{eu2008}. A warehouse of thousands of distinct recovered components holds latent productive capacity that a warehouse of an equal mass of shredded material does not, because the former preserves functional distinctions and the latter preserves mainly composition. Melting a working motor recovers some of its materials while destroying the organization that makes it a motor, and reusing it preserves the material together with the manufacturing work embodied in its structure. This is a principle of relationally preservative recovery, in the sense already given for compression: the recovery preserves the relations among parts on which the function depends.
+
+\subsection{Industrial symbiosis and the integration of recovery with production}
+
+The geographical integration of recovery facilities with factories is studied under the heading of industrial ecology \cite{frosch1989} and, where firms exchange by-products, as industrial symbiosis \cite{chertow2000}. The best-known example is the cluster at Kalundborg in Denmark, which has developed since the 1970s, in which participating firms exchange surplus steam, heat, water and by-products, and recovered gypsum, for example, becomes an input to plasterboard \cite{ehrenfeld1997}. The proposal extends the principle from industrial producers to the domestic economy, so that a city becomes an interconnected material conversion system in which households are geographically distributed sources of recoverable components and not only terminal consumers. Not every factory benefits from adjacency to a recovery facility, since energy requirements, contamination risks, transport networks and economies of scale differ, and the literature on such clusters emphasizes that economically viable exchanges matter more than proximity alone. The practical implication is modest and plausible: industrial geography could be organized partly around the compatibility of material inputs and outputs, so that a metal-working plant and the facility that supplies it with scrap need not be in different places for historical reasons.
+
+\subsection{The material claim graph}
+
+The connection to the participatory epistemic economy lies in the knowledge that such facilities would generate. Every discarded appliance arriving at a reception centre could contribute to a searchable body of knowledge about component compatibility, failure mechanisms, disassembly procedures and repair techniques. A smashed television might yield reusable components and also information about how its enclosure was made, which materials were used, which components survived the damage and how efficiently the assembly can be taken apart. Table~\ref{tab:recovery} sets out the correspondence between physical and epistemic recovery.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{p{0.38\textwidth}p{0.42\textwidth}}
+\toprule
+Physical recovery & Epistemic recovery\\
+\midrule
+Functional components & Component specifications\\
+Repaired appliances & Validated repair procedures\\
+Recovered fasteners & Compatibility information\\
+Separated materials & Composition and manufacturing data\\
+Failed assemblies & Evidence of failure mechanisms\\
+Disassembly & Knowledge of construction methods\\
+Repurposed objects & Newly established conversion pathways\\
+\bottomrule
+\end{tabular}
+\caption{Physical recovery at a material triage centre and the corresponding epistemic recovery.}
+\label{tab:recovery}
+\end{table}
+
+Even an object that cannot economically be recovered can yield knowledge about why it cannot, so that the facility is a distributed site of experiment and not only a destination for unwanted material. The record of each disassembly costs little beyond the disassembly itself, since scanning is already part of intake, which meets the criterion that the cost of a useful record should approach the cost of the activity. Epistemic bounties apply naturally: for faster disassembly procedures, for the identification of interchangeable components, for new applications of discarded materials, and for demonstrations that a supposedly unrecyclable composite can be separated economically. The accumulated record would also provide empirical evidence about which manufacturers design repairable products and which produce assemblies whose residual utility is needlessly difficult to recover.
+
+Sorting and disassembly are work, and the layers of compensation described earlier apply to it. Salvage work carries physical hazards, including sharp materials, hazardous substances and heavy loads, and a system that paid people poorly to perform it would reproduce the epistemic proletariat in material form. Safety, protective equipment and tools, a floor of provision that does not depend on taking the work, and pay for competent execution that does not depend on the value of what happens to be recovered are therefore design requirements, and the work should be offered, not imposed.
+
+\section{Communities of Learning and Assisted Activity}
+
+\subsection{Performing for an audience and acting within a community}
+
+Performing an activity for an audience and performing it within a community of learning are different arrangements, although both involve the presence of others. The first is organized around attracting attention, and the activity is shaped by what an observer will find engaging. The second gives otherwise mundane activity a social and epistemic significance, and the activity is shaped by what the participants are trying to find out or to pass on. Washing dishes beside another person can become an occasion for conversation, comparison of methods, small experiments, humour and the transmission of practical knowledge. The material task is unchanged, but its experiential character is transformed, since the participant is no longer only restoring a kitchen to a usable condition but taking part in a shared activity whose significance extends beyond its immediate consequences. The anthropology of apprenticeship has long treated learning of this kind as a product of participation in a community of practice, in which newcomers acquire competence by performing real tasks alongside those who already possess it \cite{lave1991}.
+
+Much of ordinary life consists of maintenance rather than production. Cleaning, dressing, repairing, organizing, preparing food and disposing of waste are recurrent activities whose results are continually erased by subsequent use. The dishes become dirty again and the floor requires cleaning again, so that there is relatively little cumulative evidence of accomplishment. When such activities become occasions for transmitting knowledge, they acquire a second product that does accumulate. The dishes may become dirty again, but a technique for washing them more efficiently can persist, propagate and be refined by others. The activity thereby acquires an intellectual dimension without the person being required to abandon it. The same reasoning bears on the presence of other people. The presence of others is known to change the performance of tasks, an effect studied under the heading of social facilitation \cite{zajonc1965}, but that literature concerns performance and not pleasure, and four effects need to be kept apart: changes in performance, companionship, intrinsic motivation and opportunities for reciprocal learning. Companionship can make a chore pleasant by itself, and reciprocal learning adds a further reason to attempt a task in a more interesting way, since variation in technique then has a recipient. Solitary experimentation can be intrinsically rewarding, so the stronger claim is not that a person alone has no incentive to explore but that a receptive collaborator supplies an additional source of motivation.
+
+\subsection{The simulated audience}
+
+The influencer economy has learned to exploit this mechanism. A person can perform an otherwise solitary activity before a camera while anticipating an eventual audience, so that the expected social response becomes part of the present experience. The phenomenon resembles the one-sided relationships that audiences form with broadcast personalities, described in the literature on parasocial interaction \cite{horton1956}, with the roles reversed: here the performer sustains a relationship with an audience that is absent, delayed and statistical. Imagining an audience while recording oneself is not in itself evidence of disorder, although the act of recording addresses an indefinite audience whatever the person imagines, a point developed below, and it is better described as a learned adaptation to an unusual technological environment, one that people sustain with very different degrees of ease. Addressing an unresponsive lens with sustained enthusiasm for hours is a particular performative competence, and the competence is real.
+
+The difficulty arises when the economy begins to treat that competence as a prerequisite for recognition in unrelated domains. A mathematician, carpenter or experimental scientist may have little inclination to simulate interpersonal enthusiasm before a recording device, and the inability or unwillingness to do so says almost nothing about the quality of the substantive work. A platform that distributes attention according to performative skill therefore selects for the capacity to manufacture the appearance of social interaction, and not necessarily for the capacity to make that interaction worthwhile. People who have learned that being watched makes tasks enjoyable have in effect discovered a lever in human motivation, and the commercial use of that lever substitutes an imagined crowd for a real one at the cost of the exchange of knowledge that a real one would provide.
+
+The contemporary platform has also accomplished the remarkable feat of persuading people to perform, without remuneration, much of the work formerly undertaken by advertising agencies, publicists, broadcasters and market researchers. The participant is encouraged to regard this multiplication of occupational responsibilities as recreation, and a failure to attract sufficient attention is read as evidence that further labour is required. The distinction between leisure and employment becomes difficult to maintain, except in the comparatively unambiguous matter of who receives the revenue.
+
+\subsection{Assistance matched to the activity}
+
+An assistant connected to a structured body of knowledge could serve a different function. Instead of requiring a person to imagine an audience, it could supply immediate and genuine responsiveness, and connect what the person is doing to a persistent record of what others have learned. The structure meant here is a \emph{claim graph}: a set of claims about material processes, each linked to the observations that support or contradict it and to the other claims on which it depends. A claim is \emph{unresolved} when the evidence for and against it is insufficient to determine it within the tolerance that users of the corpus require. Suppose a person is preparing a meal. An assistant that can recognize the material transformation under way, for example the thermal treatment of a starch, can consult the graph, identify an unresolved claim about that transformation, and propose a small observation or inexpensive comparison that would help settle it. The person need not become a cooking presenter, compose an enthusiastic introduction, edit a recording or cultivate followers, because the epistemically significant part of the activity can be identified and preserved without converting the whole activity into a performance.
+
+The form of assistance should be selected according to circumstances. Available modes include unobtrusive recording, collaborative experimentation, technical instruction, documentation, verification of another person's record, conversation and complete silence. The governing principle is that the activity determines the appropriate mode, and not that the requirements of a publication platform determine how the activity must be performed. Dishwashing in company may call for conversation, a repair in progress may call for nothing but a timestamped record, and a person who is tired may call for silence.
+
+It would be an unfortunate irony if a principal achievement of artificial intelligence were to increase the quantity of intellectual and administrative labour required of human beings. If a fixed attention budget $T$ is divided among $n$ messages, each receives $T/n$, so that a system able to produce a thousand advertisements in the time formerly required for one has multiplied $n$ by a thousand and divided the attention available to each message by the same factor, without necessarily increasing the attention captured in total. It has not clearly liberated anyone from advertising and may have increased many times over the quantity from which everyone else must protect their attention. The productivity of the generator and the welfare of its recipients are quantities whose relationship cannot safely be assumed to be positive, and local computational productivity is not aggregate social benefit.
+
+\subsection{Triage and the economics of attention}
+
+Not every observation deserves equal notice, and its scientific value depends on the structure of existing knowledge. Remaining uncertainty is an incomplete guide to that value. A claim can be highly uncertain and almost entirely irrelevant, while another claim accepted with very high confidence may occupy a structurally indispensable position in thousands of downstream decisions, so that an observation challenging the second may be considerably more important than one resolving the first. For a claim $v$ in the graph, a profile
+\[
+\mathbf{T}(v)=\bigl(U(v),D(v),K(v),R(v),O(v)\bigr)
+\]
+records its uncertainty $U$, its downstream dependency $D$, meaning the number and weight of the claims and decisions that rest upon it, its practical consequence $K$, meaning the cost of acting on it wrongly, its corrective reach $R$, meaning the extent to which resolving it would repair other claims, and its observational opportunity $O$, meaning how rare or recoverable the chance to obtain the relevant observation is. The profile should not be reduced to a scalar. A rare opportunity to observe a material failure justifies a different mode of assistance from a persistent uncertainty that can be investigated at any convenient time, and a scalar summary would discard exactly that difference. The assistant is selecting among qualitatively different obligations and opportunities, and not ranking observations by a universal measure of importance. In the claim graph an observation is valuable when it resolves a disputed claim, supplies a missing dependency, establishes a counterexample, improves a measurement, replicates an uncertain result, or reveals that two supposedly distinct procedures are functionally equivalent.
+
+Within a class of comparable opportunities the prospective gain $G(a\mid D)$ still governs whether a proposal is worth making. If $c$ is the cost to the person of an interruption or of the additional labour of recording, in effort, disruption and loss of enjoyment, the assistant should propose a protocol only when
+\[
+\mathbb{E}\bigl[G(a\mid D)\bigr] > \lambda\,c,
+\]
+where $\lambda$ converts the cost of interruption into the units of gain and is set by the community rather than by the assistant, with a floor high enough that proposals remain infrequent. The inequality applies only to protocols already admissible for the person in the sense of the previous section. When no candidate satisfies it, the correct behaviour is to say nothing. The absence of epistemic novelty in an activity is not a failure on the part of the person performing it, and it should never be presented as such. The design goal is to minimize the additional labour required to make an ordinary activity scientifically useful, which is almost the inverse of contemporary content production, in which an observation that takes thirty seconds to make can require hours of editing, promotion and management of an audience. A system worthy of the name would reduce the cost of making a useful record toward the cost of the activity itself, and would take on the remaining labour of structuring, linking and checking.
+
+\subsection{Silence and computational absence}
+
+Silence is not equivalent to non-observation. An assistant may remain silent while continuously recording, interpreting and classifying everything a person does, so that the interface appears unobtrusive while the underlying system constitutes comprehensive surveillance. The conditions in Table~\ref{tab:modes} are materially different, and the person must be able to tell which of them holds.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{p{0.3\textwidth}p{0.5\textwidth}}
+\toprule
+Mode & Underlying operation\\
+\midrule
+Inactive & No observation or processing\\
+Ephemeral assistance & Local processing without persistent retention\\
+Private documentation & Retention under the participant's control\\
+Scientific contribution & Authorized transfer of specified evidence\\
+Collaborative participation & Reciprocal interaction with other contributors\\
+Public circulation & Availability to an indefinite audience\\
+\bottomrule
+\end{tabular}
+\caption{Modes of assistance distinguished by what the system does with information, and not by whether it speaks.}
+\label{tab:modes}
+\end{table}
+
+The mode-selection mechanism must therefore govern the acquisition, processing, retention and disclosure of information, and not merely whether the assistant interrupts. The right to silence must be accompanied by a right to computational absence: a person should be able to enter a condition in which the system is not silently interpreting behaviour, as distinct from one in which it merely refrains from commenting on it. The inactive mode should be enforceable on the person's own device and open to audit by the person.
+
+The capacity of a computational system to refrain from operating may come to require as much deliberate engineering as its capacity to operate. Under prevailing commercial incentives, inactivity is frequently read as an unrealized opportunity for engagement, personalization, recommendation or measurement, and considerable technical sophistication may therefore be needed to restore to an ordinary household appliance the behavioural properties that its non-computational predecessor possessed without effort.
+
+\subsection{The preservation of unobserved existence}
+
+A distinction must be maintained between making solitary activity socially meaningful and making solitude economically intolerable. A participatory epistemic economy must preserve the right to perform activities without recording them, explaining them, optimizing them or extracting scientific value from them, since otherwise it would reproduce the enclosure of attention that motivated it. The assistant's ability to recognize that nothing needs to be said is therefore as important as its ability to recognize a significant observation, and the default condition of the system in any activity should be quiet and, where the person so chooses, absent. The governing principle can be stated simply: ordinary life should be capable of contributing to collective intelligence without becoming subordinate to the production of content.
+
+The principle gives the proposal a psychological foundation alongside its economic and scientific ones. The objective is not only to compensate people for generating useful information, but to restore the social, exploratory and creative dimensions of activities that have become isolated, repetitive and experientially impoverished. Compensation addresses the material side of that problem, and the community of learning addresses the other side, in which a task acquires meaning because it matters to someone that it was done well and done differently.
+
+\section{Scanning Folded and Crumpled Media}
+
+\subsection{Purpose}
+
+Many information-bearing objects are stored folded, rolled, coiled or crumpled, and reading them at present requires opening them, which can destroy them. The virtual unwrapping of a charred scroll from tomographic scans has shown that text can be recovered from a rolled object without unrolling it \cite{seales2016}. The longer aim of the programme described here is \emph{origamical scanning}: the recovery of the content of a sheet or ribbon from a scan of its folded state. In the limiting cases a book could be stored sealed in a ball, or as a long ribbon coiled inside one, and be read by scanners without being opened, so that compact storage forms become practical once reading no longer requires unfolding. The programme is an experimental science that lacks one ingredient, which is ground truth. A non-destructive scan of a folded object can be tested only against knowledge of what the unfolded object contained and of how it was folded, and pairs of that kind are scarce.
+
+\subsection{The crumpled-sheet protocol}
+
+A destructive procedure supplies such pairs. A sheet of known content, whether handwritten notes or a prepared sheet carrying a calibrated pattern, is crumpled, soaked, frozen so that its configuration is fixed, sectioned into thin slices in the manner of serial tomography, and each slice is photographed. The stack of images is a high-resolution record of the folded state. Let $m$ denote the content of the sheet, $\pi$ the parameters the participant controls, such as the manner and force of crumpling, soak duration, freezing temperature and paper type, $\omega$ the uncontrolled physical variation, $\Phi$ the physical process, $C=\Phi(m,\pi,\omega)$ the resulting configuration, $S$ the sectioned stack, and $N$ a non-destructive scan of $C$ made before sectioning, for example by X-ray tomography. A reconstruction method $R$ maps $N$ to an estimate $\hat m=R(N)$ with error $\operatorname{dist}(m,\hat m)$. The tuple $(m,\pi,N,S)$ is a labelled example, and the sectioned stack supplies the ground truth against which non-destructive reconstruction is trained and tested, as Figure~\ref{fig:sectioning} illustrates.
+
+The protocol is priced as any other. Its prospective gain is the expected reduction in uncertainty about how reconstruction error depends on $\pi$, so that unexplored regions of parameter space carry high gain and well-sampled regions little, and the corpus does contain a large gap of exactly this kind. Participants may be asked to place a drop of food colouring of a stated wavelength at each corner of the sheet as fiducial marks, and to vary parameters such as the number and order of folds or the duration of soaking. A certifying device, for example a lever mechanism on the freezer, records which parameters were altered and when, so that adherence to the protocol rests on a tamper-evident log and not on self-report. Settings are assigned so that effects can be estimated, by balanced or partly randomized designs, since a participant free to choose the best-paid setting would confound parameter with participant. Different settings are paid different amounts according to prospective gain at commissioning, and afterwards each participant receives feedback on which parameters proved to have monetary or educational value, meaning which changed reconstruction error. A parameter found to matter is a candidate for an epistemic bounty, and feedback of this kind lets participants learn the structure of the problem they are contributing to.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0, font=\footnotesize, line join=round]
+% flat sheet
+\begin{scope}[shift={(0,0)}]
+ \filldraw[fill=white, draw=black!60] (0,0)--(2.2,0)--(2.7,1.5)--(0.5,1.5)--cycle;
+ \foreach \i in {1,2,3,4} \draw[slate!60, line width=0.3pt] ({0.5*\i/5*1.0+0.0},{0.3*\i}) -- ({2.2+0.5*\i/5*1.0+0.0},{0.3*\i});
+ \foreach \p/\c in {(0.1,0.07)/red!70!black,(2.12,0.07)/blue!70!black,(2.6,1.43)/green!50!black,(0.58,1.43)/orange!85!black} \fill[\c] \p circle (0.07);
+ \node[align=center] at (1.35,-0.55) {sheet of known\\content $m$};
+\end{scope}
+% arrow 1
+\draw[-{Stealth[length=2.4mm]}, inkblue, line width=0.7pt] (3.0,0.75)--(4.4,0.75);
+\node[inkblue, align=center] at (3.7,1.35) {crumple,\\soak, freeze};
+% ball
+\begin{scope}[shift={(6.0,0.75)}]
+ \shade[ball color=mist!60!slate] (0,0) circle (1.05);
+ \draw[black!45, line width=0.35pt] (-0.8,0.3) .. controls (-0.4,0.7) and (0.0,0.1) .. (0.85,0.45);
+ \draw[black!45, line width=0.35pt] (-0.7,-0.2) .. controls (-0.2,0.1) and (0.2,-0.6) .. (0.8,-0.2);
+ \draw[black!45, line width=0.35pt] (-0.35,0.9) .. controls (0.0,0.4) and (-0.6,-0.4) .. (-0.2,-0.9);
+ \draw[black!45, line width=0.35pt] (0.3,0.95) .. controls (0.7,0.5) and (0.0,-0.3) .. (0.45,-0.8);
+ \draw[black!45, line width=0.35pt] (-0.9,-0.5) .. controls (-0.5,-0.7) and (-0.1,-0.7) .. (0.1,-0.9);
+ \node[align=center] at (0,-1.6) {fixed configuration $C$};
+\end{scope}
+% arrow 2
+\draw[-{Stealth[length=2.4mm]}, inkblue, line width=0.7pt] (7.5,0.75)--(8.9,0.75);
+\node[inkblue, align=center] at (8.2,1.35) {section,\\photograph};
+% stack
+\begin{scope}[shift={(9.6,0)}]
+ \foreach \k in {7,6,5,4,3,2,1,0} {
+  \filldraw[fill=white!92!mist, fill opacity=0.88, draw=black!50, line width=0.3pt]
+   ({0.42*\k},{0.14*\k})--({1.9+0.42*\k},{0.14*\k})--({2.4+0.42*\k},{1.04+0.14*\k})--({0.5+0.42*\k},{1.04+0.14*\k})--cycle;
+  \draw[inkblue, line width=0.55pt, smooth, domain=0.04:0.96, samples=32]
+   plot ({\x*1.9+(0.5+0.32*sin(360*(\x*1.4+0.11*\k)))*0.5+0.42*\k},{(0.5+0.32*sin(360*(\x*1.4+0.11*\k)))*1.04+0.14*\k});
+ }
+ \node[align=center] at (1.9,-0.55) {stack $S$ of\\photographed slices};
+\end{scope}
+\end{tikzpicture}
+\caption{The crumpled-sheet protocol. A sheet of known content carrying coloured corner marks is crumpled and frozen, then sectioned. The trace on each slice records where the sheet's content lies in the fixed configuration, and the stack supplies ground truth for non-destructive scans.}
+\label{fig:sectioning}
+\end{figure}
+
+\subsection{Verification and status}
+
+The crumpling step is destructive and unrepeatable, so that replication audits cannot be applied to it. The imaging step can be audited by replication, since the slices persist and an independent participant can photograph a random subset. The crumpling must be checked through the certifier log and through internal consistency: fibres, ink features and calibration marks should be continuous between adjacent slices, the slice spacing should match the stated procedure, the fiducial marks should be recoverable at their expected positions, and the reconstruction residual should be small. A fabricated stack can in principle be synthesized computationally, and the sensitivity $q$ of the consistency tests against such synthesis is the quantity on which deterrence depends. The certifying device is itself a point of trust and requires tamper evidence. How large $q$ can be made is an empirical matter.
+
+The status of the programme should be stated plainly. It is a conjecture that fold geometry can be recovered from non-destructive scans at a resolution adequate for the paper and ink in question, and its first test is whether reconstruction error falls as labelled examples accumulate. If it does not, the pilots should stop. An unrepeatable configuration might also support covert channels or committed randomness, since physical disorder has been proposed as the basis of one-way functions \cite{pappu2002}, paper fibre structure identifies individual sheets \cite{buchanan2005}, and subliminal channels are a long-standing topic of cryptographic study \cite{simmons1984}. Those uses are secondary hypotheses that would each need a stated adversary and demonstrated resistance, since modelling attacks have defeated nominally unclonable objects, and the case for the programme does not depend on them. Informational compression is likewise unestablished: the crumpling compacts the sheet spatially, but compression in the information-theoretic sense would require that $m$ be recoverable from a description of $S$ shorter than a direct description of $m$. Handwritten notes also carry personal content, and a tomographic stack can reveal what was written, so participants should use prepared sheets or treat their own notes as private records governed by the separations of preservation, analysis, attribution and circulation.
+
+\section{Epistemic Bounties}
+
+The most unusual component of the proposal is the possibility of rewarding people for producing structures that make existing knowledge more usable. A scientific contribution need not consist in the discovery of a previously unknown fact. It may consist in compressing several hundred observations into a generalization that predicts the rest, in identifying a contradiction between two established procedures that cannot both be correct, in devising a more economical experimental method that yields the same information at lower cost, or in discovering a representation that preserves distinctions which conventional classifications obscure. Such work is poorly compensated by academic publishing, which rewards claims of novelty and priority \cite{merton1957}, and by commercial social media, which rewards attention. Prize and purchase mechanisms have been proposed in other contexts as means of rewarding socially valuable innovation that the market under-rewards \cite{kremer1998}, and the same logic can be applied to the organization of knowledge.
+
+A measure is needed for these contributions that is as principled as the measure for observations. The principle of minimum description length supplies one \cite{rissanen1978}. Let $L(\cdot)$ denote description length in a fixed coding scheme, let $D$ be a body of observations, and let $g$ be a proposed generalization, classification or representation. The net gain from $g$ is
+\[
+\Delta(g)=L(D)-\bigl[L(g)+L(D\mid g)\bigr],
+\]
+the reduction in the cost of describing the data when the generalization is available, after charging for the cost of stating the generalization itself. A contribution earns reward only if $\Delta(g)>0$ on the observations that motivated it and on observations withheld from its author, since a generalization that merely memorizes its data compresses the data it was fitted to and nothing else. This criterion distinguishes a real compression from an elaborate relabelling, and it extends naturally to the other forms of structural contribution. The identification of a contradiction between procedures is worth the expected cost of acting on the wrong one, reduced by the cost of resolving the disagreement by experiment. A more economical method is worth the reduction in cost per unit of information gained, integrated over the number of times the method is expected to be used.
+
+Compression is not by itself an improvement in knowledge. A representation can compress data by eliminating distinctions that later decisions require, and a medical classification that merges physiologically distinct conditions into one category may compress well while reducing therapeutic usefulness. The criterion should therefore require positive gain subject to preservation of the relevant observables. For a family $\mathcal{Q}$ of queries that users of the corpus need to answer, a contribution must satisfy $\Delta(g)>0$ and
+\[
+\sup_{q\in\mathcal{Q}}\operatorname{dist}\bigl(q(D),\,q(g,D)\bigr)\le\varepsilon_q,
+\]
+where $q(g,D)$ is the answer to $q$ obtained through the generalization and the tolerances $\varepsilon_q$ are set for each query by the community of users. The held-out evaluation uses a fixed baseline coding scheme and charges to the contribution the cost of transmitting or learning the proposed representation, since otherwise a representation could appear efficient by transferring its complexity to the reader. The resulting bounty rewards compression that preserves the relations the queries require, and not compression simpliciter.
+
+The query family $\mathcal{Q}$ must itself be governed, since without a bound a contribution can always be blocked by adding a query it fails to preserve, and the community of users could thereby capture the bounty system. The family is fixed when a bounty is commissioned and consists of queries that are actually posed in registered decisions or analyses. Later additions are prospective and cannot retroactively void an award, unless supported by evidence that the query is posed in practice, and the failure of an awarded contribution on a later query is handled through the error-challenge bounty and not through withdrawal. The membership of $\mathcal{Q}$ is published, and proposals to add to it are adjudicated by a panel that rotates and that includes users who do not benefit from either outcome. Bounties are also protocols selected by the triage criterion: they are commissioned for claims whose profile $\mathbf{T}(v)$ shows high dependency, practical consequence or corrective reach, and the commissioning inequality $\mathbb{E}[G(a\mid D)]>\lambda c$ applies to a bounty as to any other proposal, so that the same machinery that decides when an assistant speaks decides which structural problems the community pays to solve.
+
+These measures are not computed without difficulty, and bounties would require adjudication by panels of competent reviewers, who are themselves subject to the incentive problems discussed above. Three safeguards are appropriate. First, contributions should be rewarded in proportion to later use, assessed after an interval, so that apparent value must survive the test of practice. Second, claims should be open to challenge by bounty, so that the identification of an error in an accepted contribution is itself rewarded, in the same way that the identification of errors in teaching materials is rewarded. Third, representations that change the classification of observations should preserve a mapping to the previous classification, so that users of the earlier scheme are not stranded and so that the claimed improvement can be audited by anyone who wishes to check what the new scheme distinguishes that the old did not.
+
+\section{The Indefinite Audience and the Separation of Archive from Spectacle}
+
+\subsection{Deferred presence and the loss of control over reception}
+
+Recording an activity is never fully private, even when no audience is imagined and none is intended. Writing has always involved a deferred social presence: a person writing in a notebook addresses a later reader, a later version of the self, or a community of inquiry that does not yet exist. What digital infrastructure has changed is the degree to which the eventual audience, context and interpretation escape the author's control. A note, a photograph or a voice clip that exists in any networked system is potentially addressed to the whole world, because it can be copied, extracted, vocalized, captioned and recirculated by parties whom the author never considered. The qualification applies with particular force to the earlier discussion of simulated audiences. Pretending that nobody is watching does not alter the structural condition of being observable by an indefinite audience, and the relevant distinction is therefore between the psychological act of imagining an audience and the structural fact of potential exposure, which holds whatever the author imagines.
+
+The phenomenon extends the familiar concept of context collapse, in which previously separate audiences converge on one communicative environment and the speaker can no longer address each appropriately \cite{marwick2011,wesch2009}. A published passage is not only an indivisible intellectual object but also a supply of sentences, phrases and expressions that can be independently extracted, recombined and redistributed. A forty-minute conversation can become a soundbite of seven seconds. A tentative hypothesis can become an apparently categorical assertion. A philosophical observation can become a reaction image, and a written passage can be vocalized by synthetic speech and accompanied by imagery that changes its emotional register completely. Items that propagate by copying and variation of this kind have been called memes in a general sense that predates the internet \cite{dawkins1976}, but the present capacity for automated extraction and recombination is unprecedented in speed and scale. The term \emph{contextual disassembly} can be used for the resulting condition, in which the communicative object itself is fragmented and reconstructed for purposes unrelated to its production. An audience may then encounter something derived from a communication without ever encountering the communication.
+
+\subsection{The anticipatory burden}
+
+Awareness of this possibility affects thinking before anything is written or said. A person formulating a difficult idea must consider simultaneously whether a provisional statement could be extracted, whether an unfortunate phrase could be ridiculed, whether a qualification will survive compression, and whether the whole discussion might be appropriated as material for another person's performance. The effect is a form of anticipatory editorial labour inside ordinary cognition. The aim of determining what is true or interesting is joined by the aim of anticipating adversarial transformations of one's own expressions, and the second aim consumes attention that the first requires. Speculation, self-correction, exaggeration, humour and incomplete reasoning are ordinary components of thought, but each becomes a liability when every intermediate expression can be treated as a finished public declaration. The consequence is an impoverishment of exploratory thinking, which is the activity that a participatory epistemic economy is intended to encourage.
+
+The point bears directly on the design of the economy. If participation required people to publish their observations in the manner of commercial platforms, the anticipatory burden would attach to every contribution and would discourage the tentative, partial and corrective records on which a reliable corpus depends. The experimenter who writes down that a result may be an artifact of the apparatus has produced exactly the kind of statement that survives badly in circulation and that matters most to the corpus.
+
+\subsection{Extraction as adversarial compression}
+
+A soundbite is not a poor compression because it contains fewer words than the discussion it was taken from, since every compression does. It is poor when it fails to preserve the distinctions that determine the meaning of the original. Let $d$ be a document, $E(d)$ a fragment extracted from it, and $J$ an interpretation procedure that maps a text to the conclusions a reader draws from it. The distortion produced by the extraction is
+\[
+\delta_J\bigl(d,E(d)\bigr)=\operatorname{dist}\bigl(J(d),J(E(d))\bigr).
+\]
+Ordinary summarization attempts to minimize some form of this distortion under a constraint on length. An adversarial extractor may do the reverse, selecting the fragment that maximizes socially consequential distortion subject to the constraint that the fragment remain literally authentic, so that its words occur in the source and the claim of authenticity survives. Baiting by outrage or ridicule is an instance. A compression is \emph{relationally preservative} with respect to a family of interpretations when it keeps the relations on which those interpretations depend, such as scope, conditionality, hedging and the difference between what is asserted and what is merely entertained. The test of an extraction is whether it preserves such relations, and not whether it preserves words.
+
+Provenance cannot by itself guarantee that an extraction preserves those relations, because a perfectly authentic quotation can be profoundly misleading. Provenance supplies the means of checking an extraction against its source and does not perform the check. A claim graph must therefore retain with each fragment the qualifications on which its interpretation depends, and consumers inside the system should receive the fragment together with them.
+
+\subsection{Preserving evidence without publishing the person}
+
+The documentation of ordinary life must not automatically constitute the publication of ordinary life. A person could contribute a verified observation about cooking without making a kitchen publicly visible, contribute physiological measurements without disclosing a medical identity, and document an ingenious repair without becoming a recognizable public personality. Achieving this requires the separation of operations that contemporary platforms conflate. Four can be distinguished. \emph{Preservation} is the retention of a record so that it can be consulted later. \emph{Analysis} is the use of the record, by authorized parties and for stated purposes, as evidence in the corpus. \emph{Attribution} is the association of the record with an identifiable contributor. \emph{Circulation} is the unrestricted availability of the record, or of fragments of it, to anyone. Each can be granted or withheld independently of the others. A contribution may be preserved and analysed without being attributed, attributed within a verifying community without being circulated, or circulated in aggregate form without exposing any individual record. The privacy techniques discussed in a later section, including contextual norms of flow and bounded disclosure of aggregates, are the means by which the separations are enforced.
+
+The claim-graph structure introduced earlier supports the separations because it can record the provenance, dependencies, qualifications and revision history of each contribution. Standard models of provenance represent exactly this information, namely which entity was produced by which activity from which inputs under whose responsibility \cite{belhajjame2013}. An extracted statement can then retain a reference to the conditions under which it was asserted, together with the qualifications attached to it and the version of the record it came from, so that a reader who encounters the fragment within the system encounters the qualifications also. The limits of this protection are plain. No technical mechanism can prevent a determined party outside the system from deliberately stripping context from a record that has been made available to it, and attempts to prevent all such use would require restrictions on access that defeat the purpose of a commons. The practical measures are therefore graduated: records are released at the least detail that serves the stated purpose, fragments carry machine-readable provenance, and the most sensitive classes of record are never circulated outside the contributor's own control.
+
+\subsection{Social pleasure without public exposure}
+
+The contemporary arrangement entangles the natural pleasure of sharing an activity with another person and the possibility of being scrutinized by millions of strangers. People want companionship, recognition, reciprocal learning and the satisfaction of making their experience useful to others, and commercial platforms offer these goods through infrastructures that also facilitate ridicule, competitive comparison, appropriation and indefinite recirculation. A participatory epistemic economy would attempt to preserve the social pleasure of participation while reducing the necessity of public self-exposure, by locating sharing within bounded communities of known size and shared purpose, in which the audience is a defined group of collaborators and not an indefinite public. This corresponds to the community of learning described earlier, in which the activity is shared with people who are present in some sense and responsible for what they do with it.
+
+The resulting normative principle is that a contribution to collective intelligence should not require the contributor to become a public spectacle. The purpose of documentation is to make knowledge transferable, and not to make the person who produced it indefinitely available for consumption. This requirement complements, and does not replace, the right to unobserved activity stated above: the first protects the person from being recorded at all, and the second protects the person from being exposed once a record exists.
+
+\section{Privacy, Consent and the Problem of Coercion}
+
+The arrangement described above would collect a great deal of information about bodies, households and working practices, and the difficulties it raises are neither peripheral nor soluble by technical means alone. Medical privacy is the most evident. A longitudinal physiological record is among the most intimate kinds of information a person can generate, and its disclosure can affect employment, insurance, relationships and reputation. A theory of contextual integrity holds that the appropriateness of an information flow depends upon the norms of the context in which the information was given \cite{nissenbaum2010}, and it implies that records collected for the care of a person and the improvement of public knowledge should not flow into commercial profiling, employer screening or insurance underwriting. Technical methods can limit what aggregate releases reveal about individuals. In particular, a randomized mechanism $\mathcal{M}$ is $\varepsilon$-differentially private if for every pair of datasets $D,D'$ differing in one person's record and every set $S$ of outputs,
+\[
+\Pr[\mathcal{M}(D)\in S]\le e^{\varepsilon}\Pr[\mathcal{M}(D')\in S],
+\]
+which bounds the influence any one record can have on what is published \cite{dwork2014}. The protection applies to aggregate publication. It does not apply to the individual's own record, which remains identifying by its nature, and it must be accompanied by strict controls over access, by ownership of records vested in the person who generated them and by legal prohibition of secondary use. The guarantee also composes. A person contributes many records over time, and the privacy loss $\varepsilon$ accumulates across the releases that bear on that person's data: under basic composition the losses add, so that many releases that are each small can sum to a large total over years of longitudinal observation, and tighter accounting reduces the growth but does not remove it \cite{dwork2014}. Each person should therefore be assigned a lifetime privacy budget, tracked across all releases, with releases refused once it is exhausted.
+
+Coercion is the subtler difficulty. A payment for intimate physiological or domestic information is not an ordinary exchange when the recipient is poor, because the willingness to sell such information is then an index of need and not of preference. A person should not be required to surrender intimate information in order to afford necessities, and a system that made its compensation the margin of subsistence for a large population would not be voluntary in any sense that matters. The conditions that protect voluntariness are therefore material. A floor of provision should exist independently of participation. Declining to participate in any given activity should carry no loss of access to care, income or standing. Compensation for particularly intimate categories of observation should be structured to avoid the pattern, familiar from markets in bodily materials, by which the least advantaged supply what the most advantaged consume. These conditions are demanding, and a version of the proposal that failed to meet them would be better described as a new form of extraction than as an alternative to the old.
+
+A definition that located the income of a large share of the population in epistemic contribution would invite a serious objection. A society in which people depended on the continual submission of observations to maintain their income could develop an epistemic proletariat, composed of individuals who spend their lives collecting samples, annotating records and documenting their activities for institutions that retain control over the interpretation and exploitation of those records, and the difference from contemporary platform labour would then be small. The definition accordingly places compensation above an unconditional floor, and three economic layers should be distinguished, as in Table~\ref{tab:layers} and Figure~\ref{fig:layers}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{p{0.28\textwidth}p{0.55\textwidth}}
+\toprule
+Economic layer & Function\\
+\midrule
+Unconditional provision & Preserves subsistence and the genuine possibility of refusal\\
+Compensated participation & Pays for time, equipment, inconvenience and competent execution\\
+Epistemic bounties & Rewards verified discoveries, corrections and structural improvements\\
+\bottomrule
+\end{tabular}
+\caption{Economic layers of a participatory epistemic economy and the function of each.}
+\label{tab:layers}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x={(-0.866cm,-0.5cm)}, y={(0.866cm,-0.5cm)}, z={(0cm,1cm)}, font=\footnotesize, line join=round]
+\isoslab{0}{0}{0.9}{mist!70!inkblue!25}{slate!55!white}{slate!75!inkblue!70}
+\isoslab{0.3}{1.7}{2.3}{mist!85!inkblue!15}{slate!40!white}{slate!60!inkblue!55}
+\isoslab{0.6}{3.1}{3.5}{white!92!mist}{mist!80!slate}{slate!45!mist}
+\foreach \cx/\cy in {0.6/0.6,2.6/0.6,2.6/2.6,0.6/2.6} {
+ \draw[black!35, densely dotted] (\cx,\cy,0.9) -- (\cx,\cy,1.7);
+ \draw[black!35, densely dotted] (\cx,\cy,2.3) -- (\cx,\cy,3.1);
+}
+\draw[-{Stealth[length=2.2mm]}, inkblue, line width=0.7pt] (4.0,-0.2,0) -- (4.0,-0.2,3.9);
+\node[inkblue, anchor=east, align=right] at (4.0,-0.2,2.0) {dependence\\on outcomes};
+\draw[black!45] (0,3.3,0.45) -- (0,4.4,0.45);
+\node[anchor=west, align=left, inner sep=2pt] at (0,4.4,0.45) {\textbf{Unconditional provision}\\ subsistence and the\\ possibility of refusal};
+\draw[black!45] (0,3.3,2.0) -- (0,4.4,2.0);
+\node[anchor=west, align=left, inner sep=2pt] at (0,4.4,2.0) {\textbf{Compensated participation}\\ time, equipment and\\ competent execution};
+\draw[black!45] (0,3.3,3.3) -- (0,4.4,3.3);
+\node[anchor=west, align=left, inner sep=2pt] at (0,4.4,3.3) {\textbf{Epistemic bounties}\\ verified discoveries,\\ corrections, structure};
+\end{tikzpicture}
+\caption{The three economic layers as separated slabs. Provision at the base does not vary with outcomes, participation payment varies with competent execution, and the topmost layer varies with verified results.}
+\label{fig:layers}
+\end{figure}
+
+The separation also protects participants from dependence on the unpredictable informational value of particular observations. A participant who carefully conducts a requested experiment should ordinarily receive compensation for competent execution even when the result is null, since a null result is information, and since payment contingent on outcomes beyond the participant's control rewards fabrication and discourages the honest reporting of failure. Only the third layer varies with the outcome.
+
+Tranquillity should be treated as a positive institutional objective and not only as a constraint against interruption. A society should not merely tolerate periods in which people produce nothing of measurable value, but should recognize that such periods can be constitutive of intellectual, psychological and social flourishing. The point is particularly relevant to exploratory thinking, in which extended intervals free of external demands may precede discoveries whose significance could not have been predicted. An institution that optimized every observable moment for expected information gain might destroy the conditions under which original ideas emerge, and a paradox follows: the most epistemically productive society may not be the one that demands the greatest amount of epistemic activity from its inhabitants, but the one that gives them the greatest freedom to alternate between concentrated inquiry, ordinary maintenance, companionship, contemplation and inactivity. The practical measures are modest. Observation tasks should be short and embedded in activities already being performed, quotas and streak-based rewards, which are the characteristic instruments of compulsive engagement, should be prohibited, and the system should be built to be ignorable at no cost to the person who ignores it. The conditions apply as well to feedback delivered to participants, which should not emulate the notification patterns of commercial applications.
+
+Unequal participation introduces a distinct scientific difficulty. People who choose to participate differ systematically from those who do not, and a corpus assembled from volunteers will overrepresent those with time, equipment, education and interest. The resulting estimates are biased in ways that no quantity of data can repair, since adding observations from the same unrepresentative stratum narrows the uncertainty about the stratum without reducing the uncertainty about the population. This is a further reason that the payment rule should be based on conditional information gain, which assigns higher rewards to observations from underrepresented groups, and it suggests that recruitment should be directed deliberately toward strata that the corpus covers poorly. It also argues for governance by those whose data it holds. Common resources of knowledge have been successfully managed by communities under rules they themselves devised \cite{ostrom1990}, and the application of that analysis to knowledge as a commons indicates both its possibilities and its characteristic dangers of enclosure and under-provision \cite{hess2007}.
+
+\section{Institutional Design and Transition}
+
+A participatory epistemic economy cannot be installed by decree, and the manner of its introduction determines whether it reproduces the pathologies it addresses. Several features of the transition deserve emphasis. The first concerns the order of adoption. Domains in which observation is inexpensive, harmless and informative, such as food preparation, building materials, local environmental conditions and the performance of tools, are natural starting points, because errors cost little and participants can be taught the norms of documentation before the stakes rise. Medical sampling should follow only under the protections that already govern human subjects research, with independent ethical review, informed consent that is specific and revocable, and clear separation between research use and clinical decision making.
+
+The second feature concerns the measurement of success. The tempting indicators, such as the number of participants, the volume of submissions and the hours of engagement, are precisely the indicators of the attention economy, and their adoption would draw the system toward the failure it was intended to correct. Appropriate indicators concern the state of the corpus: the narrowing of uncertainty about quantities that matter, the number of established procedures that have been independently reproduced, the rate at which errors in teaching materials are found and corrected, and the extent to which practitioners report that the corpus has changed what they do. These indicators are slower and more difficult than counts of activity, and their difficulty is the reason they are informative.
+
+The third feature is funding. The arrangement is likely to be affordable only if some of the expenditure it replaces is redirected. Public research budgets, public health expenditure on late-stage care, and the large sums presently spent on advertising and on the manufacture of engagement are all candidates, and the case for each depends on empirical questions that the first pilots should be designed to answer. It would be a mistake to assume in advance that the savings from earlier detection or better practice will cover the cost, and a proposal that depends on such an assumption should be treated with the suspicion due to any claim that a new system will pay for itself. The relation of the proposal to the conditions under which open participation has historically been captured by intermediaries, a pattern examined elsewhere in the case of revenue-sharing publishing and creator platforms \cite{flyxion2026manuf}, indicates that the legal form of the institution matters as much as its funding. A body governed by its contributors and bound by obligations of non-enclosure is more likely to survive than one that depends on a single sponsor.
+
+The fourth feature is the continued role of existing professions. Professional researchers, clinicians and educators would remain necessary, and their role would alter. They would design protocols, adjudicate bounties, supervise learners, audit verification and carry the responsibility for decisions that the corpus informs but does not make. Their work would be less that of producing finished knowledge for passive recipients and more that of maintaining the standards by which a large population of contributors produces and tests knowledge. The preceding discussion of mass observational projects supports the view that such a division of labour can function. Volunteers have classified galaxies at a scale no professional team could match \cite{lintott2008}, players of a puzzle game have solved structural problems in proteins \cite{cooper2010}, and open collaboration has produced new mathematical results \cite{gowers2009}. Systematic reviews of citizen science have also noted persistent difficulties with data quality, participant retention and the integration of contributions into mainstream research \cite{bonney2009}, and the claims made here for a larger and more regular participation must be tempered accordingly. The same conclusion follows from the older observation that aggregated judgements of untrained individuals can be strikingly accurate when errors are independent \cite{galton1907}, together with the converse that they are poor when errors are correlated, which is the property that most commercial platforms are designed to produce. A participatory epistemic economy is a bet that the first property can be engineered and the second avoided.
+
+The pilots should be designed to answer questions that the preceding analysis leaves open, and the questions can be stated. Whether payment erodes intrinsic motivation in a documentation task of the kind described for food preparation can be tested by comparing participation and record quality under different payment framings and under no payment. Whether consistency tests for sectioned stacks have adequate sensitivity against computational synthesis can be tested by commissioning synthetic stacks and measuring detection. Whether participants from underrepresented strata can be recruited by payments scaled to prospective gain can be tested by tracking recruitment and retention in those strata under graded payment. Whether the cost of a useful record can be brought near the cost of the activity can be tested by measuring additional time per record relative to the activity. Whether holdbacks, posted schedules and fixed update cadences remove order gaming can be tested by examining submission timing against corpus state. Each question corresponds to a design criterion in the preceding sections, and a pilot that could not measure it would not test the proposal.
+
+\section{Scaling Results and the Vocabulary of Scale}
+
+In the vocabulary of contemporary technology finance, a thing that works is not yet complete until it works at scale, a phrase that has come to mean that an arrangement demonstrated for a small group has been declared, usually on a slide, to apply to everyone. The phrase treats size as a virtue independent of what is enlarged. Many of the institutions most valuable to human life neither scale nor improve by doing so: a classroom of a dozen, a kitchen table, a neighbour who knows how to repair a boiler. The requirement that a proposal be scalable before it has been tried is a requirement that its failures be discovered only after they have been made large. A participatory economy that is to operate across a population therefore needs a result for each property claimed to survive enlargement, and the results that can actually be proved are mostly discouraging. Three are stated below with their assumptions. None of them shows that a participatory economy is desirable, feasible or preferable to the arrangements it would replace, and the preceding sections do not show it either. What the propositions establish is that specified failure modes grow with the number of participants, which is the only sense in which scale has so far been demonstrated to matter.
+
+\subsection{Diminishing returns to mass participation}
+
+\begin{proposition}
+Suppose $N$ participants each make one independent Gaussian measurement of the same parameter, with error variance $\sigma^2$ and a vague prior. Then the information gained by the $n$th measurement, for $n\ge 2$, is $\tfrac12\ln\bigl(n/(n-1)\bigr)\le 1/\bigl(2(n-1)\bigr)$, and the total gained after the first measurement is $\tfrac12\ln N$.
+\end{proposition}
+
+\begin{proof}
+With a vague prior the posterior variance after $n$ measurements is $\sigma^2/n$. The gain of the $n$th is $\tfrac12\ln\bigl((\sigma^2/(n-1))/(\sigma^2/n)\bigr)=\tfrac12\ln\bigl(n/(n-1)\bigr)=\tfrac12\ln\bigl(1+1/(n-1)\bigr)$, which is at most $1/(2(n-1))$ because $\ln(1+x)\le x$. The gains telescope, and the sum from $n=2$ to $N$ is $\tfrac12\ln N$.
+\end{proof}
+
+A payment proportional to gain therefore pays the $n$th participant at most the fraction $1/(n-1)$ of what the second received, and a thousandfold increase in the number of participants measuring the same quantity adds $\tfrac12\ln 1000$, about three and a half nats. The remaining participants hold, in the information-theoretic sense, the status of an audience. The result does not show that mass participation is worthless. It shows that its value does not lie in volume. Value from scale arises from diversity of questions, populations and conditions, which is the heterogeneity argument already made for rewarding observations from underrepresented groups, and it is not available from repeating one measurement a million times.
+
+\subsection{The regress of audit}
+
+\begin{proposition}
+Suppose each submission is audited with probability $\rho<1$, and each audit is itself a submission audited with the same probability, at the same cost as an original submission. Then the expected audit work per original submission is $\rho/(1-\rho)$. If deterrence requires $\rho q\ge\tau$ with $\tau=(r-c_f)/(r+s)$, the minimum expected audit work is $\tau/(q-\tau)$ when $q>\tau$, and deterrence is unattainable when $q\le\tau$.
+\end{proposition}
+
+\begin{proof}
+The expected number of first-level audits is $\rho$, of second-level audits $\rho^2$, and so on, so the total is $\sum_{k\ge1}\rho^k=\rho/(1-\rho)$. The deterrence condition is satisfied at the smallest admissible audit rate $\rho=\tau/q$, which requires $\tau/q\le 1$, and substitution gives $(\tau/q)/(1-\tau/q)=\tau/(q-\tau)$. If $q\le\tau$ no audit rate not exceeding one satisfies the condition.
+\end{proof}
+
+Figure~\ref{fig:audit} plots the minimum audit work against the two quantities. The cost of keeping fabrication unprofitable therefore diverges as the detection sensitivity of verification approaches the threshold set by the ratio of reward to reward plus penalty, a threshold that does not depend on the number of participants, whereas the audit workforce does, in proportion to it. At scale the verifiers of verifiers become a substantial occupation, and the occupation cannot be eliminated by instructing it to be efficient. The result is the formal counterpart of the earlier observation that a weak verification procedure cannot be rescued by auditing more.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.86\textwidth, height=8.2cm, view={-52}{26}, font=\footnotesize,
+ xlabel={Detection sensitivity $q$}, ylabel={Threshold $\tau$}, zlabel={Audit work},
+ xmin=0.1, xmax=1, ymin=0.05, ymax=0.45, zmin=0, zmax=10,
+ colormap={warm}{rgb255=(226,234,246) rgb255=(150,120,150) rgb255=(120,30,50)},
+ grid=major, grid style={black!12}, tick label style={font=\scriptsize}, label style={font=\footnotesize},
+ z buffer=sort]
+\addplot3[surf, shader=faceted, faceted color=black!22, line width=0.2pt, domain=0.1:1, domain y=0.05:0.45, samples=60, samples y=32] {ifthenelse(x>y, min(y/(x-y),10), 10)};
+\end{axis}
+\end{tikzpicture}
+\caption{Minimum expected audit work per submission, $\tau/(q-\tau)$, against detection sensitivity $q$ and the threshold $\tau=(r-c_f)/(r+s)$, truncated at ten. The flat region where $q\le\tau$ is the region in which deterrence is unattainable.}
+\label{fig:audit}
+\end{figure}
+
+\subsection{Proxy gaming and the number of searchers}
+
+\begin{proposition}
+Let a participant be paid $w$ times a proxy $P=e_t+\beta e_g$, where $e_t$ is genuine effort, $e_g$ is effort spent exploiting the proxy and $\beta\ge0$ is the efficiency of the exploit, and let the cost of effort be $\tfrac{c}{2}(e_t^2+e_g^2)$. Then the optimal efforts are $e_t=w/c$ and $e_g=w\beta/c$, and the share of the proxy that corresponds to genuine effort is $1/(1+\beta^2)$. If the exploit efficiency available to the system is the largest of $N$ independent draws, that maximum is nondecreasing in $N$, and so the genuine share, evaluated at the best available exploit, is nonincreasing in $N$.
+\end{proposition}
+
+\begin{proof}
+Maximizing $w(e_t+\beta e_g)-\tfrac{c}{2}(e_t^2+e_g^2)$ gives the first-order conditions $w=ce_t$ and $w\beta=ce_g$. The genuine part of the proxy is $e_t$ and the total is $e_t+\beta e_g=(w/c)(1+\beta^2)$, giving the stated share. The maximum of $N$ draws is nondecreasing in $N$, because adding a draw cannot lower it, and the share is a decreasing function of $\beta$.
+\end{proof}
+
+The proposition does not show that exploits exist. It shows what happens to a proxy-paid system if they do, and the history of the attention economy suggests that they do. It also indicates why the earlier recommendation to pay for protocol execution, verified adherence and independently verified discovery, and not for proxies such as counts or engagement, does not depend on taste: the more searchers there are for the cheapest way of satisfying a measure, the less the measure resembles what it was meant to measure. The three results together locate where scale damages the proposal, in per-record payment, in verification and in proxies, and where it does not, in the diversity of questions and populations that a larger and more varied participation can reach.
+
+\section{Latent Scientific Capacity}
+
+The central thesis of the preceding analysis is that scientific capacity is not simply a scarce resource possessed by specialized institutions. It is also a latent property of the population, which could be cultivated through suitable education, instrumentation, compensation and mechanisms of collective verification. The evidence for latency is the repeated demonstration, in astronomy, biology, mathematics and elsewhere, that large numbers of unaffiliated people can make real contributions when the task is well defined and the cost of participation is low. The evidence against easy realization is at least as substantial, and consists in the failure of countless projects of participation to survive their own incentives, in the ease with which measures of contribution are gamed, and in the long history of institutions that began by serving the public and ended by extracting from it.
+
+The conditions identified here are accordingly conditions of survival and not of ornament. Compensation must track conditional information gain, or its equivalent, rather than activity. Verification must be sufficiently probable and sufficiently well targeted that fabrication does not pay. Competence must be demonstrated and not merely attended. Observation must be proportionate in burden, so that continuous medicine does not become continuous alarm, and it must be joined with the means to act on what it reveals. Privacy must be enforced by ownership and by law, and not by assurance. Participation must remain voluntary in the full material sense, and must leave room for people to do nothing. Success must be judged by the quality of the corpus and not by the quantity of engagement.
+
+A sufficiently mature attention economy may discover that tranquillity is itself a market opportunity, whereupon the population can be sold applications, subscriptions, instructional programmes and devices intended to relieve the conditions produced by its other applications, subscriptions, instructional programmes and devices. The arrangement generates economic activity at both ends of one deterioration without requiring that the deterioration ever be remedied, and the point admits a formal statement.
+
+\begin{proposition}
+Let $D\ge 0$ be the level of attentional deterioration in a population, let $R_a(D)$ be the revenue from activities that produce it and $R_r(D)$ the revenue from products sold to relieve it. If both are nondecreasing in $D$, the total $R=R_a+R_r$ is nondecreasing in $D$, and an agent that maximizes $R$ and can influence $D$ weakly prefers any larger level of deterioration to any smaller one.
+\end{proposition}
+
+\begin{proof}
+A sum of nondecreasing functions is nondecreasing, and an agent maximizing a nondecreasing function of $D$ cannot do better by choosing a smaller $D$ than a larger one available to it.
+\end{proof}
+
+The result is trivial, and the triviality is the finding: nothing in the arrangement requires the deterioration to be remedied, and nothing in the proposition assumed that it should. It does not show that any actual organization behaves in this way. It shows only that the question of whether it would is not answered by the structure of the revenue, and the passages above express one institutional claim, that technological sophistication is not equivalent to civilizational sophistication. A society may become extraordinarily competent at a narrowly specified commercial objective while becoming less competent at maintaining the material and psychological conditions of ordinary existence, and the claim is offered as an observation about priorities and not as an attribution of intent to any organization. A civilization that has solved the distribution of solicitations but not the distribution of medical care, the recovery of broken household objects or the possibility of an undisturbed afternoon has solved a problem, though not necessarily the one on which it depends.
+
+The deepest distinction the arrangement must preserve is between a society that makes knowledge production universally accessible and one that makes it universally obligatory. The first expands human freedom, since anyone who wishes to contribute, learn or verify can do so and be compensated. The second could become an exceptionally comprehensive apparatus of extraction even if every observation it collected were scientifically valid, because validity of content does not make the demand for it legitimate. The institutions proposed here are to be judged by whether they keep the first and avoid the second, and each of the safeguards described, namely the floor of provision, the exclusion of inadmissible protocols, the right to computational absence, the separation of preservation from circulation and the treatment of tranquillity as an objective, serves that purpose.
+
+The ambition is accordingly not an economy of universal measurement, in which every human activity is converted into a scientific commodity. It is the creation of institutions through which ordinary activity can contribute to collective intelligence without making the individual's existence contingent upon continual observation, documentation or performance, and that distinction is the governing principle of the whole arrangement.
+
+Where these conditions are met, the result would differ from the present arrangement in the way that matters most. Rather than treating billions of people principally as consumers, patients, audiences and sources of advertising revenue, a society so organized would enable them to become participants in the investigation, maintenance and improvement of the material conditions of their own existence. That transformation could be described as a transition from an economy of attention extraction to an economy of epistemic contribution, and whether it is achieved depends less on any single technology than on the patience with which its incentives are designed.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{beir2006} National Research Council. \emph{Health Risks from Exposure to Low Levels of Ionizing Radiation: BEIR VII Phase 2}. Washington, DC: National Academies Press, 2006.
+
+\bibitem{bonney2009} Bonney, R., Cooper, C. B., Dickinson, J., Kelling, S., Phillips, T., Rosenberg, K. V., and Shirk, J. Citizen Science: A Developing Tool for Expanding Science Knowledge and Scientific Literacy. \emph{BioScience} 59(11):977--984, 2009.
+
+\bibitem{belhajjame2013} Belhajjame, K., et al. PROV-DM: The PROV Data Model. W3C Recommendation, 30 April 2013.
+
+\bibitem{buchanan2005} Buchanan, J. D. R., Cowburn, R. P., Jausovec, A.-V., et al. Forgery: `Fingerprinting' Documents and Packaging. \emph{Nature} 436:475, 2005.
+
+\bibitem{campbell1979} Campbell, D. T. Assessing the Impact of Planned Social Change. \emph{Evaluation and Program Planning} 2(1):67--90, 1979.
+
+\bibitem{chen2012} Chen, R., Mias, G. I., Li-Pook-Than, J., et al. Personal Omics Profiling Reveals Dynamic Molecular and Medical Phenotypes. \emph{Cell} 148(6):1293--1307, 2012.
+
+\bibitem{chertow2000} Chertow, M. R. Industrial Symbiosis: Literature and Taxonomy. \emph{Annual Review of Energy and the Environment} 25:313--337, 2000.
+
+\bibitem{collins2002} Collins, H. M., and Evans, R. The Third Wave of Science Studies: Studies of Expertise and Experience. \emph{Social Studies of Science} 32(2):235--296, 2002.
+
+\bibitem{cooper2010} Cooper, S., Khatib, F., Treuille, A., et al. Predicting Protein Structures with a Multiplayer Online Game. \emph{Nature} 466:756--760, 2010.
+
+\bibitem{dawkins1976} Dawkins, R. \emph{The Selfish Gene}. Oxford: Oxford University Press, 1976.
+
+\bibitem{deci1999} Deci, E. L., Koestner, R., and Ryan, R. M. A Meta-Analytic Review of Experiments Examining the Effects of Extrinsic Rewards on Intrinsic Motivation. \emph{Psychological Bulletin} 125(6):627--668, 1999.
+
+\bibitem{dwork2014} Dwork, C., and Roth, A. The Algorithmic Foundations of Differential Privacy. \emph{Foundations and Trends in Theoretical Computer Science} 9(3--4):211--407, 2014.
+
+\bibitem{ehrenfeld1997} Ehrenfeld, J., and Gertler, N. Industrial Ecology in Practice: The Evolution of Interdependence at Kalundborg. \emph{Journal of Industrial Ecology} 1(1):67--79, 1997.
+
+\bibitem{epstein1996} Epstein, S. \emph{Impure Science: AIDS, Activism, and the Politics of Knowledge}. Berkeley: University of California Press, 1996.
+
+\bibitem{eu2008} European Parliament and Council of the European Union. Directive 2008/98/EC on Waste and Repealing Certain Directives. \emph{Official Journal of the European Union} L 312, 2008.
+
+\bibitem{flyxion2026abol} Flyxion. The Abolition of Employment Without the Abolition of Work. Independent manuscript, December 2026.
+
+\bibitem{flyxion2026conv} Flyxion. Conversion Pathways in Food Systems. Independent manuscript, December 2026.
+
+\bibitem{flyxion2026manuf} Flyxion. The Manufacture of Participation. Independent manuscript, November 2026.
+
+\bibitem{flyxion2026occ} Flyxion. Occupational Suffering and the Priorities of Technological Innovation. Independent manuscript, December 2026.
+
+\bibitem{fraser1989} Fraser, C. G., and Harris, E. K. Generation and Application of Data on Biological Variation in Clinical Chemistry. \emph{Critical Reviews in Clinical Laboratory Sciences} 27(5):409--437, 1989.
+
+\bibitem{frosch1989} Frosch, R. A., and Gallopoulos, N. E. Strategies for Manufacturing. \emph{Scientific American} 261(3):144--152, 1989.
+
+\bibitem{galton1907} Galton, F. Vox Populi. \emph{Nature} 75:450--451, 1907.
+
+\bibitem{gneezy2000fine} Gneezy, U., and Rustichini, A. A Fine Is a Price. \emph{Journal of Legal Studies} 29(1):1--17, 2000.
+
+\bibitem{gneezy2000pay} Gneezy, U., and Rustichini, A. Pay Enough or Don't Pay at All. \emph{Quarterly Journal of Economics} 115(3):791--810, 2000.
+
+\bibitem{gneiting2007} Gneiting, T., and Raftery, A. E. Strictly Proper Scoring Rules, Prediction, and Estimation. \emph{Journal of the American Statistical Association} 102(477):359--378, 2007.
+
+\bibitem{goldhaber1997} Goldhaber, M. H. The Attention Economy and the Net. \emph{First Monday} 2(4), 1997.
+
+\bibitem{gowers2009} Gowers, T., and Nielsen, M. Massively Collaborative Mathematics. \emph{Nature} 461:879--881, 2009.
+
+\bibitem{hess2007} Hess, C., and Ostrom, E., eds. \emph{Understanding Knowledge as a Commons: From Theory to Practice}. Cambridge, MA: MIT Press, 2007.
+
+\bibitem{horton1956} Horton, D., and Wohl, R. R. Mass Communication and Para-Social Interaction: Observations on Intimacy at a Distance. \emph{Psychiatry} 19(3):215--229, 1956.
+
+\bibitem{howard1966} Howard, R. A. Information Value Theory. \emph{IEEE Transactions on Systems Science and Cybernetics} 2(1):22--26, 1966.
+
+\bibitem{ioannidis2005} Ioannidis, J. P. A. Why Most Published Research Findings Are False. \emph{PLoS Medicine} 2(8):e124, 2005.
+
+\bibitem{kremer1998} Kremer, M. Patent Buyouts: A Mechanism for Encouraging Innovation. \emph{Quarterly Journal of Economics} 113(4):1137--1167, 1998.
+
+\bibitem{lave1991} Lave, J., and Wenger, E. \emph{Situated Learning: Legitimate Peripheral Participation}. Cambridge: Cambridge University Press, 1991.
+
+\bibitem{lintott2008} Lintott, C. J., Schawinski, K., Slosar, A., et al. Galaxy Zoo: Morphologies Derived from Visual Inspection of Galaxies from the Sloan Digital Sky Survey. \emph{Monthly Notices of the Royal Astronomical Society} 389(3):1179--1189, 2008.
+
+\bibitem{marwick2011} Marwick, A. E., and boyd, d. I Tweet Honestly, I Tweet Passionately: Twitter Users, Context Collapse, and the Imagined Audience. \emph{New Media and Society} 13(1):114--133, 2011.
+
+\bibitem{merton1957} Merton, R. K. Priorities in Scientific Discovery: A Chapter in the Sociology of Science. \emph{American Sociological Review} 22(6):635--659, 1957.
+
+\bibitem{miller2005} Miller, N., Resnick, P., and Zeckhauser, R. Eliciting Informative Feedback: The Peer-Prediction Method. \emph{Management Science} 51(9):1359--1373, 2005.
+
+\bibitem{nissenbaum2010} Nissenbaum, H. \emph{Privacy in Context: Technology, Policy, and the Integrity of Social Life}. Stanford, CA: Stanford University Press, 2010.
+
+\bibitem{osc2015} Open Science Collaboration. Estimating the Reproducibility of Psychological Science. \emph{Science} 349(6251):aac4716, 2015.
+
+\bibitem{olsen2007} Olsen, L., Aisner, D., and McGinnis, J. M., eds. \emph{The Learning Healthcare System: Workshop Summary}. Washington, DC: National Academies Press, 2007.
+
+\bibitem{ostrom1990} Ostrom, E. \emph{Governing the Commons: The Evolution of Institutions for Collective Action}. Cambridge: Cambridge University Press, 1990.
+
+\bibitem{page1954} Page, E. S. Continuous Inspection Schemes. \emph{Biometrika} 41(1--2):100--115, 1954.
+
+\bibitem{pappu2002} Pappu, R., Recht, B., Taylor, J., and Gershenfeld, N. Physical One-Way Functions. \emph{Science} 297(5589):2026--2030, 2002.
+
+\bibitem{polanyi1966} Polanyi, M. \emph{The Tacit Dimension}. Garden City, NY: Doubleday, 1966.
+
+\bibitem{rissanen1978} Rissanen, J. Modeling by Shortest Data Description. \emph{Automatica} 14(5):465--471, 1978.
+
+\bibitem{schon1983} Sch\"on, D. A. \emph{The Reflective Practitioner: How Professionals Think in Action}. New York: Basic Books, 1983.
+
+\bibitem{sennett2008} Sennett, R. \emph{The Craftsman}. New Haven, CT: Yale University Press, 2008.
+
+\bibitem{simon1971} Simon, H. A. Designing Organizations for an Information-Rich World. In M. Greenberger, ed., \emph{Computers, Communications, and the Public Interest}, 37--72. Baltimore: Johns Hopkins Press, 1971.
+
+\bibitem{seales2016} Seales, W. B., Parker, C. S., Segal, M., Tov, E., Shor, P., and Porath, Y. From Damage to Discovery via Virtual Unwrapping: Reading the Scroll from En-Gedi. \emph{Science Advances} 2(9):e1601247, 2016.
+
+\bibitem{simmons1984} Simmons, G. J. The Prisoners' Problem and the Subliminal Channel. In D. Chaum, ed., \emph{Advances in Cryptology: Proceedings of Crypto 83}, 51--67. New York: Plenum Press, 1984.
+
+\bibitem{strathern1997} Strathern, M. `Improving Ratings': Audit in the British University System. \emph{European Review} 5(3):305--321, 1997.
+
+\bibitem{titmuss1970} Titmuss, R. M. \emph{The Gift Relationship: From Human Blood to Social Policy}. London: George Allen and Unwin, 1970.
+
+\bibitem{ulrich1984} Ulrich, R. S. View Through a Window May Influence Recovery from Surgery. \emph{Science} 224(4647):420--421, 1984.
+
+\bibitem{vonhippel2005} von Hippel, E. \emph{Democratizing Innovation}. Cambridge, MA: MIT Press, 2005.
+
+\bibitem{wesch2009} Wesch, M. YouTube and You: Experiences of Self-Awareness in the Context Collapse of the Recording Webcam. \emph{Explorations in Media Ecology} 8(2):19--34, 2009.
+
+\bibitem{wilson1968} Wilson, J. M. G., and Jungner, G. \emph{Principles and Practice of Screening for Disease}. Public Health Papers 34. Geneva: World Health Organization, 1968.
+
+\bibitem{zajonc1965} Zajonc, R. B. Social Facilitation. \emph{Science} 149(3681):269--274, 1965.
+
+\bibitem{zuboff2019} Zuboff, S. \emph{The Age of Surveillance Capitalism}. New York: PublicAffairs, 2019.
+
+\end{thebibliography}
+
+\end{document}
