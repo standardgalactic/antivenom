@@ -1,0 +1,118 @@
+% STATUS: draft
+\chapter{The Jevons Paradox of Intellectual Labor}
+\label{ch:jevons}
+
+Jevons observed in the 1860s that improvements in the efficiency with which coal was burned had increased the total consumption of coal rather than reducing it \cite{jevons1865}. The mechanism is general. An efficiency gain lowers the effective price of the service the resource provides, and if demand for the service is sufficiently responsive to price, the growth in the quantity demanded outweighs the saving per unit. The same structure appears when the cost of generating intellectual artifacts falls. The resource whose consumption may rise is not the generative computation itself but the downstream effort of verification, together with the attention and institutional capacity that verification draws on.
+
+\section{The baseline model}
+
+Let $c>0$ denote the marginal cost of generating one artifact, with $c$ ranging over an interval $(0,c_{\max}]$. Let demand for generated artifacts follow a constant-elasticity law
+\[
+Q(c)=A\,c^{-\eta},\qquad A>0,\ \eta>0,
+\]
+where $\eta$ is the \defn{demand elasticity} with respect to generation cost. If every artifact imposes a verification cost $v$ and every artifact is verified, aggregate verification expenditure is
+\[
+V(c)=v\,Q(c)=vA\,c^{-\eta}.
+\]
+Since $V'(c)=-\eta vAc^{-\eta-1}<0$, a fall in generation cost raises aggregate verification expenditure whenever demand is elastic in the stated sense and verification cost per artifact is unaffected. This is the baseline \defn{epistemic rebound}. It is a statement about expenditure on verification if verification is performed. It does not say how much verification is in fact performed, and the model must be extended to treat both.
+
+\section{Endogenous verification technology and coverage}
+
+Two modifications make the baseline realistic. Verification technology may improve as generation becomes cheaper, because the same computational advances that reduce $c$ may also supply tools for checking. And the fraction of artifacts actually selected for verification need not be one. Let
+\[
+v(c)=v_0\,c^{\theta},\qquad q(c)=q_0\,c^{\kappa},
+\]
+with $v_0,q_0>0$ and real exponents $\theta,\kappa$, on the domain where $q(c)\le1$. A positive $\theta$ means that verification becomes cheaper per artifact as generation becomes cheaper. A positive $\kappa$ means that the fraction of artifacts screened declines as generation becomes cheaper, as it must if screening capacity does not keep pace with volume. Aggregate verification expenditure is
+\[
+V(c)=Q(c)\,v(c)\,q(c)=A\,v_0\,q_0\;c^{\theta+\kappa-\eta}.
+\]
+
+\begin{proposition}[Generalized epistemic rebound]\label{prop:rebound}
+Under the power-law specifications above, $V(c)=Av_0q_0\,c^{\theta+\kappa-\eta}$. Falling generation cost raises verification expenditure, meaning that $V$ is strictly decreasing in $c$, if and only if $\eta>\theta+\kappa$. Expenditure is constant if and only if $\eta=\theta+\kappa$, and falling generation cost lowers verification expenditure, meaning that $V$ is strictly increasing in $c$, if and only if $\eta<\theta+\kappa$.
+\end{proposition}
+\begin{proof}
+The derivative is $V'(c)=Av_0q_0(\theta+\kappa-\eta)\,c^{\theta+\kappa-\eta-1}$, and the sign is that of $\theta+\kappa-\eta$ since the remaining factors are positive.
+\end{proof}
+
+The proposition shows that improvements in verification efficiency do not by themselves remove epistemic congestion. Their effect depends on their magnitude relative to the expansion of demand, measured by the comparison of $\theta+\kappa$ with $\eta$. The baseline model is the special case $\theta=\kappa=0$, with $q_0=1$.
+
+\section{The unscreened population}
+
+Expenditure on verification can fall for a bad reason, namely that less is being verified. The population of artifacts that enter circulation without screening is
+\[
+U(c)=Q(c)\bigl[1-q(c)\bigr]=A\,c^{-\eta}\bigl(1-q_0c^{\kappa}\bigr).
+\]
+
+\begin{proposition}[Divergence of the unscreened population]\label{prop:unscreened}
+Suppose $\eta>0$, $\kappa\ge0$, and either $\kappa>0$ or $q_0<1$. Then $U(c)\to\infty$ as $c\to0^{+}$. If in addition $\kappa>0$ and $\theta+\kappa>\eta$, then simultaneously $V(c)\to0$.
+\end{proposition}
+\begin{proof}
+If $\kappa>0$ then $q_0c^\kappa\to0$ as $c\to0^+$, so $U(c)\sim Ac^{-\eta}\to\infty$. If $\kappa=0$ then $U(c)=A(1-q_0)c^{-\eta}$ with $1-q_0>0$, and the same conclusion follows. The statement about $V$ is the content of \cref{prop:rebound}(iii) together with the fact that its exponent is then positive.
+\end{proof}
+
+The two propositions identify distinct mechanisms by which generative abundance can create difficulty. In the \defn{congestion regime}, $\eta>\theta+\kappa$, verification expenditure rises as generation cheapens and institutions are asked to absorb more checking. In the \defn{neglect regime}, $\kappa>0$ and $\eta<\theta+\kappa$, expenditure falls while the unscreened population diverges, and the apparent efficiency is purchased by letting an increasing quantity of artifacts pass unexamined. When $\kappa\le0$ coverage does not fall as generation cheapens. If $\kappa<0$ it rises until it reaches one, after which every artifact is screened and the analysis reduces to the baseline with the effective exponent $\theta$ in place of $\theta+\kappa$.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+Regime & Condition & Behavior as $c\to0^{+}$\\
+\midrule
+Congestion & $\eta>\theta+\kappa$ & $V$ rises; $U$ rises if coverage is incomplete\\
+Neutral & $\eta=\theta+\kappa$ & $V$ constant; $U$ rises if $\kappa\ge0$\\
+Neglect & $\kappa>0$, $\eta<\theta+\kappa$ & $V\to0$; $U\to\infty$\\
+Full coverage & $\kappa<0$, $q$ capped at $1$ & $V\propto c^{\theta-\eta}$; $U=0$\\
+\bottomrule
+\end{tabular}
+\caption{Regimes of the power-law verification model. All entries are consequences of the stipulated functional forms and not empirical findings.}
+\label{tab:regimes}
+\end{table}
+
+\section{The verification floor}
+
+The power law $v(c)=v_0c^{\theta}$ with $\theta>0$ cannot hold indefinitely for artifacts bearing contingent empirical claims. By \cref{as:floor}, verification of such a claim costs at least $v_{\min}>0$ whatever the technology of generation, whereas $v_0c^\theta\to0$ as $c\to0$. The floor-adjusted specification is therefore
+\[
+v(c)=\max\{v_{\min},\,v_0c^{\theta}\},
+\]
+and the power law governs only for $c\ge c^{*}=(v_{\min}/v_0)^{1/\theta}$, below which $v(c)=v_{\min}$.
+
+\begin{proposition}[Floor-adjusted rebound]\label{prop:floorrebound}
+Let $\theta>0$ and suppose all artifacts bear contingent empirical claims. For $0<c\le c^{*}$ with $q_0c^\kappa\le1$,
+\[
+V(c)=A\,v_{\min}\,q_0\;c^{\kappa-\eta},
+\]
+so that $V$ is strictly decreasing in $c$ on this range if and only if $\eta>\kappa$. In particular, if $\eta>\kappa$ then $V(c)\to\infty$ as $c\to0^{+}$ for every value of $\theta$, however large.
+\end{proposition}
+\begin{proof}
+For $c\le c^*$ one has $v_0c^\theta\le v_{\min}$, so $v(c)=v_{\min}$ and $V=Q\,v\,q=Ac^{-\eta}v_{\min}q_0c^{\kappa}$. The sign of the derivative is that of $\kappa-\eta$.
+\end{proof}
+
+The result links the economics of rebound to the material floor assumed at the outset. Improvements in the efficiency of verification can offset the rebound only down to the generation cost $c^*$ at which the floor binds. Below it, the condition for rebound is the simpler inequality $\eta>\kappa$, and no further efficiency in verification changes it. If only a fraction $\varphi\in(0,1]$ of artifacts bear contingent empirical claims, the floor term is multiplied by $\varphi$, and since $c^{\kappa-\eta}$ dominates $c^{\theta+\kappa-\eta}$ as $c\to0$ when $\theta>0$, the conclusion about divergence is unchanged for any fixed $\varphi>0$.
+
+\section{Countermodels}
+
+The adverse results are conditional, and the conditions under which they fail are as informative as those under which they hold.
+
+\begin{counterexample}[Demand saturation]\label{cex:saturation}
+Suppose demand is $Q(c)=\min\{Ac^{-\eta},\bar Q\}$ for a finite saturation level $\bar Q$. For $c\le c_s=(A/\bar Q)^{1/\eta}$ demand is constant at $\bar Q$. If in addition verification cost is the floor value $v_{\min}$ and coverage is a constant $q_0$, then $V(c)=\bar Q v_{\min}q_0$ for all $c\le c_s$, which is bounded, and the rebound ceases once saturation is reached.
+\end{counterexample}
+
+Saturation is plausible for categories of artifact whose consumption is limited by human attention, since attention does not expand with the capacity to generate. It is less plausible for artifacts consumed by other automated systems, which have no comparable limit.
+
+\begin{counterexample}[Formal claims]\label{cex:formal}
+If the artifacts assert formal claims for which checking cost can fall with the cost of generating, the floor does not apply, and the specification $v(c)=v_0c^\theta$ is valid without truncation. Then \cref{prop:rebound} applies at all $c$, and in the regime $\theta+\kappa>\eta$ expenditure on verification falls without any increase in unscreened artifacts if $\kappa=0$ and $q_0=1$.
+\end{counterexample}
+
+The case of formal proofs is thus a domain in which cheap generation need not produce a verification burden, and this limits the generality of the rebound result to claims about the world.
+
+\begin{counterexample}[Sparse contingent content]\label{cex:sparse}
+Let $\varphi(c)$ be the fraction of artifacts bearing consequential contingent claims, with $\varphi$ allowed to depend on $c$. Under the floor-adjusted model, $V(c)\sim A\,v_{\min}\,q_0\,\varphi(c)\,c^{\kappa-\eta}$. If $\eta>\kappa$ and $\varphi(c)=O(c^{\eta-\kappa})$, verification expenditure remains bounded as $c\to0^{+}$.
+\end{counterexample}
+
+This counterexample states exactly how fast the share of consequential empirical claims would have to fall for the rebound to be avoided. An institutional gate that admits at most a fixed number of artifacts into any process of verification has the same effect as saturation, though by itself it does not prevent unscreened artifacts from circulating outside the gate.
+
+\section{Operationalization and limits}
+
+The model contains five quantities that could in principle be estimated: the demand elasticity $\eta$ with respect to generation cost, the exponent $\theta$ describing how verification cost changes with generation cost, the exponent $\kappa$ describing how coverage changes with volume, the floor $v_{\min}$, and the contingent fraction $\varphi$. Demand elasticity could be estimated from the relationship between the price of generation and the volume produced in a defined class of artifacts. The exponent $\kappa$ could be estimated from audit coverage as a function of submission volume in a particular editorial or regulatory setting. The floor could be estimated from the observed cost of replication in the relevant field. None of these quantities is assumed to take a particular value here, and the regimes of \cref{tab:regimes} are classifications of what would follow under stipulated values.
+
+The power-law forms are local approximations and not laws, and each is valid at most over a bounded range. The model is also partial equilibrium: it holds the unit cost of verification independent of the backlog that verification itself produces, and it does not allow defective artifacts to reduce the capacity available for verification. Both feedbacks are introduced in the chapters on congestion and pollution, where the regimes found here become inputs to a dynamical system.

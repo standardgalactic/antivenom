@@ -1,0 +1,28 @@
+% STATUS: draft
+\chapter{Multiple Testing and Adaptive Hypothesis Selection}
+\label{app:E}
+
+The statistical results behind \cref{ch:multiple} are as follows.
+
+\section{Familywise error}
+
+For $K$ independent true null hypotheses each tested at level $\alpha$, the probability of at least one rejection is $1-(1-\alpha)^K$. For $\alpha=0.05$ and $K=100$ it is $0.994$. The Bonferroni correction tests each at $\alpha/K$, which keeps the familywise probability at most $\alpha$ for any dependence among the tests, by the union bound. The false discovery rate procedure of Benjamini and Hochberg controls the expected fraction of rejections that are false at a level $q$ for independent tests \cite{benjamini1995}.
+
+\section{Selection of the maximum}
+
+If $K$ independent estimates of zero true effects have standard normal errors and the largest is reported, its expectation is the expected maximum $m_K$. This is $2.51$ for $K=100$, which approaches the leading term $\sqrt{2\ln K}=3.03$ slowly from below.
+
+\begin{proposition}[Winner's curse]\label{prop:winner}
+For $K$ independent standard normal estimates, the expected reported maximum $m_K$ satisfies $m_K\le\sqrt{2\ln K}$ and $m_K\sim\sqrt{2\ln K}$ as $K\to\infty$. A single reported maximum therefore overstates the true effect, here zero, by about $\sqrt{2\ln K}$ standard errors, and a reader who treats it as a single pre-specified test mistakes noise for effect once $K$ exceeds the number of tests the reader believes were run.
+\end{proposition}
+\begin{proof}
+The upper bound follows from the moment generating function: $\Exp[\max_iZ_i]\le\frac1t\ln\sum_i\Exp[e^{tZ_i}]=\frac1t(\ln K+t^2/2)$ for $t>0$, minimized at $t=\sqrt{2\ln K}$, which gives $\sqrt{2\ln K}$. The asymptotic equality is a standard result for the maximum of independent normals.
+\end{proof}
+
+\section{Unreported tests}
+
+Adaptive selection, in which analyses are chosen after observing the data, has the same structure as testing many hypotheses with the number $K$ unobserved. A reader who sees only the reported analysis cannot recover $K$, and the correction required is unknown. A pre-registered hypothesis fixes $K=1$ and removes the problem. For generated research output the number of hypotheses examined in producing a result can be very large and is not recorded, which is the circumstance in which the nominal significance level has no interpretation.
+
+\section{Correlated tests}
+
+When the test statistics are positively correlated with common correlation $\rho$, the effective number of independent tests is $N_{\mathrm{eff}}=K/(1+(K-1)\rho)$, which is at most $1/\rho$, as in \cref{prop:ceiling}. The expected maximum is correspondingly lower than for independent tests, and the benefit of replication across correlated studies is bounded. For $K=100$ and $\rho=0.5$, $N_{\mathrm{eff}}=1.98$, and a hundred correlated studies are worth two independent ones.

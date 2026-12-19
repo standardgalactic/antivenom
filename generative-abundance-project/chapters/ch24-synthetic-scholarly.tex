@@ -1,0 +1,40 @@
+% STATUS: draft
+\chapter{Synthetic Scholarly Ecosystems}
+\label{ch:synthetic}
+
+Publications, journals, editorial boards, reviews, biographies, citations, conferences and purported replication studies can be generated together. A scholarly ecosystem is modeled as a directed graph
+\[
+\mathcal G=(V,E),
+\]
+whose vertices are artifacts or institutional identities and whose edges are claims of corroboration, attribution or endorsement. Each vertex $v$ asserts a claim with truth value $t_v\in\{0,1\}$ that the graph does not record. Graph coherence is distinct from empirical correspondence. The \defn{coherence} $\mathcal C_k(\mathcal G)$ is the fraction of vertices with at least $k$ incoming corroboration edges from vertices asserting the same claim, and the \defn{correspondence} is the fraction of vertices with $t_v=1$.
+
+\section{Coherence without correspondence}
+
+\begin{proposition}[Coherence is free]\label{prop:coherencefree}
+For every assignment of truth values $(t_v)$ and every $k<|V|$ there is a graph on $V$ with $\mathcal C_k=1$ and at most $k|V|$ edges. A producer who controls the edges can therefore achieve full coherence at cost linear in $k|V|$, whatever the correspondence.
+\end{proposition}
+\begin{proof}
+Order the vertices of each claim cluster cyclically and join each vertex to its $k$ successors, which requires clusters of at least $k+1$ vertices; a cluster with fewer vertices is merged with a duplicate of its claim. Each vertex then has $k$ incoming edges from vertices asserting the same claim.
+\end{proof}
+
+The proposition has a consequence for any procedure that treats corroboration structure as evidence of truth. If corroboration edges can be created at a cost $c_e$ each, the cost of producing $k$ corroborations for each of $n$ claims is $kc_en$, which for modest $k$ is far smaller than the cost $nv$ of verifying the claims, as soon as $kc_e<v$. The comparison is the cost asymmetry of \cref{ch:abundance} applied to graphs.
+
+\section{Authority capture}
+
+Link-based authority measures raise a further question, since a densely interlinked cluster can accumulate authority. Consider a random-surfer measure with follow probability $\alpha$ and uniform teleportation \cite{page1999}. Let a cluster of $m$ vertices among $n$ have no outgoing edges to the remainder, and let a fraction $\lambda$ of the link-following steps taken from outside the cluster enter it.
+
+\begin{proposition}[Mass of a closed cluster]\label{prop:capture}
+The stationary authority mass of the cluster is
+\[
+M=\frac{(1-\alpha)\,m/n+\alpha\lambda}{(1-\alpha)\,m/n+\alpha\lambda+(1-\alpha)(1-m/n)} .
+\]
+\end{proposition}
+\begin{proof}
+At stationarity the probability flow into the cluster equals that out of it. Flow in from outside has probability $(1-M)\bigl[(1-\alpha)m/n+\alpha\lambda\bigr]$ per step, from teleportation landing in the cluster and from followed links entering it. Flow out occurs only by teleportation to outside, with probability $M(1-\alpha)(1-m/n)$. Equating and solving for $M$ gives the formula.
+\end{proof}
+
+\begin{example}\label{ex:capture}
+Take $\alpha=0.85$, $n=10^6$, $m=1000$ and $\lambda=0.01$. The cluster holds $0.1$ percent of the vertices and, by the formula, $5.5$ percent of the authority mass, a factor of about fifty-five over its population share. The factor depends on $\lambda$, the share of outside link-following that enters the cluster, which is the quantity an adversary acquires by obtaining inbound links.
+\end{example}
+
+The result is conditional. Authority measures are used in combination with other signals, and the parameter $\lambda$ is not free for an adversary, since inbound links from reputable vertices are the scarce resource and are subject to the effort-evidence problem of \cref{ch:effort}. The point is that a measure of the link structure inherits the vulnerability of the structure, and does not supply the independence that corroboration requires, a requirement treated in \cref{ch:citation}.

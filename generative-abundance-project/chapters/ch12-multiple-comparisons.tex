@@ -1,0 +1,46 @@
+% STATUS: draft
+\chapter{Multiple Comparisons and Correlated Corroboration}
+\label{ch:multiple}
+
+Searching an enormous space of hypotheses produces false positives at a rate that depends on the number of hypotheses tested and not only on the stringency of each test \cite{ioannidis2005}. The elementary consequences are stated first, and a second, less discussed problem follows: the use of agreement among several sources as corroboration when the sources share the origin of their errors.
+
+\section{Counting false positives}
+
+Suppose $m_0$ true null hypotheses are each tested at per-test false-positive probability $\alpha$. The number $F$ of false positives is binomial, with
+\[
+\Exp[F]=m_0\alpha,\qquad\Pr(F\ge1)=1-(1-\alpha)^{m_0}
+\]
+when the tests are independent. With $\alpha=0.05$ and $m_0=10^6$ the expected number of false positives is $50{,}000$, and with $m_0=100$ the probability of at least one false positive is already $0.994$. A fixed per-test threshold therefore says nothing about the error rate of the collection of conclusions drawn.
+
+Two standard remedies correspond to two error rates. The \defn{family-wise error rate} is $\Pr(F\ge1)$. Testing each of $m$ hypotheses at level $\alpha/m$ keeps it at most $\alpha$ under any dependence, since by the union bound $\Pr(F\ge1)\le m_0\,\alpha/m\le\alpha$. The \defn{false discovery rate} is the expected proportion of false positives among the positives declared. The procedure of Benjamini and Hochberg controls it at level $q\,m_0/m\le q$ when the test statistics are independent \cite{benjamini1995}. The two remedies protect against different harms, and the choice between them is a decision about which error is costly and not a technical detail.
+
+\section{Adaptive selection}
+
+The count above assumes the family of hypotheses is fixed before the data are seen. In an industrial search the analyst reports the best of many. If $Z_1,\dots,Z_m$ are independent standard normal statistics under the null, the probability that the largest exceeds $t$ is
+\[
+\Pr\Bigl(\max_{i\le m}Z_i>t\Bigr)=1-\Phi(t)^m\le m\bigl(1-\Phi(t)\bigr),
+\]
+where $\Phi$ is the standard normal distribution function. For $m=10^6$ this probability is about $0.97$ at $t=4.5$, about $0.64$ at $t=4.75$ and about $0.25$ at $t=5$. A result of five standard deviations, which is conventionally treated as overwhelming, is therefore a one-in-four event among a million null comparisons. The significance of a reported maximum depends on the number of candidates from which it was selected, and a report that omits the number of candidates considered cannot be evaluated.
+
+\section{Correlated corroboration}
+
+Agreement among sources is treated as stronger evidence the more sources agree. The inference is valid only if the sources err independently. Let $K$ systems each produce a measurement of a quantity $\theta$ of the form
+\[
+X_k=\theta+\zeta+\epsilon_k,\qquad k=1,\dots,K,
+\]
+where $\zeta$ is an error shared by all systems, with variance $\sigma_\zeta^2$, and the $\epsilon_k$ are independent errors with variance $\sigma_\epsilon^2$. The shared term represents a common training corpus, a common method or a common mistaken assumption. Define the \defn{intraclass correlation} $\rho=\sigma_\zeta^2/(\sigma_\zeta^2+\sigma_\epsilon^2)$.
+
+\begin{proposition}[Ceiling on corroboration]\label{prop:ceiling}
+The mean $\bar X_K=K^{-1}\sum_kX_k$ has variance $\sigma_\zeta^2+\sigma_\epsilon^2/K$, which does not fall below $\sigma_\zeta^2$ however large $K$ is. The effective number of independent sources, defined as the ratio of the variance of a single measurement to the variance of the mean, is
+\[
+N_{\mathrm{eff}}(K)=\frac{K}{1+(K-1)\rho}\;<\;\frac1\rho,
+\]
+and $N_{\mathrm{eff}}(K)\to1/\rho$ as $K\to\infty$.
+\end{proposition}
+\begin{proof}
+The variance of the mean is $\operatorname{Var}(\zeta)+K^{-2}\sum_k\operatorname{Var}(\epsilon_k)=\sigma_\zeta^2+\sigma_\epsilon^2/K$. The variance of a single measurement is $\sigma_\zeta^2+\sigma_\epsilon^2$. Dividing and writing the result in terms of $\rho$ gives $\bigl(\rho+(1-\rho)/K\bigr)^{-1}=K/(1+(K-1)\rho)$, which is increasing in $K$ and bounded above by $1/\rho$.
+\end{proof}
+
+The expression agrees with the correlation-adjusted effective number of \cref{prop:neffR} applied to uniform weights and a correlation matrix with off-diagonal entries $\rho$. If a fifth of the variance of each source is shared, then the ceiling is five independent sources however many are added. Many agreeing sources can therefore carry the evidential weight of a handful, and the estimate remains biased by $\zeta$ in a way that no number of additional sources can reveal.
+
+Runs of one system with different random seeds are the extreme case, since the shared term includes the training data, the architecture and the objective, and only a small independent term remains. Repeating a computation with the same method on the same data, and calling the agreement replication, is a form of what may be called \defn{computational pseudoreplication}. It confirms that the computation is stable and gives no evidence that its premises are correct. Independent corroboration requires that the sources differ in the respects that bear on the error, for example by using different data, different instruments or different theoretical assumptions, and the distinction can be examined by asking what the sources would have done had the shared premise been false.

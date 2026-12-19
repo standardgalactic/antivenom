@@ -1,0 +1,53 @@
+% STATUS: draft
+\chapter{Bayesian Classification Under Dependent Errors}
+\label{app:M}
+\chaptermark{Classification Under Dependent Errors}
+
+\Cref{prop:rareevent} extends to sequential screening in which the errors of successive stages are dependent, and to populations in which the false-positive probability differs among groups.
+
+\section{Two-stage screening}
+
+Let prevalence be $\pi$, sensitivity of each stage $s$, and false-positive probability of the first stage $f$. Suppose the second stage is applied only to first-stage positives, has sensitivity $s$ for true cases, and has probability $\phi$ of a false positive on a non-case that the first stage flagged. If the stages err independently, $\phi=f$.
+
+\begin{proposition}[Two-stage predictive value]\label{prop:twostage}
+The probability that a case flagged at both stages is a true case is
+\[
+\Pr(H\mid{+}{+})=\frac{s^2\pi}{s^2\pi+(1-\pi)\,f\,\phi}.
+\]
+It is decreasing in $\phi$ and, to reach a value of at least $p^*$, the conditional false-positive probability must satisfy
+\[
+\phi\le\frac{s^2\pi\,(1-p^*)}{p^*\,(1-\pi)\,f}.
+\]
+\end{proposition}
+\begin{proof}
+A true case passes both stages with probability $s^2$ if the stages are conditionally independent given the case status, so the expected number of true double positives is $s^2\pi N$. A non-case passes the first stage with probability $f$ and the second with probability $\phi$ given the first, so the expected number of false double positives is $(1-\pi)f\phi N$. The ratio is the stated expression, and the threshold solves $\Pr(H\mid{+}{+})\ge p^*$ for $\phi$.
+\end{proof}
+
+With the parameters of the example of \cref{ch:baserate}, $\pi=10^{-4}$, $s=0.99$ and $f=0.01$, a single stage has predictive value $0.0098$. Table~\ref{tab:twostage} gives the second-stage value for several values of $\phi$. Under independence, $\phi=0.01$, the value is $0.495$, a fifty-fold improvement. If half of the first-stage false positives repeat, $\phi=0.5$ and the value is $0.019$, an improvement of less than a factor of two. If all repeat, as when the second stage is a rerun of the same model on the same input, $\phi=1$ and the value is $0.0097$, slightly below the single-stage value because the second stage can only lose true cases. The threshold for a value of one half is $\phi\le0.0098$, which is below the independence value, so that even independent stages fall just short.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rr}
+\hline
+$\phi$ & Predictive value after two stages\\
+\hline
+0.01 & 0.495\\
+0.10 & 0.089\\
+0.25 & 0.038\\
+0.50 & 0.019\\
+1.00 & 0.0097\\
+\hline
+\end{tabular}
+\caption{Predictive value of two-stage screening with $\pi=10^{-4}$, $s=0.99$ and $f=0.01$, as a function of the probability $\phi$ that a first-stage false positive is also flagged at the second stage.}
+\label{tab:twostage}
+\end{table}
+
+The correlation of errors arises from shared causes: a common training corpus, a common feature that is misleading for a class of innocent cases, or a common human reviewer who defers to the first flag. The more informative second stage is therefore one that observes different evidence, as in the independent-stage countermodel of \cref{ch:multiple}, and the improvement from additional stages is governed by $\phi$ and not by their number.
+
+\section{Heterogeneous error rates}
+
+Let two groups of equal size and equal prevalence $\pi$ be screened with false-positive probabilities $f_1<f_2$ and the same sensitivity. The predictive values are $s\pi/(s\pi+f_g(1-\pi))$, and the share of all false positives that falls on group $2$ is $f_2/(f_1+f_2)$. For $f_1=0.01$ and $f_2=0.05$ the predictive values are $0.0098$ and $0.0020$, and group $2$ bears five of every six false positives. A flag in group $2$ carries a fifth of the evidential weight of a flag in group $1$, so that a decision rule that treats the flags alike overweights the evidence in the group where it is weakest. This is the structural source of the disparity treated in \cref{ch:procedural}.
+
+\section{Sequential decision rules}
+
+If a decision is taken at the posterior $p^*$ and each further observation updates the odds by the likelihood ratio $\Lambda=s/f$ for a positive and $(1-s)/(1-f)$ for a negative, then the number of positive independent observations needed to take odds $\pi/(1-\pi)$ to odds $p^*/(1-p^*)$ is $k\ge\ln\bigl[p^*(1-\pi)/((1-p^*)\pi)\bigr]/\ln\Lambda$. With $\Lambda=99$, $\pi=10^{-4}$ and $p^*=0.5$, $k=\ln(9999)/\ln99=2.0$, which matches the two independent stages above. Dependent observations contribute less than $\ln\Lambda$ each, and the number needed rises accordingly, without bound as the dependence approaches complete.

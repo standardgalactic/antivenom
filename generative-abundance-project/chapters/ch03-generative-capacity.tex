@@ -1,0 +1,79 @@
+% STATUS: draft
+\chapter{Generative Capacity and Combinatorial Explosion}
+\label{ch:combinatorial}
+
+A finite corpus of documents contains a number of distinct recompositions that is far larger than the number of documents. A \defn{recomposition} is any artifact obtained by operating on a subset of the corpus: a synthesis of several papers, a comparison of two, a reformulation of one in the vocabulary of another, a translation of a method from one domain to a second. Whether a given recomposition is worth reading is a separate question. The question of how many there are is a counting problem, and its answer sets the scale of what a generative system could in principle produce from material already in hand.
+
+For a corpus of $n$ documents, the number of unordered combinations of size $j$ is $\binom nj$. Restricting attention to combinations of between two and $k$ documents, the number of distinct unordered source sets is
+\[
+G(n,k)\;=\;\sum_{j=2}^{k}\binom nj .
+\]
+For a corpus of $500$ documents the pairs number $\binom{500}{2}=124{,}750$ and the triples number $\binom{500}{3}=20{,}708{,}500$, so that
+\[
+G(500,3)\;=\;20{,}833{,}250
+\]
+distinct unordered pairwise and triple source sets. When order matters, because a synthesis of $A$ in the light of $B$ differs from a synthesis of $B$ in the light of $A$, the count of ordered compositions of size $j$ is $n!/(n-j)!$, and for the same corpus there are $249{,}500$ ordered pairs and $124{,}251{,}000$ ordered triples. Each source set admits many operations, and each operation admits many outputs, so these figures are lower bounds on the space of artifacts reachable from the corpus by a single round of recomposition.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Source set size $j$ & Unordered $\binom{500}{j}$ & Ordered $500!/(500-j)!$\\
+\midrule
+2 & 124,750 & 249,500\\
+3 & 20,708,500 & 124,251,000\\
+\bottomrule
+\end{tabular}
+\caption{Recomposition counts for a corpus of 500 documents.}
+\label{tab:counts}
+\end{table}
+
+The growth in $n$ is polynomial of degree $k$ when the maximum source-set size is fixed, and exponential when it is allowed to grow with the corpus.
+
+\begin{theorem}[Combinatorial abundance]\label{thm:abundance}
+For fixed $k\ge2$ and all $n\ge k$,
+\[
+\Bigl(\frac nk\Bigr)^{k}\;\le\;G(n,k)\;\le\;(k-1)\,n^{k},
+\]
+so that $G(n,k)=\Theta(n^{k})$ as $n\to\infty$. When the size of the source set is unrestricted,
+\[
+G(n,n)\;=\;2^{n}-n-1 .
+\]
+\end{theorem}
+\begin{proof}
+For the lower bound, $G(n,k)\ge\binom nk\ge(n/k)^k$, the second inequality following from $\binom nk=\prod_{i=0}^{k-1}\frac{n-i}{k-i}$ and the fact that each factor $\frac{n-i}{k-i}\ge\frac nk$ when $n\ge k$. For the upper bound, $\binom nj\le n^j/j!\le n^k$ for each $j\le k$ and $n\ge1$, and the sum has $k-1$ terms. For the unrestricted case the binomial theorem gives $\sum_{j=0}^{n}\binom nj=2^n$, and removing the terms for $j=0$ and $j=1$ leaves $2^n-n-1$.
+\end{proof}
+
+The result concerns capacity. It does not predict volume, since the distance between the combinatorial upper bound and what any system under constraints actually produces is the subject of \cref{ch:realization}. Its role is to show that the space from which a generative system can draw grows much faster than the corpus supplying the raw material, so that finiteness of the corpus offers no effective limit on the supply of candidate artifacts.
+
+The count understates the growth when outputs are allowed to become inputs. Suppose that in each round every unordered pair of documents yields a new document with probability $\rho\in(0,1]$, independently across pairs, and that the new documents join the corpus. Let $N_t$ denote the random corpus size, with $N_0=n_0$ fixed. Conditional on $N_t$, the number of additions is binomial with $\binom{N_t}{2}$ trials and success probability $\rho$, so
+\[
+\Exp[N_{t+1}\mid N_t]\;=\;N_t+\rho\binom{N_t}{2}.
+\]
+The \defn{deterministic recomposition model} obtained by suppressing the randomness, with $\binom x2=x(x-1)/2$ for real $x$, is
+\begin{equation}\label{eq:detrec}
+n_{t+1}\;=\;n_t+\rho\binom{n_t}{2}.
+\end{equation}
+Equation~\eqref{eq:detrec} is not the exact recurrence for the unconditional expectation $\Exp[N_t]$, a point treated below, and the two results should be kept apart.
+
+\begin{proposition}[Deterministic recursive recomposition]\label{prop:recursive}
+If $n_0>4/\rho$, the sequence defined by \eqref{eq:detrec} satisfies $\tfrac{\rho}{4}n_t\ge\bigl(\tfrac{\rho}{4}n_0\bigr)^{2^t}$ for all $t\ge0$, so the corpus grows at least doubly exponentially in the number of rounds.
+\end{proposition}
+\begin{proof}
+For $n_t\ge2$ one has $n_t-1\ge n_t/2$, so $\binom{n_t}{2}\ge n_t^2/4$ and $n_{t+1}\ge \rho n_t^2/4$. Put $a_t=\rho n_t/4$. Then $a_{t+1}\ge\rho^2n_t^2/16=a_t^2$. Since $a_0>1$, induction gives $a_t\ge a_0^{2^t}>1$, and $a_t>1$ implies $n_t>4/\rho\ge4$, so the hypothesis $n_t\ge2$ continues to hold.
+\end{proof}
+
+For the stochastic process let $m_t=\Exp[N_t]$. Taking expectations in the conditional identity and using $\Exp[N_t(N_t-1)]=\operatorname{Var}(N_t)+m_t^2-m_t$ gives
+\[
+m_{t+1}\;=\;m_t+\frac{\rho}{2}\Bigl(m_t^2-m_t+\operatorname{Var}(N_t)\Bigr).
+\]
+The variance term is nonnegative, so the mean of the stochastic process is at least what the deterministic recurrence would give when started from the same mean.
+
+\begin{theorem}[Stochastic recursive recomposition]\label{thm:stochrec}
+Under the stochastic model above, if $n_0>4/\rho$ then $\tfrac{\rho}{4}m_t\ge\bigl(\tfrac{\rho}{4}n_0\bigr)^{2^t}$ for all $t\ge0$. Moreover $m_{t+1}\ge m_t+\rho\binom{m_t}{2}$, with strict inequality whenever $\operatorname{Var}(N_t)>0$.
+\end{theorem}
+\begin{proof}
+From the displayed identity and $\operatorname{Var}(N_t)\ge0$ one obtains $m_{t+1}\ge m_t+\rho\,m_t(m_t-1)/2$. As long as $m_t\ge2$, $m_t-1\ge m_t/2$ and hence $m_{t+1}\ge\rho m_t^2/4$. With $a_t=\rho m_t/4$ this reads $a_{t+1}\ge a_t^2$, and the induction of the deterministic case applies with $a_0=\rho n_0/4>1$.
+\end{proof}
+
+Two limitations of the model should be stated plainly. The independence of retention across pairs is an idealization that overstates diversity, since many recompositions of overlapping sources are near duplicates of one another. The retained fraction $\rho$ is also not a constant, because attention, storage and demand impose limits that are treated in \cref{ch:realization}. The results are therefore statements about what the mechanism permits when no constraint binds, and neither is an estimate for any real corpus. Their significance is that recursive use of generated material as source material removes even the polynomial discipline of \cref{thm:abundance}, so that the space of artifacts reachable by iterated recomposition has no natural scale set by the original corpus.

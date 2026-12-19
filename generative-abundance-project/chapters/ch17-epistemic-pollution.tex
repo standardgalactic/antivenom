@@ -1,0 +1,52 @@
+% STATUS: draft
+\chapter{Epistemic Pollution and Correction Costs}
+\label{ch:pollution}
+
+Environmental economics supplies a useful analogy. A pollutant is produced as a by-product of an activity, persists in the environment for a characteristic time, and is removed at a cost by processes that may be limited in capacity. Defective artifacts that remain in circulation can be treated the same way. They accumulate in archives, search indices, training corpora and the beliefs of readers, they are cited and recopied, and removing them requires effort. Let $P(t)\ge0$ be the \defn{epistemic pollution stock}, the quantity of defective artifacts in circulation at time $t$.
+
+\section{Linear dynamics}
+
+Let $g_D(t)$ be the rate at which defective artifacts are produced, $r(t)$ the rate of active remediation and $\delta>0$ the rate of natural attrition per unit stock, so that
+\[
+\dot P(t)=g_D(t)-r(t)-\delta P(t),
+\]
+with the understanding that $P$ cannot become negative. For constant $g_D$ and $r$ with $g_D>r$ the stock converges monotonically to $(g_D-r)/\delta$, with relaxation time $1/\delta$. The steady-state stock is the net flow multiplied by the mean lifetime of a defective artifact, so slow attrition makes a modest flow into a large stock.
+
+\begin{proposition}[Pollution under growing production]\label{prop:growing}
+Let $r\equiv0$ and $g_D(t)=g_0e^{\gamma t}$ with $\gamma>0$. Then
+\[
+P(t)=\frac{g_0}{\gamma+\delta}\bigl(e^{\gamma t}-e^{-\delta t}\bigr)+P_0e^{-\delta t},
+\]
+so $P(t)\sim\dfrac{g_0}{\gamma+\delta}e^{\gamma t}$, and the ratio of stock to production flow tends to $1/(\gamma+\delta)$.
+\end{proposition}
+\begin{proof}
+The right side satisfies the differential equation and the initial condition $P(0)=P_0$, as direct substitution shows, and the linear equation has a unique solution.
+\end{proof}
+
+The stock grows at the rate of production whatever the attrition rate. Attrition affects the proportionality constant and does not stop the growth, so that an environment in which defective production grows exponentially accumulates defective stock exponentially unless remediation grows at a comparable rate.
+
+\section{Remediation limited by verification capacity}
+
+Remediation consists of identifying defective artifacts and correcting or retracting them, which is a form of verification. Its capacity is therefore the capacity analyzed in \cref{ch:queueing}, which falls as the environment degrades. Let the capacity of an unpolluted system be $\mu_0$, the fraction of capacity devoted to remediation be $\theta\in(0,1]$, and suppose capacity declines with the stock as
+\[
+\mu(P)=\frac{\mu_0}{1+\psi P},\qquad\psi>0,
+\]
+because a polluted environment requires more effort to identify genuine and defective material. Remediation is $r(P)=\theta\mu(P)$ and the dynamics are
+\[
+\dot P=g_D-\frac{\theta\mu_0}{1+\psi P}-\delta P=g_D-h(P),\qquad h(P)=\frac{\theta\mu_0}{1+\psi P}+\delta P.
+\]
+Put $a=\sqrt{\theta\mu_0\psi/\delta}$. The function $h$ is strictly convex with $h(0)=\theta\mu_0$ and $h(P)\to\infty$ as $P\to\infty$.
+
+\begin{theorem}[Bistability and hysteresis]\label{thm:bistable}
+If $a\le1$, then $h$ is nondecreasing and the system has a single stable state for every $g_D$. If $a>1$, $h$ attains its minimum $h_{\min}=(\delta/\psi)(2a-1)<\theta\mu_0$ at $P_m=(a-1)/\psi>0$, and
+For $g_D<h_{\min}$ every trajectory converges to the clean state $P=0$. For $h_{\min}<g_D<\theta\mu_0$ there are two positive equilibria $P_1<P_m<P_2$, of which $P_1$ is unstable and $P_2$ is stable, and the clean state $P=0$ is also stable; trajectories starting below $P_1$ converge to $0$ and those starting above $P_1$ converge to $P_2$. For $g_D>\theta\mu_0$ the only attractor is the high-pollution state, which is the unique positive equilibrium.
+\end{theorem}
+\begin{proof}
+Differentiate: $h'(P)=\delta-\theta\mu_0\psi/(1+\psi P)^2$, and $h''(P)=2\theta\mu_0\psi^2/(1+\psi P)^3>0$. At $P=0$, $h'(0)=\delta(1-a^2)$, which is nonnegative iff $a\le1$, and then $h$ is increasing, which gives the first claim. For $a>1$ the stationary point solves $(1+\psi P_m)^2=\theta\mu_0\psi/\delta=a^2$, giving $P_m=(a-1)/\psi$, and substitution with $\theta\mu_0=a^2\delta/\psi$ gives $h_{\min}=(\delta/\psi)(2a-1)$. Moreover $h_{\min}<h(0)=a^2\delta/\psi$ because $a^2-2a+1=(a-1)^2>0$. The sign of $\dot P=g_D-h(P)$ then determines the dynamics. In the first case $\dot P<0$ everywhere. In the second case the equation $h(P)=g_D$ has exactly one solution on $(0,P_m)$, where $h$ is strictly decreasing from $\theta\mu_0>g_D$ to $h_{\min}<g_D$, and exactly one on $(P_m,\infty)$, where $h$ increases to infinity. Between them $h<g_D$ and $\dot P>0$, and outside them $\dot P<0$. At $P=0$, $\dot P=g_D-\theta\mu_0<0$, so the boundary state is stable. In the third case $g_D>h(0)\ge h_{\min}$, and the equation has a single solution on $(P_m,\infty)$ and none below since $h\le h(0)<g_D$ on $[0,P_m]$.
+\end{proof}
+
+\begin{example}\label{ex:bistable}
+Take $\theta\mu_0=10$, $\psi=0.1$ and $\delta=0.5$, in consistent units. Then $a=\sqrt2\approx1.414$, $h_{\min}\approx9.14$ and $P_m\approx4.14$. For $g_D=9.5$, which lies between $h_{\min}$ and $10$, the equilibria solve $P^2-9P+10=0$, so $P_1\approx1.30$ and $P_2\approx7.70$. A stock below $1.30$ is cleared. A stock above $1.30$ rises to $7.70$ and stays there. Once at $7.70$, lowering $g_D$ restores the clean state only when it falls below $9.14$, a reduction of about $3.8$ percent from $9.5$.
+\end{example}
+
+The example is a computation within the stipulated model. The qualitative result is that a system with enough remediation capacity to be clean can be pushed past a threshold into a self-sustaining polluted state, because remediation capacity declines as the stock rises, and that recovery requires reducing production below a level lower than the one at which the polluted state arose. The asymmetry is hysteresis. Neither the functional form of $\mu(P)$ nor the linear attrition term is an empirical finding, and the structure rests on the single feature that remediation falls as the stock rises faster than attrition compensates.

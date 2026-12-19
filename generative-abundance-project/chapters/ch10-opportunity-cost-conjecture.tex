@@ -1,0 +1,59 @@
+% STATUS: draft
+\chapter{The Opportunity Cost of Conjecture}
+\label{ch:opportunity}
+
+Attention, laboratory capacity and expert judgment are scarce, and a conjecture that consumes any of them forgoes whatever else they could have been used for. A conjecture that proves worthless costs its generator little, but the experiment, review or replication it attracts displaces another use of the same capacity. The cost of a poorly screened conjecture is therefore measured by what it displaces and not only by what it consumes.
+
+\section{Dilution of the candidate pool}
+
+Consider a period in which a research system has capacity to pursue $m$ projects. Candidates come from two streams. A stream of $n_{\mathrm h}$ conventionally originated candidates has prior probability $p_{\mathrm h}$ that a candidate is worthwhile, and a stream of $n_{\mathrm g}$ generated candidates has prior probability $p_{\mathrm g}$. A candidate is \defn{worthwhile} if pursuing it yields a validated result of value at least the cost of pursuit. A single screen is applied to all candidates, passing a worthwhile candidate with probability $s$ and a candidate that is not worthwhile with probability $f$, where $s>f>0$. The probability that a passing candidate is worthwhile, the \defn{positive predictive value} of the screen at prior $p$, is
+\[
+\operatorname{PPV}(p)=\frac{p\,s}{p\,s+(1-p)\,f}.
+\]
+This is increasing in $p$, since $\operatorname{PPV}'(p)=sf/\bigl(ps+(1-p)f\bigr)^2>0$. If the screen cannot distinguish the streams, the pool is a mixture with prior
+\[
+\bar p=\frac{n_{\mathrm h}p_{\mathrm h}+n_{\mathrm g}p_{\mathrm g}}{n_{\mathrm h}+n_{\mathrm g}}.
+\]
+Work in the large-pool limit, in which the number of passing candidates and the fraction of them that are worthwhile are replaced by their expectations. If the expected number of passing candidates is at least $m$, capacity binds, and the expected number of worthwhile projects pursued, when pursued projects are drawn at random from the passing ones, is $m\operatorname{PPV}(\bar p)$.
+
+\begin{proposition}[Displacement by lower-quality candidates]\label{prop:displacement}
+Suppose capacity binds both with and without the generated stream. If $p_{\mathrm g}<p_{\mathrm h}$ and the streams are indistinguishable to the screen, the expected number of worthwhile projects pursued falls by
+\[
+\Delta=m\Bigl[\operatorname{PPV}(p_{\mathrm h})-\operatorname{PPV}(\bar p)\Bigr]>0
+\]
+when the generated stream is added. If instead $p_{\mathrm g}>p_{\mathrm h}$ the change is positive, and if capacity does not bind the expected number of worthwhile projects pursued is $s\,(n_{\mathrm h}p_{\mathrm h}+n_{\mathrm g}p_{\mathrm g})$, which is increasing in $n_{\mathrm g}$.
+\end{proposition}
+\begin{proof}
+When $p_{\mathrm g}<p_{\mathrm h}$ the mixture prior satisfies $\bar p<p_{\mathrm h}$, and $\operatorname{PPV}$ is strictly increasing, so the bracket is positive. The case $p_{\mathrm g}>p_{\mathrm h}$ reverses the inequality. If capacity does not bind, every passing candidate is pursued, and the expected number of worthwhile ones is $s$ times the expected number of worthwhile candidates, which is $n_{\mathrm h}p_{\mathrm h}+n_{\mathrm g}p_{\mathrm g}$.
+\end{proof}
+
+The proposition separates three conditions that are often run together. Added candidates reduce useful output only if capacity binds, only if the added candidates are on average less promising than those they join, and only if the screen cannot tell them apart. Each condition can fail, and the claim of displacement is therefore conditional on all three.
+
+\begin{example}\label{ex:displacement}
+Let $s=0.9$ and $f=0.05$, with $n_{\mathrm h}=1000$ candidates at $p_{\mathrm h}=0.10$ and $n_{\mathrm g}=9000$ generated candidates at $p_{\mathrm g}=0.01$, and capacity for $m=50$ projects. The mixture prior is $\bar p=0.019$, $\operatorname{PPV}(p_{\mathrm h})\approx0.667$ and $\operatorname{PPV}(\bar p)\approx0.259$. The expected number of worthwhile projects pursued falls from about $33.3$ to about $12.9$, a displacement of about $20.4$ worthwhile projects, even though the generated stream itself contains ninety worthwhile candidates in expectation. Capacity binds in both cases, since the conventional stream alone yields $135$ expected passing candidates and the mixture $661.5$.
+\end{example}
+
+The numbers are an arithmetic illustration of the proposition and are not estimates for any research system.
+
+\section{The value of provenance}
+
+If the streams can be told apart, the screen need not treat them alike. Suppose provenance is known and the system selects from the conventional stream first.
+
+\begin{proposition}[Value of provenance]\label{prop:provenance}
+If the expected number of passing candidates in the conventional stream is at least $m$ and provenance is observable, a rule that fills capacity from that stream first achieves $m\operatorname{PPV}(p_{\mathrm h})$ worthwhile projects in expectation, which equals the output without the generated stream. The value of provenance, relative to the indistinguishable case, is the displacement $\Delta$ of \cref{prop:displacement}.
+\end{proposition}
+\begin{proof}
+The conventional stream supplies at least $m$ passing candidates, which fill the capacity, so every project taken is a conventional candidate with probability of being worthwhile equal to the predictive value $\operatorname{PPV}(p_{\mathrm h})$. The expected output is $m$ times that value, which is the output without the generated stream. The difference from the indistinguishable case, where generated candidates displace conventional ones at random, is the displacement of \cref{prop:displacement}.
+\end{proof}
+
+The result states what recovery is possible and what it does not do. Provenance prevents displacement but does not allow the generated stream's worthwhile candidates to be used, since they are never reached. If the capacity is not exhausted by the conventional stream, the remainder can be filled from the generated stream, and the screen then trades discarded value against displacement. Provenance itself costs something to establish and to maintain against attempts to mimic it, which relates the question here to the effort-evidence problem of \cref{ch:effort}.
+
+\section{An opportunity-cost-adjusted measure of productivity}
+
+Counts of validated discoveries do not reveal what the same resources would otherwise have produced. For an intervention such as the introduction of a generated stream, define the \defn{net contribution}
+\[
+\mathcal N=D_{\mathrm{with}}-D_{\mathrm{without}},
+\]
+the difference between the expected number of validated discoveries with the intervention and the expected number that would have resulted from the same capacity without it. The opportunity-cost-adjusted productivity of the research system with respect to the intervention is $\mathcal N$ divided by the resources consumed. \cref{prop:displacement} shows that $\mathcal N$ can be negative when the intervention adds worthless candidates and capacity binds, even though the intervention itself generated true positives. The gross count of discoveries attributed to the generated stream is positive in \cref{ex:displacement}, while the net contribution is negative, and it is the net contribution that bears on whether the system is better off.
+
+The quantity requires a counterfactual, and counterfactuals are not directly observed. Estimating $D_{\mathrm{without}}$ needs either a comparison with periods or institutions lacking the intervention, or a model of the screening process, and each introduces its own assumptions. The measure is therefore a specification of what must be estimated and not a statistic that can be read from records. Its absence from standard metrics explains why the displacement described above can be invisible in counts of output while still reducing the useful work performed.

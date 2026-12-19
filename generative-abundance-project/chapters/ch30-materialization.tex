@@ -1,0 +1,34 @@
+% STATUS: draft
+\chapter{The Materialization of Computational Misconceptions}
+\label{ch:materialization}
+\chaptermark{Materialization of Computational Misconceptions}
+
+Generated representations become material commitments through the chain
+\[
+\text{Representation}\longrightarrow\text{Decision}\longrightarrow\text{Investment}\longrightarrow\text{Infrastructure}.
+\]
+Defective propositions become embodied in software, organizational procedures, manufactured commodities and physical environments. A defect that is cheap to correct at the stage of representation is expensive to correct after it has been built into a structure that others depend on, and the stages differ also in who bears the cost.
+
+\section{Rising cost of correction}
+
+Let a defect be corrected at stage $k\in\{0,1,2,3\}$ (representation, decision, investment, infrastructure) at cost $c_k=c_0g^k$ with growth factor $g>1$. The growth is a stipulation. It reflects dependencies accumulating at each stage, and the factor varies by domain and is an empirical quantity. An artifact is defective with probability $\delta$. Early verification at stage $0$ costs $v$ per artifact and detects the defect with certainty. Without it, a defect is discovered at stage $m$.
+
+\begin{proposition}[Break-even defect probability]\label{prop:breakeven}
+Early verification lowers the expected cost of an artifact if and only if
+\[
+\delta>\delta^*=\frac{v}{c_0\,(g^m-1)} .
+\]
+\end{proposition}
+\begin{proof}
+With verification the expected cost is $v+\delta c_0$. Without it the expected cost is $\delta c_0g^m$. The first is smaller if $v<\delta c_0(g^m-1)$.
+\end{proof}
+
+\begin{example}\label{ex:breakeven}
+Let $v=c_0$, $g=3$ and $m=3$. Then $\delta^*=1/26=3.8$ percent. If the defect probability is above $3.8$ percent per artifact, verification at the representation stage pays. Below it, an owner who bears the downstream cost of each artifact does best not to verify.
+\end{example}
+
+The proposition has a consequence in the setting of abundance. As the volume of artifacts grows and the defect probability per artifact falls, because the dilution described in \cref{ch:residual} reduces the fraction of artifacts that are defective, the individually rational policy may be to stop verifying. The aggregate cost is then $N\delta c_0g^m$ for $N$ artifacts, which grows with $N$ at a fixed $\delta$ and remains large though each artifact is individually unlikely to be defective. A threshold below which no artifact is worth verifying is compatible with a total of downstream corrections that exceeds the cost of verifying the whole.
+
+\section{Persistence}
+
+A defect built into infrastructure persists for the lifetime of the structure. If infrastructure has mean lifetime $L$, the attrition rate is $1/L$, and the model of \cref{ch:pollution} gives a steady-state stock of embodied defects equal to the inflow multiplied by $L$. At an inflow of ten defects a year and a lifetime of thirty years the steady stock is three hundred, and correcting a materialized defect is by the cost schedule above far more expensive than preventing it. The remedy that these considerations point to is verification at the stage of representation and of decision, where the cost schedule is lowest, and the obstacle is that these stages are those at which each decision is least obviously consequential.

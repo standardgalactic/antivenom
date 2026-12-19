@@ -1,0 +1,41 @@
+% STATUS: draft
+\chapter{Temporal Logic of Consent and Institutional Transformation}
+\label{app:L}
+\chaptermark{Temporal Logic of Consent}
+
+A trace semantics for the consent relation of \cref{ch:consent} yields the renewal results stated there.
+
+\section{Trace semantics}
+
+A history is a sequence of institutional states $\sigma_0,\sigma_1,\dots$ with events $\epsilon_t$ that occur between states, drawn from a set that includes changes of ownership, leadership, technological capability and jurisdiction, and renewals of consent. Let $\mathrm{Void}(\epsilon,\sigma)$ hold if the subject would not consent to purpose $p$ in the state reached by event $\epsilon$ from $\sigma$. Define validity of consent given at time $s$ by
+\[
+\mathrm{Valid}_s(t)\iff\forall r\in(s,t]\;\neg\mathrm{Void}(\epsilon_r,\sigma_{r-1}),
+\]
+so that validity holds at $t$ if no voiding event has occurred since $s$. In temporal logic terms, $\mathrm{Valid}$ is the formula $\neg\mathrm{Voided}\ \mathcal S\ \mathrm{Consent}$, where $\mathcal S$ is the since operator, true at $t$ when consent was given at some earlier time and the proposition $\mathrm{Voided}$ has been false at every time since.
+
+\begin{proposition}[Monotonicity and renewal]\label{prop:monoconsent}
+For fixed $s$, $\mathrm{Valid}_s(t)$ is nonincreasing in $t$: once false it is false at every later time until a renewal event at time $s'>t$ begins a new interval. With renewals at times $s_0<s_1<\dots$, validity at $t$ is determined by the most recent renewal.
+\end{proposition}
+\begin{proof}
+The condition is a universally quantified statement over a growing interval, so enlarging the interval can only falsify it. A renewal replaces $s$ by $s'$ and discards earlier events from the quantifier.
+\end{proof}
+
+\section{Renewal interval}
+
+Suppose voiding events arrive at rate $h$ and consent is renewed at intervals $\Delta$. The expected valid time in an interval is $\int_0^\Delta e^{-ht}dt=(1-e^{-h\Delta})/h$, so the expected fraction of time spent under lapsed consent is
+\[
+\ell(\Delta)=1-\frac{1-e^{-h\Delta}}{h\Delta},
+\]
+which is the expression of \cref{ch:consent}. Let a renewal cost $\kappa$ and a harm rate $w$ per unit time under lapsed consent give a cost per unit time
+\[
+\mathcal C(\Delta)=\frac\kappa\Delta+w\,\ell(\Delta).
+\]
+
+\begin{proposition}[Optimal renewal]\label{prop:renewal}
+$\ell$ is increasing and concave in $\Delta$ with $\ell(0^+)=0$ and $\ell(\infty)=1$. The cost $\mathcal C$ has an interior minimizer $\Delta^*$ whenever $\kappa>0$ and $w>0$, and $\Delta^*$ increases with $\kappa/w$ and decreases with $h$.
+\end{proposition}
+\begin{proof}
+Expanding for small $h\Delta$, $\ell(\Delta)\approx h\Delta/2$, so $\mathcal C\to\infty$ as $\Delta\to0$ because of the term $\kappa/\Delta$. As $\Delta\to\infty$, $\mathcal C\to w$, and the derivative of $\mathcal C$ is negative for small $\Delta$ and positive past the minimizer, since $\kappa/\Delta$ decays while $w\ell$ increases toward $w$. Comparative statics follow from the first-order condition $-\kappa/\Delta^2+w\ell'(\Delta)=0$.
+\end{proof}
+
+With $h=0.1625$ per year, $\kappa=1$ and $w=5$, the minimizing interval is $\Delta^*=1.7$ years with cost $1.22$ per year. Renewing every year costs $1.39$ and every ten years $2.63$. The cost of renewal that falls on the subject and the cost of lapse are of the same order, and the optimum is set by their ratio and by the rate of change of the institution, a rate that the institution rather than the subject controls and that can be lowered only by commitments that restrict the changes themselves.

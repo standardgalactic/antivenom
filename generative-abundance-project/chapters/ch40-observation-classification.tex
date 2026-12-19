@@ -1,0 +1,39 @@
+% STATUS: draft
+\chapter{From Observation to Administrative Classification}
+\label{ch:classification}
+
+Observable behavior is transformed into institutional categories. Security-relevant evidence is distinguished from inferred dispositions, political disagreement, commercial undesirability and speculative psychological classification \cite{scott1998,foucault1977}. An observation is a record of an act. A disposition is an inference about what a person is likely to do, and a category is an administrative label to which consequences are attached. Each step discards information and adds assumptions, and the legitimacy of the consequence depends on the reliability of the whole chain and not on that of its last link.
+
+\section{Chains of inference}
+
+Let an individual be classified through $k$ successive inferences, from raw observation to behavior, to disposition, to risk and to category. Suppose step $i$ is correct with probability $r_i$ given that the previous steps were correct.
+
+\begin{proposition}[Reliability of a chain]\label{prop:chain}
+The probability that the final category is the correct one is at least $\prod_{i=1}^kr_i$, with equality when an error at any step always propagates to an incorrect category. It is at most the reliability $r_{\min}$ of the weakest step when an error at that step is never repaired downstream.
+\end{proposition}
+\begin{proof}
+The event that all steps are correct has probability $\prod_ir_i$ by the chain rule, and it implies a correct category, which gives the lower bound. Equality holds if every incorrect path ends in an incorrect category. If an error at the weakest step cannot be repaired downstream, a correct category requires a correct weakest step, which bounds the probability by $r_{\min}$.
+\end{proof}
+
+\begin{example}\label{ex:chain}
+Four inferential steps each correct with probability $0.9$ give a chain reliability of $0.656$ when errors propagate. Each step taken alone appears reliable, and about one case in three receives an incorrect category.
+\end{example}
+
+The distinction between security-relevant evidence and inferred disposition is the distinction between the first and later steps of the chain. Evidence of an act can support consequences proportionate to the act. A disposition inferred from association, expression or demographic features rests on every step that connects it to the observation, and a political disagreement, a commercial inconvenience or a psychological classification enters at steps whose reliability is the subject of \cref{ch:inverse}.
+
+\section{Coarsening}
+
+Categories are coarse. The state in the simplification of populations into administratively legible units is a standard theme of the study of state projects \cite{scott1998}, and its formal content is the following. Let observation cells have equal mass and let $\pi_c$ be the probability that the property of interest holds in cell $c$. A classifier that acts on the cell predicts the property when $\pi_c>1/2$, with error $\min(\pi_c,1-\pi_c)$ in that cell.
+
+\begin{proposition}[Coarsening raises error]\label{prop:coarsening}
+If a classifier depends on the observation only through a coarser category, its Bayes error is at least that of the best classifier on the finer observation, and the inequality is strict when some category merges cells on opposite sides of $1/2$ with unequal posteriors.
+\end{proposition}
+\begin{proof}
+The Bayes error is the expected value of $\min(\pi,1-\pi)$ over the partition cells, and $\min(\cdot,1-\cdot)$ is concave. By Jensen's inequality, averaging $\pi$ within a merged cell does not decrease the expected value of the minimum. Strictness follows from strict concavity at points on opposite sides of $1/2$.
+\end{proof}
+
+\begin{example}\label{ex:coarsening}
+Four equal-mass cells have $\pi=0.1,0.3,0.6,0.9$ and Bayes error $(0.1+0.3+0.4+0.1)/4=0.225$. Merging the middle two into one category with $\pi=0.45$ gives error $0.25(0.1)+0.5(0.45)+0.25(0.1)=0.275$. In the merged category, each person is treated according to a probability that applies to neither of the original groups.
+\end{example}
+
+The administrative cost of coarsening falls on individuals whose cells differ from the category average, and is the individual-level error of a decision that is optimal for the category. A rule that is justified on average is not thereby justified for the individual, which is the reason that the right to contest a classification of \cref{ch:procedural} is a requirement and not a courtesy.

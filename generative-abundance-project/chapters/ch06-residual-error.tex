@@ -1,0 +1,41 @@
+% STATUS: draft
+\chapter{The Residual-Error Scaling Theorem}
+\label{ch:residual}
+
+Improvements in the accuracy of generative systems are usually reported as proportions: the fraction of outputs containing an error, the fraction of answers judged incorrect on a benchmark. A proportion can fall while the quantity it multiplies rises faster, and what a society must absorb is the quantity.
+
+Let $\varepsilon(N)$ denote the \defn{defective fraction}, the proportion of generated artifacts that assert at least one claim outside $\Kspace$ while presenting it as warranted, and let $G(N)$ denote the aggregate number of artifacts generated, both as functions of a scale parameter $N$ such as the number of users, the number of queries or the deployment period. The \defn{residual epistemic defects} are
+\[
+D(N)\;=\;\varepsilon(N)\,G(N).
+\]
+The parameter $N$ could equally be time, and the discussion is written in terms of a generic scale to keep the algebra uniform.
+
+\begin{theorem}[Residual defect scaling]\label{thm:residual}
+Suppose that as $N\to\infty$
+\[
+G(N)\sim c_G N^{\alpha},\qquad \varepsilon(N)\sim c_\varepsilon N^{-\beta},
+\]
+with constants $c_G,c_\varepsilon>0$ and exponents $\alpha,\beta>0$, where $f\sim g$ means $f/g\to1$. Then
+\[
+D(N)\;\sim\;c_Gc_\varepsilon\,N^{\alpha-\beta}.
+\]
+Consequently $D(N)\to\infty$ if $\alpha>\beta$, $D(N)\to c_Gc_\varepsilon$ if $\alpha=\beta$, and $D(N)\to0$ if $\alpha<\beta$.
+\end{theorem}
+\begin{proof}
+The limit of a product is the product of the limits, so
+\[
+\frac{D(N)}{c_Gc_\varepsilon N^{\alpha-\beta}}
+=\frac{G(N)}{c_GN^{\alpha}}\cdot\frac{\varepsilon(N)}{c_\varepsilon N^{-\beta}}\;\longrightarrow\;1\cdot1 .
+\]
+The three cases follow from the behavior of $N^{\alpha-\beta}$.
+\end{proof}
+
+The theorem is elementary, and its importance lies in what it excludes. A strictly decreasing defective fraction, which is how progress in accuracy is described, is compatible with absolute defect production that grows without bound, and in the regime $\alpha>\beta$ every improvement in the proportion is accompanied by a worse total. When $N$ is time and both quantities change exponentially, with $G(t)=G_0e^{gt}$ and $\varepsilon(t)=\varepsilon_0e^{-ht}$, then $D(t)=G_0\varepsilon_0e^{(g-h)t}$ and defects grow exactly when the volume growth rate $g$ exceeds the rate $h$ at which the error rate falls.
+
+\begin{example}\label{ex:halving}
+If the defective fraction halves each year, so $h=\ln2$, and the volume of generated artifacts triples each year, so $g=\ln3$, then the annual ratio of defects is $3\cdot\tfrac12=1.5$. The proportion of defective outputs falls by half every year while the number of defective outputs rises by half every year.
+\end{example}
+
+Three qualifications bear on how the result is applied. First, the defective fraction measured on a benchmark is a property of the benchmark distribution, whereas $D$ is determined by the deployed distribution, which is broader and contains many questions on which the system's competence has not been assessed. A decline in $\varepsilon$ on the former need not transfer to the latter, and the exponent $\beta$ for the deployed distribution may be smaller than the one reported. Second, the defects counted are those presented as warranted, and a defect that is flagged as uncertain by the system or caught by a downstream check does not enter $D$ in the same way. This is why the screening capacity treated in \cref{ch:queueing} is essential to any assessment of net harm. Third, a defect is not a unit of harm. The harm attached to a defective artifact depends on where it is used, and an unweighted count assigns equal weight to a harmless error in an idle draft and a consequential error in a clinical or structural decision. The weighted version replaces $D(N)$ by $D_w(N)=\sum_i w_i\mathbf 1[\text{defective}_i]$. If the weights are bounded below by $w_{\min}>0$ on a fixed positive fraction of defects, then $D_w(N)\ge w_{\min}\,\theta\,D(N)$ for that fraction $\theta$ and the divergence for $\alpha>\beta$ carries over. If the weights are in addition bounded above, $D_w(N)$ has the same exponent as $D(N)$. Without a uniform upper bound, rare catastrophic weights can make $D_w$ grow faster than $D$, and without a lower bound it can grow more slowly.
+
+For the evaluation of models and safety benchmarks the implication is that proportional metrics are not sufficient statistics for aggregate consequence. A complete assessment reports the volume of deployment, the defective fraction on the distribution actually encountered, and the weight distribution of the consequences, and a system whose accuracy improves may nonetheless deserve more concern at civilizational scale than its predecessor.

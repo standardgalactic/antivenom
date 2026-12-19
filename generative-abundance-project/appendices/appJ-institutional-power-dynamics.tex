@@ -1,0 +1,61 @@
+% STATUS: draft
+\chapter{Dynamical Systems of Institutional Power Accumulation}
+\label{app:J}
+\chaptermark{Dynamics of Institutional Power}
+
+The linear model of \cref{ch:capital} has a bounded counterpart in which total power is limited by a shared resource.
+
+\section{Competitive logistic growth}
+
+Two institutions with power $p_1,p_2\ge0$ share a resource capacity $K$ and grow at intrinsic rates $r_1,r_2>0$:
+\[
+\dot p_i=r_ip_i\Bigl(1-\frac{p_1+p_2}{K}\Bigr).
+\]
+Let $P=p_1+p_2$ and let $x_i=p_i/P$ be the share of institution $i$.
+
+\begin{proposition}[Shares and lock-in]\label{prop:logisticshare}
+The shares satisfy $\dot x_1=(1-P/K)\,x_1x_2\,(r_1-r_2)$, and the log odds of the shares evolve by
+\[
+\ln\frac{x_1(t)}{x_2(t)}=\ln\frac{x_1(0)}{x_2(0)}+(r_1-r_2)\,\tau(t),\qquad \tau(t)=\int_0^t\Bigl(1-\frac{P(s)}{K}\Bigr)ds .
+\]
+If $P(0)<K$, then $P(t)\to K$ and $\tau(t)$ converges to a finite limit $\tau_\infty$. The long-run odds are the initial odds multiplied by $e^{(r_1-r_2)\tau_\infty}$, and the faster-growing institution does not come to dominate.
+\end{proposition}
+\begin{proof}
+Differentiating $x_1=p_1/P$ gives $\dot x_1=\dot p_1/P-p_1\dot P/P^2=(1-P/K)\bigl[r_1x_1-x_1(r_1x_1+r_2x_2)\bigr]=(1-P/K)x_1x_2(r_1-r_2)$. The log-odds follow from $\frac d{dt}\ln(x_1/x_2)=\dot x_1/x_1-\dot x_2/x_2=(1-P/K)(r_1-r_2)$. The total satisfies $\dot P=(r_1x_1+r_2x_2)P(1-P/K)$, whose growth rate lies between $r_1$ and $r_2$, so $P$ approaches $K$ exponentially and $1-P/K$ is integrable.
+\end{proof}
+
+The advantage in growth rate matters only while the resource is unsaturated. With $r_1=0.2$, $r_2=0.1$, $K=1$, and initial powers of $0.005$ each so that $P(0)=0.01$, numerical integration gives $\tau_\infty\approx26.1$, the odds are multiplied by $e^{0.1\times26.1}\approx13.7$, and the faster institution, which began with an equal share, ends with about $93$ percent. The advantage is large and nonetheless finite. A larger initial endowment multiplies the odds by a constant and does not interact with the rate advantage.
+
+\section{Relation to the linear model}
+
+The linear model of \cref{prop:divergence} gives unbounded divergence of ratios because growth is unconstrained. The bounded model shows that the divergence stops when the shared resource is exhausted, which is when an institution's advantage has converted into a share. The structural implication is that early advantages, such as a head start in conversion efficiency, are converted into permanent shares during the period of expansion, and later competition on efficiency changes little. Cross-dimensional reinforcement can be added by letting $r_i$ depend on the power of institution $i$ in other dimensions, which preserves the log-odds identity with $r_i$ replaced by a time-dependent rate.
+
+\section{A coupled system of the main mechanisms}
+
+The mechanisms of \cref{ch:abundance} through \cref{ch:ecological} have so far been analyzed one at a time. They share a driver, the cost $c$ of generating an artifact, and a single system can be written in which each acts. Let artifacts arrive at the rate $Q(c)=Ac^{-\eta}$. Verification capacity is $\mu(P)=\mu_0/(1+\nu P)$, falling with the stock $P$ of unremediated defects at a rate governed by $\nu\ge0$, so that pollution consumes the effort that would verify new work. Unverified artifacts flow at $u=\max\{0,\,Q(c)-\mu(P)\}$, and a fraction $\delta$ of them is defective. The pollution stock obeys the bistable law of \cref{thm:bistable}, and an ecological stock $r$ is drawn down in proportion to activity:
+\[
+\dot P=\delta\max\{0,\,Q(c)-\mu(P)\}-h(P),\qquad h(P)=\frac{R_0}{1+\psi P}+d\,P,
+\]
+\[
+\dot r=\rho r\Bigl(1-\frac rK\Bigr)-\varepsilon\,Q(c).
+\]
+Here $R_0$ is the remediation capacity of the clean state, written $\theta\mu_0$ in \cref{ch:pollution}. Generation cost enters only through $Q(c)$, so that the system has one external parameter, and the three stocks of backlog, pollution and ecology respond to it through three different thresholds.
+
+\begin{proposition}[Regime thresholds]\label{prop:thresholds}
+Let $a=\sqrt{R_0\psi/d}>1$ and $h_{\min}=(d/\psi)(2a-1)$. In terms of the arrival rate $Q=Q(c)$, which rises as $c$ falls, the system changes qualitatively at the following values.
+Verification capacity is exceeded for $Q>\mu_0$. A polluted equilibrium coexists with the clean one for $Q>\mu_0+h_{\min}/\delta$ when $\nu=0$, and the clean state ceases to exist for $Q>\mu_0+R_0/\delta$, for every $\nu\ge0$. The ecological stock has no equilibrium, and reaches zero in finite time, for $Q>\rho K/(4\varepsilon)$.
+\end{proposition}
+\begin{proof}
+At $P=0$ the capacity is $\mu_0$, so the unverified flow is positive exactly when $Q>\mu_0$, and the clean state is an equilibrium with $\dot P<0$ exactly when $\delta(Q-\mu_0)<h(0)=R_0$, which gives the third threshold for every $\nu$, because $\mu(0)=\mu_0$. For $\nu=0$ the pollution equation is $\dot P=g-h(P)$ with $g=\delta(Q-\mu_0)$ constant, and \cref{thm:bistable} gives coexistence for $h_{\min}<g<R_0$. The ecological equation is that of \cref{prop:msy} with extraction $e=\varepsilon Q$, whose threshold is $\rho K/4$.
+\end{proof}
+
+\begin{proposition}[Feedback widens hysteresis]\label{prop:feedbackwidens}
+If a polluted stable equilibrium exists for $\nu=0$ at some $Q$, it exists, at a pollution level at least as high, for every $\nu>0$ at the same $Q$. The range of $Q$ over which a polluted state is available after being reached therefore does not shrink as $\nu$ increases.
+\end{proposition}
+\begin{proof}
+Let $F_\nu(P)$ denote the right side of the pollution equation. Since $\mu(P)\le\mu_0$ for $\nu\ge0$, $F_\nu(P)\ge F_0(P)$ for every $P$. At a polluted stable equilibrium $P_2$ of $F_0$ we have $F_0(P_2)=0$, hence $F_\nu(P_2)\ge0$. As $F_\nu(P)\to-\infty$ when $P\to\infty$, $F_\nu$ has a largest zero at or above $P_2$, and at it $F_\nu$ crosses from positive to negative, so it is stable.
+\end{proof}
+
+With the parameters of \cref{ex:bistable}, $\mu_0=200$, $A=100$, $\eta=1.5$, $\delta=0.1$ and, for the ecological stock, $\rho=0.5$, $K=100$ and $\varepsilon=0.04$, the thresholds in arrivals are $200$, $291.4$, $300$ and $312.5$, and in generation cost, using $c=(A/Q)^{1/\eta}$, they are $0.630$, $0.490$, $0.481$ and $0.468$. As cost falls from one, capacity is the first to bind, then a polluted state becomes available, then the clean state is lost, and last the ecological stock is overdrawn. The ordering depends on the stipulated coefficients. Because $\varepsilon$ is independent of the others, a value of $\varepsilon$ above $0.0625$ would place the ecological threshold at a larger $c$ than the capacity threshold, and a system that had provided verification for all arrivals would still be depleting its ecological stock. Each threshold is a necessary rather than a sufficient condition for harm in its own domain, and none implies the others.
+
+The hysteresis can be traced by moving $c$ slowly down and then up, following the stable equilibrium continuously and jumping only when it disappears. With $\nu=0$ the system becomes polluted when $c$ falls to $0.481$ and recovers when $c$ rises to $0.490$, a difference of $0.01$ in $c$. With $\nu=0.02$ the fall into the polluted state is unchanged, since it occurs at $P=0$ where the feedback has no effect, and recovery requires $c$ to rise to $0.521$, a difference of $0.04$. The return path is therefore about four times as long with the feedback as without, and the cost relief required for recovery exceeds the reduction that caused the failure. These figures follow from a one-dimensional quasi-static continuation computed by the script \texttt{scripts/coupled\_system.py}, with the pollution parameters of \cref{ex:bistable} and no further tuning, and they describe the stipulated system only. Ecological collapse, once reached, is not reversed by raising $c$ in this model, since $r=0$ is absorbing.

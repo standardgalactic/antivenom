@@ -1,0 +1,59 @@
+% STATUS: draft
+\chapter{Population-Scale Intellectual Production}
+\label{ch:population}
+
+Generative capability is distributed across a population. If user $i$ produces $g_i$ artifacts over a period, aggregate production over $N$ users is
+\[
+G_N=\sum_{i=1}^{N}g_i .
+\]
+The exponent $\alpha$ in the residual-defect theorem of \cref{ch:residual} is a property of how $G_N$ grows with $N$, and it is determined by the distribution of the $g_i$. Whether $\alpha=1$, as for a homogeneous population, or exceeds one depends on the tail of that distribution.
+
+\section{Homogeneous populations}
+
+If the production rates are independent and identically distributed with finite mean $\mu$, the strong law of large numbers gives $G_N/N\to\mu$ almost surely, so aggregate production is linear in the population, and $\alpha=1$ in \cref{thm:residual}. Defects then diverge only if the defective fraction declines more slowly than $N^{-1}$. This is the benign case for the scaling argument and it applies when production is bounded by individual limits on time and attention.
+
+\section{Heavy-tailed production}
+
+Production is not homogeneous in practice. A small fraction of producers generate a disproportionate share, and the largest are automated. A standard model for such inequality is a Pareto tail, $\Pr(g_i>x)=x^{-a}$ for $x\ge1$, with tail index $a>0$. The mean is finite if $a>1$ and infinite if $a\le1$.
+
+\begin{theorem}[Aggregate production under heavy tails]\label{thm:heavytail}
+Let $g_1,\dots,g_N$ be independent with $\Pr(g_i>x)=x^{-a}$ for $x\ge1$ and $0<a<1$. Then $G_N=\Theta_p\bigl(N^{1/a}\bigr)$: for every $\delta>0$ there exist constants $0<t<T<\infty$ such that, for all sufficiently large $N$,
+\[
+\Pr\bigl(t\,N^{1/a}\le G_N\le T\,N^{1/a}\bigr)\;\ge\;1-\delta .
+\]
+\end{theorem}
+\begin{proof}
+Put $M=N^{1/a}$. \emph{Lower bound.} Since $G_N\ge\max_ig_i$ and $\Pr(\max_ig_i\le tM)=\bigl(1-(tM)^{-a}\bigr)^N=\bigl(1-t^{-a}/N\bigr)^N\to\exp(-t^{-a})$, choose $t$ small enough that $\exp(-t^{-a})<\delta/2$. \emph{Upper bound.} Fix $c>0$ and let $\tilde g_i=g_i\mathbf 1[g_i\le cM]$. Then $\Pr(\exists i:g_i>cM)\le N(cM)^{-a}=c^{-a}$. Also
+\[
+\Exp[\tilde g_i]=a\int_1^{cM}x^{-a}\,dx+\Pr(g_i>cM)\cdot0\;\le\;\frac{a}{1-a}(cM)^{1-a},
+\]
+so $\Exp\bigl[\sum_i\tilde g_i\bigr]\le\frac{a}{1-a}N(cM)^{1-a}=\frac{a}{1-a}c^{1-a}M$, using $NM^{-a}=1$. By Markov's inequality, $\Pr\bigl(\sum_i\tilde g_i>\lambda M\bigr)\le\frac{a\,c^{1-a}}{(1-a)\lambda}$. On the complement of the two bad events, $G_N=\sum_i\tilde g_i\le\lambda M$. Choosing $c$ large and then $\lambda=T$ large makes the total probability of the bad events less than $\delta/2$, and the two bounds combine.
+\end{proof}
+
+In this regime the aggregate grows as $N^{1/a}$, which is faster than linear, so $\alpha=1/a>1$ in \cref{thm:residual}. The residual defects then diverge whenever $1/a>\beta$, which is a weaker requirement on the growth of volume than in the homogeneous case, since $\beta$ would have to exceed $1/a>1$ to restore boundedness. The largest producer holds a share of the total that is bounded away from zero with probability bounded away from zero, as the two bounds of the proof together show, which is a feature of the stable-law theory for tail indices below one \cite{feller1971}, so that aggregate production is governed by the behavior of the most prolific producers and not by the typical user. Evidence that the typical user's output is modest therefore says little about aggregate volume.
+
+\section{Automated publishers}
+
+A second source of heterogeneity is a class of producers whose output rate differs from that of the rest by orders of magnitude. Let a fraction $f\in(0,1)$ of the population be automated publishers, each producing at rate $g_{\mathrm a}$, and let the remainder produce at rate $g_{\mathrm h}$. Aggregate production is $G_N=N\bigl[(1-f)g_{\mathrm h}+f\,g_{\mathrm a}\bigr]$, and the share contributed by automated publishers is
+\[
+\sigma=\frac{f\,g_{\mathrm a}}{(1-f)\,g_{\mathrm h}+f\,g_{\mathrm a}}.
+\]
+
+\begin{proposition}[Dominance of automated production]\label{prop:automated}
+For any fixed $f>0$, the share $\sigma\to1$ as $g_{\mathrm a}/g_{\mathrm h}\to\infty$. For any target share $\sigma^*<1$, automated publishers contribute at least $\sigma^*$ of production once $g_{\mathrm a}/g_{\mathrm h}\ge\dfrac{\sigma^*(1-f)}{(1-\sigma^*)f}$.
+\end{proposition}
+\begin{proof}
+Divide numerator and denominator by $g_{\mathrm h}$ and write $\rho=g_{\mathrm a}/g_{\mathrm h}$, so $\sigma=f\rho/\bigl((1-f)+f\rho\bigr)$. This increases to $1$ as $\rho\to\infty$. Solving $\sigma\ge\sigma^*$ for $\rho$ gives the stated threshold.
+\end{proof}
+
+\begin{example}\label{ex:automated}
+If one percent of producers are automated and each produces a thousand times as much as a human producer, then $f=0.01$ and $\rho=1000$, so $f\rho=10$ and $\sigma=10/(0.99+10)\approx0.91$. Ninety-one percent of the artifacts come from one percent of the population.
+\end{example}
+
+The example is a stipulation to show the arithmetic and does not describe any observed population.
+
+\section{Recursive content farms}
+
+When the outputs of automated publishers become inputs to further generation, production at the scale of a population inherits the recursive structure found earlier in \cref{prop:recursive}. A producer whose source material includes other producers' output expands the corpus available to every producer, and the aggregate then depends on the number of artifacts available to be recombined and not on the number of users. In the limit of a closed loop of publishers drawing only on one another's output, the population adds no new observations of the world, and the corpus grows without contact with it. Such a loop produces volume without adding to the stock of warranted claims, which is the distinction between $\Aspace$ and $\Kspace$ established in \cref{ch:prelim}, now realized at the scale of a population.
+
+The results above are properties of stipulated distributions. They show how the exponent in the residual-defect theorem depends on population structure, and which empirical quantities determine it: the tail index of the distribution of individual output, the share and relative rate of automated producers, and the degree to which generated material re-enters the source corpus. None of these is assumed here to take a particular value.

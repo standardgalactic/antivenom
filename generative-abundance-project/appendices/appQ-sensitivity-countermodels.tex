@@ -1,0 +1,113 @@
+% STATUS: draft
+\chapter{Sensitivity Analysis and Countermodels}
+\label{app:Q}
+\chaptermark{Sensitivity and Countermodels}
+
+Local sensitivities of selected quantitative results are reported, followed by the countermodels that mark the boundary of the claims of each part. A countermodel is a case in which the premises of a result are altered so that its conclusion fails, and its role is to state which premise carries the weight.
+
+\section{Local sensitivities}
+
+The elasticity of a quantity $y$ with respect to a parameter $x$ is $d\ln y/d\ln x$, the percentage change in $y$ per percentage change in $x$. Table~\ref{tab:elasticities} reports elasticities for three results from \cref{ch:pollution}, \cref{ch:baserate} and \cref{ch:ecological}, computed by central differences at the parameters of the corresponding examples.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llrr}
+\hline
+Result & Parameter & Value & Elasticity\\
+\hline
+Hysteresis threshold $h_{\min}$ & $\theta\mu_0$ & 10 & $+0.77$\\
+ & $\psi$ & 0.1 & $-0.23$\\
+ & $\delta$ & 0.5 & $+0.23$\\
+Predictive value & prevalence $\pi$ & $10^{-4}$ & $+0.990$\\
+ & sensitivity $s$ & 0.99 & $+0.990$\\
+ & false positives $f$ & 0.01 & $-0.990$\\
+Collapse time $T$ & extraction $e$ & 15 & $-3.97$\\
+\hline
+\end{tabular}
+\caption{Elasticities of selected results at the parameters of the examples in the corresponding chapters.}
+\label{tab:elasticities}
+\end{table}
+
+The positive predictive value has elasticity $\pm(1-\mathrm{PPV})$ in each of its three parameters, which follows from differentiating $\mathrm{PPV}=s\pi/(s\pi+f(1-\pi))$, and it is therefore close to $\pm1$ whenever the value is small. Reducing the false-positive probability by half roughly doubles the value in the rare-event regime. The hysteresis threshold is elastic mainly in the product $\theta\mu_0$ of the remediation parameters, and its elasticities sum to one because it is homogeneous of degree one in $(\theta\mu_0,\delta)$ jointly with $1/\psi$ scaled accordingly. The collapse time is highly elastic in extraction: at $e=13$ the time is $27.5$ units, at $e=15$ it is $10.3$ and at $e=20$ it is $4.7$, and as $e$ falls toward the maximum sustainable rate of $12.5$ the time diverges, so that estimates of how long a stock will last are least reliable exactly where extraction is closest to the sustainable limit.
+
+\subsection{Sign change in the amplification factor}
+
+The factor multiplying $\Exp[M_n]$ in \cref{prop:amplify}, with $\sigma=2$, changes sign at $\varrho=-1/\sigma=-0.5$. Table~\ref{tab:amplify} gives its value across $\varrho$.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{r|rrrrrrr}
+\hline
+$\varrho$ & $-1$ & $-0.7$ & $-0.5$ & $-0.25$ & $0$ & $0.5$ & $1$\\
+\hline
+Factor & $-1.00$ & $-0.27$ & $0.00$ & $0.25$ & $0.45$ & $0.76$ & $1.00$\\
+\hline
+\end{tabular}
+\caption{The factor $(1+\sigma\varrho)/\sqrt{1+\sigma^2+2\sigma\varrho}$ for $\sigma=2$.}
+\label{tab:amplify}
+\end{table}
+
+For any positive correlation or mild negative correlation the optimized choice is beneficial and increasingly so as $n$ grows, while for strongly negative correlation more optimization power increases the harm. The result depends on the institutional component being large relative to the social value, and on its correlation with it being known to the institution, which is rarely the case in practice.
+
+\subsection{Renewal interval}
+
+The optimal renewal interval of \cref{prop:renewal} is $1.72$ years at the baseline $h=0.1625$, $\kappa=1$ and $w=5$. Halving the rate of voiding events to $h=0.08$ lengthens it to $2.38$ years, and doubling to $h=0.325$ shortens it to $1.27$. Halving the harm rate to $w=2.5$ lengthens it to $2.54$ years and doubling to $w=10$ shortens it to $1.18$. The optimal cost per year is $0.87$, $1.22$ and $1.69$ for the three values of $h$, so the cost rises less than in proportion to the rate of change, by about forty percent for each doubling.
+
+\section{Operationalization of the principal quantities}
+
+Each quantity in the models corresponds to something that could in principle be measured, and the correspondence is the condition on which the models become testable. Table~\ref{tab:operational} states for each of twelve quantities an observable, a design that could estimate it, and the main threat to the estimate. The entries are proposals for measurement and not reports of measurements, and none of the values used in the examples of the chapters has been estimated in this way.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{p{0.14\textwidth}p{0.24\textwidth}p{0.29\textwidth}p{0.23\textwidth}}
+\caption{Proposed operationalization of the principal quantities.}\label{tab:operational}\\
+\hline
+Quantity & Observable & Design & Main threat\\
+\hline
+\endfirsthead
+\hline
+Quantity & Observable & Design & Main threat\\
+\hline
+\endhead
+Verification floor $v_{\min}$ & Time and cost to establish a consequential claim from primary evidence & Timed replication of a stratified sample of claims, by claim type, with the generating cost recorded separately & Verifiers differ in skill and tools, and tools lower cost over time\\
+Defect fraction $\varepsilon$ & Fraction of artifacts found defective by an independent audit & Random sample audited blind to source, with the audit standard fixed in advance & Definition of defect, and audit error\\
+Demand elasticity $\eta$ & Change in volume of artifacts per change in generation cost & Natural variation in price or access across platforms or periods & Confounding by quality and by changes in the audience\\
+Effective sources $N_{\mathrm{eff}}$ & Overlap in the root sources of a set of documents & Provenance tracing from documents to their earliest shared sources, then comparison with the document count & Incomplete provenance and paraphrase that hides shared origin\\
+Prevalence $\pi$ and false-positive probability $f$ & Rates in a labeled evaluation set that reflects deployment & Audit of a random sample of the screened population, by group & Evaluation sets that differ from the deployed population\\
+Cost of contesting $c$ & Money, time and risk borne in a contest & Survey and administrative records of contests, by group, with the outcome recorded & Selection into contesting, and unobserved risk\\
+Correction success $\varrho$ & Fraction of contested errors corrected & Administrative outcomes of contests, with errors confirmed independently & Contests that fail because the error was not real\\
+Voiding rate $h$ & Events that would change consent, per unit time & Records of changes of ownership, control, capability and jurisdiction for the institutions concerned & Events that are not recorded, and disagreement about what voids consent\\
+Audit probability $q$ & Fraction of claimed benefits examined later & Records of follow-up evaluations of funded projects, by size and field & Audits that are announced and therefore anticipated\\
+Positional intensity $\gamma$ & Weight of relative standing in choices of expenditure & Experiments that vary others' observed expenditure and measure the response & Laboratory settings that differ from markets\\
+Observation cost $\omega\varphi$ & Reduction in exploratory work when process records are retained & Comparison of drafting behavior under retained and unretained logging, assigned at random & Awareness of the experiment, and short horizons\\
+Extraction per artifact $\epsilon$ & Energy, water and materials per artifact over its life & Engineering accounts from facilities, allocated by workload & Allocation of shared infrastructure, and rebound in use\\
+\hline
+\end{longtable}
+}
+
+The entries differ in how much of the work is already possible. Provenance tracing, the audit of random samples, and administrative records of contests are routine in institutions that choose to keep them. Estimating $\eta$ and $\gamma$ needs variation that the investigator does not control, and so depends on natural experiments. The quantities that involve the verification floor and the cost of contesting cannot be observed without a decision to measure effort that is normally not recorded, and so are least likely to be estimated unless institutions are required to report them.
+
+\section{Countermodels}
+
+\subsection{Chapters 1 to 14}
+
+The verification-floor argument fails for claims whose checking cost falls with generation cost, which include formal claims with machine-checkable proofs, and the rebound then does not follow. If demand for artifacts saturates, verification expenditure is bounded, and if consequential empirical claims become a vanishing fraction of the output, it stays bounded for that reason. Overlap among sources makes many recompositions near duplicates, so the independence model of recomposition counts overstates diversity. If producer benefit saturates before the private cost binds, external cost changes who pays and not the volume. If the research system has slack capacity, added candidates raise the expected number of worthwhile projects, and if generated candidates have a higher prior of being worthwhile than conventional ones, their net contribution is positive. If provenance is reliable and cheap, displacement of conventional work is avoided, at the cost of discarding the generated stream. If the final experimental stage errs independently of the computational stages, odds multiply across stages and a pipeline can be informative from a low prior. If sources differ in the premises that bear on the error, the shared component is small and the ceiling on corroboration is high. If institutional bias is positively correlated with public value, institutional influence on the agenda improves its expected value.
+
+\subsection{Chapters 15 to 22}
+
+If commercial activity has positive net effect per unit, local and global performance agree, and for groups smaller than one plus benefit over external cost benevolence suffices. If harm per defective dollar is below nine times the benefit per sound dollar, the commercial sector is net positive at a ten percent defective share. If the pollution parameter $a$ is at most one, there is no bistability and no hysteresis. If remediation is supplied by independent firms, remediation revenue does not weaken the generator's incentive for accuracy. If the class of defects causes runtime failure, execution is informative about validity. If the behavior map is injective in the mental state and context is constant or known, inference from behavior is identified. With no nuisance component, validity equals the square root of reliability. If the persistence flag has no effect, persistence reflects heterogeneity of traits only and no lock-in occurs.
+
+\subsection{Chapters 23 to 30}
+
+If the cost of apparent sophistication remains type-dependent, separation survives cheaper production. If corroboration edges cost more than verification per claim, coherence is evidence. If every document has its own root, the effective number of sources equals the document count. If scores favor authentic items and imitators cannot raise theirs, ranking raises precision above the base rate. If appeal beyond quality is nonnegatively associated with quality, commercial selection raises expected quality at every intensity. If the probability of checking a forecast is near one, the distortion toward certainty is small. With an extrapolation factor below one, price converges to the fundamental and no divergence occurs. If the growth factor of the cost of correction is near one, early verification is rarely worth its cost and late correction is cheap.
+
+\subsection{Chapters 31 to 38}
+
+With no conversion between dimensions of capital each decays and no growth occurs. If survival depends on mission performance, selection raises mission weight. If the accounting horizon covers the delays, rankings agree with the full accounting. If expected sanctions plus the customer premium exceed contentious revenue, restraint is selected for, as \cref{prop:folk} shows through the discount-factor threshold. With no population structure the population contributes no information about the individual. With low rates of voiding change, consent remains valid for long periods. If observed failure carries no cost, observation does not reduce exploration. If trust-inducing behavior is costly for unreliable operators, it is evidence about the institution.
+
+\subsection{Chapters 39 to 48}
+
+With perfect inference steps the chain adds no error. With prevalence comparable to or above the false-positive probability, predictive value is high, and \cref{prop:twostage} shows that the benefit of added stages depends on the independence of their errors. If contesting is free, residual error is equal across groups. If speakers know they are not monitored, chilling does not occur. With no positional motive, equilibrium positional expenditure is zero. If extraction stays below the maximum sustainable rate the stock persists, as \cref{prop:multistock} makes precise for several stocks. If the preference optimum already respects the constraint, admissibility costs nothing. If the institutional component correlates positively with social value, optimization power improves outcomes. With a budget well above the minimum verification cost times the number of operations, certification is not binding. If generated items pass a provenance gate at the rate authentic ones do, gating gives no improvement over indiscriminate retention.

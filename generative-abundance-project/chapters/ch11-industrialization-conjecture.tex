@@ -1,0 +1,59 @@
+% STATUS: draft
+\chapter{The Industrialization of Scientific Conjecture}
+\label{ch:industrialization}
+
+A computational discovery pipeline begins with a very large number of candidate hypotheses, structures or designs, reduces them through successive screens, and carries a small remainder into experimental programmes. The structure is the same in drug discovery, materials science and the search for biological mechanisms. What differs among cases is the cost of each stage, and a feature common to all is that the count at each stage is easy to report while the proportion of that count that is correct is not.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lr}
+\toprule
+Stage & Count\\
+\midrule
+Initial computational search & 1,000,000\\
+Computationally screened candidates & 10,000\\
+Selected experimental programmes & 200\\
+Validated discoveries & Undetermined\\
+\bottomrule
+\end{tabular}
+\caption{Illustrative research-selection funnel, not an empirical estimate.}
+\label{tab:funnel}
+\end{table}
+
+The last row of \cref{tab:funnel} cannot be computed from the others. The number of candidates that survive a stage measures the stringency of the stage and says nothing about how many survivors are correct. Five properties of a candidate are often reported under the single word success and should be kept apart: \defn{computational novelty}, meaning that the candidate is absent from the corpus of known cases; \defn{statistical significance}, meaning that a test statistic exceeds a threshold; \defn{biochemical validation}, meaning that a controlled assay confirms the predicted activity; \defn{organism-level validation}, meaning that the effect is reproduced in a living system; and \defn{practical utility}, meaning that the result survives the conditions of use at acceptable cost. Each is a different kind of claim, established by different procedures, and success at one carries no entailment to the next.
+
+\section{Odds multiplication across stages}
+
+Let a candidate be worthwhile with prior probability $p_0$, and let stage $j$ pass a worthwhile candidate with probability $s_j$ and a candidate that is not worthwhile with probability $f_j$. The \defn{likelihood ratio} of stage $j$ is $L_j=s_j/f_j$. The posterior odds that a candidate is worthwhile, given that it has passed a set of stages, are its prior odds multiplied by the likelihood ratio of the joint pass event.
+
+\begin{proposition}[Odds multiplication]\label{prop:odds}
+If the outcomes of the stages are conditionally independent given the truth status of the candidate, the posterior odds after passing stages $1,\dots,J$ are
+\[
+\frac{p_0}{1-p_0}\prod_{j=1}^{J}L_j,
+\]
+and the expected number of survivors that are worthwhile is $N_0\,p_0\prod_js_j$, while the expected number of false survivors is $N_0(1-p_0)\prod_jf_j$.
+\end{proposition}
+\begin{proof}
+Under conditional independence the probability of passing all stages is $\prod_js_j$ for a worthwhile candidate and $\prod_jf_j$ for one that is not. Bayes' rule in odds form multiplies the prior odds by the ratio of these two products. The expected counts are $N_0$ times the corresponding joint probabilities.
+\end{proof}
+
+\begin{example}\label{ex:odds}
+Let $p_0=0.001$ and let each of two screens have $s=0.5$ and $f=0.01$, so that each has likelihood ratio $50$. The prior odds are $0.001/0.999\approx0.001001$. After one screen the odds are about $0.0501$ and the probability that a survivor is worthwhile is about $0.048$. After two screens that are conditionally independent the odds are about $2.50$ and the probability is about $0.714$.
+\end{example}
+
+The example shows that stages in series can transform a hopeless prior into a respectable posterior, which is the case for the pipeline, and the hypothesis on which it rests is conditional independence. Computational screens used in a pipeline frequently share inputs, training data, model families or the idealizations of one underlying theory, so that they err in the same way on the same candidates.
+
+\begin{proposition}[Redundant stages]\label{prop:redundant}
+Let $s_{12}$ and $f_{12}$ be the joint probabilities that a worthwhile and a non-worthwhile candidate pass both of two stages, so that the combined likelihood ratio is $L_{12}=s_{12}/f_{12}$. If every candidate that passes stage 1 also passes stage 2, then $s_{12}=s_1$, $f_{12}=f_1$ and $L_{12}=L_1$, so the second stage leaves the posterior odds unchanged. In general $L_{12}=L_1L_2$ only under conditional independence, and the ratio of the combined likelihood ratio to the independent one is $\dfrac{s_{12}}{s_1s_2}\cdot\dfrac{f_1f_2}{f_{12}}$.
+\end{proposition}
+\begin{proof}
+If the passing set of stage 1 lies inside that of stage 2, the probability of passing both equals the probability of passing stage 1, whatever the truth status. The general ratio follows from dividing $s_{12}/f_{12}$ by $(s_1/f_1)(s_2/f_2)$.
+\end{proof}
+
+In \cref{ex:odds}, if the second screen were redundant the odds would remain at $0.0501$ and the probability would remain $0.048$, rather than rising to $0.714$. The count of stages therefore reports nothing about the informativeness of the pipeline until the dependence among the stages is known. Computational stages that are generated by the same system, or checked by systems trained on the same data, are the case in which redundancy is most likely, and the final experimental stage is the one most likely to be conditionally independent of the earlier ones, since it is the stage that makes contact with the world.
+
+\section{The ladder of claims}
+
+The five properties above form a ladder in which each rung requires different evidence. Let $r_j$ denote the probability that a candidate which has achieved the $j$th rung also achieves the next. The probability that a candidate that has passed the first rung reaches the last is $\prod_jr_j$. If each of four conditional transitions has probability $0.2$, the probability of ascending the full ladder is $0.0016$, so that a first-rung success rate of one in a hundred translates to one validated result in sixty-two thousand five hundred candidates. The arithmetic does not assert that these are the transition probabilities of any actual programme. Its point is that the reported yield at the first rung is a poor guide to the yield at the last, and that the scarcity of validated results is set by the later rungs, the ones that require material work.
+
+The industrialization of conjecture in this sense raises the number of candidates at the first rung without changing the cost of the later ones. The fraction of subsequent experimental effort consumed by candidates that fail at a later rung is therefore a measure of what the pipeline's output costs, and a report that counts only first-rung successes presents the cheap part of the pipeline as its product.

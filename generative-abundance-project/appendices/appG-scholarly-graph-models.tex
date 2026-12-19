@@ -1,0 +1,31 @@
+% STATUS: draft
+\chapter{Graph-Theoretic Models of Synthetic Scholarly Ecosystems}
+\label{app:G}
+\chaptermark{Graph Models of Scholarly Ecosystems}
+
+The authority-capture result of \cref{ch:synthetic} extends to clusters that are not perfectly closed, and a counting argument gives the counting argument for the cost of fabricating corroboration.
+
+\section{Leaky clusters}
+
+Consider the random-surfer model of \cref{prop:capture}, with a cluster of $m$ vertices among $n$ and a fraction $\lambda$ of outside link-following steps entering the cluster. Let a fraction $\ell$ of link-following steps taken from inside the cluster leave it.
+
+\begin{proposition}[Mass of a leaky cluster]\label{prop:leaky}
+The stationary authority mass of the cluster is
+\[
+M=\frac{(1-\alpha)m/n+\alpha\lambda}{(1-\alpha)m/n+\alpha\lambda+(1-\alpha)(1-m/n)+\alpha\ell}.
+\]
+It is decreasing in $\ell$ and reduces to \cref{prop:capture} at $\ell=0$.
+\end{proposition}
+\begin{proof}
+Flow into the cluster is $(1-M)[(1-\alpha)m/n+\alpha\lambda]$. Flow out is $M[(1-\alpha)(1-m/n)+\alpha\ell]$, from teleportation to outside vertices and from followed links that leave. Equating the flows and solving for $M$ gives the formula.
+\end{proof}
+
+With $\alpha=0.85$, $n=10^6$, $m=1000$ and $\lambda=0.01$ the mass is $0.0546$ for $\ell=0$, $0.0518$ for $\ell=0.01$, and $0.0355$ for $\ell=0.1$. Capture is therefore robust to a modest leakage of outbound links, so a cluster need not be perfectly closed to retain most of its advantage, and the quantity that matters most is the inbound share $\lambda$.
+
+\section{Cost of fabricated corroboration}
+
+To give each of $n$ fabricated claims $k$ corroborating citations from within the fabricated set requires at least $kn$ edges, and this number is also sufficient by \cref{prop:coherencefree}. With edge cost $c_e$ the fabricated ecosystem costs $kc_en$. Verifying that each claim is genuine costs at least $v_{\min}n$ by the floor of \cref{ch:abundance}. The fabricated structure is cheaper than verification whenever $kc_e<v_{\min}$, and the ratio $v_{\min}/(kc_e)$ measures the advantage of the fabricator. Since edge creation is a generation cost and verification of a claim is a verification cost, the ratio is the asymmetry of \cref{prop:asymmetry} applied to the graph.
+
+\section{Detection by structure}
+
+A fabricated cluster that is dense inside and sparse to the outside has low conductance, the ratio of edges leaving the cluster to the total degree inside. Conductance can be computed from the graph, and a cluster with conductance far below that of comparable genuine clusters is suspicious. The defense is limited, since a fabricator can raise conductance by adding outward edges, at the cost of reducing the captured mass, as the leaky-cluster formula shows: with the numbers above, raising leakage from $0$ to $0.1$ reduces the mass from $0.0546$ to $0.0355$ and so costs the fabricator about a third of the advantage. A graph measure of authority can resist a given level of fabrication at a cost to the fabricator, but cannot prevent it.

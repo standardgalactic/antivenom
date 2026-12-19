@@ -1,0 +1,77 @@
+% STATUS: draft
+\chapter{Queueing Theory and Epistemic Congestion}
+\label{ch:queueing}
+
+Verification is performed by a limited number of people and institutions, and artifacts awaiting examination form a queue. The rebound analysis of \cref{ch:jevons} produced an arrival rate of artifacts for verification, and the present chapter asks what happens when that rate meets a finite service capacity. Three levels of model are used: a deterministic fluid model for qualitative behavior, a single-server stochastic model for stability and delay, and a model in which capacity itself degrades with backlog.
+
+\section{The fluid model}
+
+Let $B(t)\ge0$ denote the backlog of artifacts awaiting verification, $\lambda(t)\ge0$ the arrival rate and $\mu(t)\ge0$ the service capacity, both in artifacts per unit time. When the backlog is positive, $\dot B=\lambda-\mu$, and the backlog cannot become negative. Writing $X(t)=B(0)+\int_0^t(\lambda-\mu)\,ds$ for the unconstrained path, the backlog is the reflection of $X$ at zero,
+\[
+B(t)=X(t)+\max\Bigl\{0,\ \sup_{0\le s\le t}\bigl(-X(s)\bigr)\Bigr\}.
+\]
+The second term is the cumulative service capacity that went unused because the queue was empty.
+
+\begin{theorem}[Verification congestion]\label{thm:fluid}
+In the fluid model, $B(t)\ge X(t)$ for all $t$. Consequently, if $\liminf_{t\to\infty}\frac1t\int_0^t\bigl(\lambda-\mu\bigr)\,ds=\delta>0$, then $\liminf_{t\to\infty}B(t)/t\ge\delta$, so the backlog grows without bound at least linearly. If instead $\lambda\equiv\lambda_0<\mu_0\equiv\mu$ are constant, then $B(t)=\max\{0,B(0)-(\mu_0-\lambda_0)t\}$, and the backlog is cleared at time $B(0)/(\mu_0-\lambda_0)$ and remains empty.
+\end{theorem}
+\begin{proof}
+The reflection term is nonnegative, so $B\ge X$. Dividing by $t$ gives $B(t)/t\ge B(0)/t+\frac1t\int_0^t(\lambda-\mu)\,ds$ and the first claim follows by taking the limit inferior. For constant rates, $X(t)=B(0)-(\mu_0-\lambda_0)t$ is decreasing, its supremum of $-X$ over $[0,t]$ is $\max\{0,-X(t)\}$ and hence $B(t)=\max\{0,X(t)\}$.
+\end{proof}
+
+The theorem gives the persistent-overload criterion: arrivals exceeding capacity on average, by any positive margin, produce an unbounded backlog regardless of how large the capacity is, and no finite increase in capacity removes the conclusion if arrivals continue to grow. The condition is on long-run averages and so allows temporary surges.
+
+Combining the theorem with the verification model of \cref{ch:jevons}, suppose the arrival rate is the screened flow $\lambda(c)=Q(c)q(c)=Aq_0c^{\kappa-\eta}$ and capacity is a constant $\mu$. When $\eta>\kappa$ this arrival rate increases as generation cost falls.
+
+\begin{corollary}[Critical generation cost]\label{cor:criticalcost}
+Suppose $\eta>\kappa$ and $\mu>0$ is fixed. Then $\lambda(c)>\mu$ if and only if $c<c_{\mathrm{crit}}=(Aq_0/\mu)^{1/(\eta-\kappa)}$, and for any generation cost below $c_{\mathrm{crit}}$ maintained over time the backlog diverges by \cref{thm:fluid}.
+\end{corollary}
+\begin{proof}
+Solving $Aq_0c^{\kappa-\eta}>\mu$ for $c$ gives $c^{\eta-\kappa}<Aq_0/\mu$ since $\eta-\kappa>0$.
+\end{proof}
+
+\section{Stability and delay in a single-server queue}
+
+Stochastic fluctuation matters even below the overload threshold. In the simplest model, artifacts arrive in a Poisson stream of rate $\lambda$ and are verified one at a time with independent exponential service times of mean $1/\mu$. The \defn{utilization} is $\rho=\lambda/\mu$.
+
+\begin{proposition}[Single-server stability and delay]\label{prop:mm1}
+The queue has a stationary distribution if and only if $\rho<1$. In that case the number $L$ of artifacts in the system satisfies $\Pr(L=n)=(1-\rho)\rho^n$, with mean $\rho/(1-\rho)$, and the mean time $W$ an artifact spends in the system is $W=1/(\mu-\lambda)=1/\bigl(\mu(1-\rho)\bigr)$.
+\end{proposition}
+
+This is a standard result of queueing theory \cite{kleinrock1975}, and the relation $L=\lambda W$ between the mean number in the system and the mean sojourn time is Little's law \cite{little1961}. Its consequence for the present argument is that delay is not proportional to load. With $\mu$ fixed, utilization of $0.5$ gives a mean time in system of $2/\mu$, utilization of $0.9$ gives $10/\mu$, and utilization of $0.99$ gives $100/\mu$. An increase in arrivals of eighty percent, from $0.5\mu$ to $0.9\mu$, multiplies delay by five, and an increase of a further ten percent multiplies it by ten again. If arrivals double from $0.5\mu$ they reach $\mu$ and the queue is no longer stable.
+
+\section{Heterogeneous verification times}
+
+Artifacts do not require equal effort to verify. For a single server with Poisson arrivals and general independent service times $S$, the Pollaczek-Khinchine formula gives the mean time spent waiting before service as
+\[
+W_q=\frac{\lambda\,\Exp[S^2]}{2\bigl(1-\rho\bigr)},\qquad\rho=\lambda\,\Exp[S],
+\]
+when $\rho<1$ \cite{kleinrock1975}. The mean wait depends on the second moment of the service time and not only the mean.
+
+\begin{corollary}[Infinite delay under stability]\label{cor:heavyservice}
+If $\Exp[S]<\infty$ but $\Exp[S^2]=\infty$, then for every arrival rate with $\rho<1$ the queue is stable in the sense that the empty state recurs, yet the mean waiting time is infinite.
+\end{corollary}
+\begin{proof}
+With $\Exp[S]<\infty$ and $\rho<1$ the queue is positive recurrent, so the empty state recurs. The numerator $\lambda\Exp[S^2]$ of the Pollaczek--Khinchine formula is infinite while the denominator $2(1-\rho)$ is finite and positive, so $W_q=\infty$.
+\end{proof}
+
+Verification times can plausibly have heavy tails: most artifacts can be dismissed quickly while a small proportion require extended investigation, replication or the assembly of new instruments. In such a regime the capacity measured by the mean verification time is not the relevant limit, and an institution that appears to have spare capacity can still impose unbounded average delay on some artifacts. The corollary is an exact statement about the stipulated model and gives no estimate of the actual distribution of verification times.
+
+\section{Capacity that degrades with backlog}
+
+The preceding models treat capacity as independent of the queue. Reviewers who face large backlogs may work less carefully, withdraw from the process, or spend effort on triage. A simple representation takes capacity to fall with backlog as
+\[
+\mu(B)=\frac{\mu_0}{1+\gamma B},\qquad\gamma>0,
+\]
+where $\mu_0$ is the capacity of an empty queue and $\gamma$ measures the sensitivity of capacity to backlog, in inverse units of artifacts. With constant arrivals $\lambda$ the backlog obeys $\dot B=\lambda-\mu(B)$ on $B>0$.
+
+\begin{theorem}[Congestion collapse threshold]\label{thm:collapse}
+Let $0<\lambda<\mu_0$ and put $B^*=\dfrac{\mu_0/\lambda-1}{\gamma}>0$. Then $\dot B=\lambda-\mu(B)$ is negative for $B<B^*$, zero at $B^*$ and positive for $B>B^*$. Consequently, a queue started below $B^*$ converges to zero and remains empty, while a queue started above $B^*$ grows without bound, with $B(t)/t\to\lambda$.
+\end{theorem}
+\begin{proof}
+The function $f(B)=\lambda-\mu_0/(1+\gamma B)$ is strictly increasing on $B\ge0$, with $f(0)=\lambda-\mu_0<0$ and $f(B)\to\lambda>0$ as $B\to\infty$. Its unique zero solves $\lambda(1+\gamma B)=\mu_0$, which gives $B^*$. For $B_0<B^*$ the solution decreases and reaches zero in finite time since $f$ is bounded away from zero on $[0,B_0]$, and the reflection keeps it there. For $B_0>B^*$ the solution increases, remains above $B^*$, and satisfies $\dot B\to\lambda$ because $\mu(B)\to0$, so $B(t)/t\to\lambda$.
+\end{proof}
+
+The result shows that a system with ample capacity in the sense $\lambda<\mu_0$ can still be unstable, because the equilibrium at $B^*$ is a tipping point and not an attractor. A temporary surge in arrivals that pushes the backlog past $B^*$ is not corrected when the surge ends, since the reduced capacity at high backlog keeps the net inflow positive. The threshold $B^*$ falls as the sensitivity $\gamma$ rises and as the ratio $\lambda/\mu_0$ approaches one. Recovery requires an external intervention that reduces the backlog below the threshold, for example by suspending intake or temporarily adding capacity, and not merely the return of arrivals to their earlier level. This is the simplest representation of the positive feedback between backlog and capacity that the unified model of later chapters generalizes by letting capacity depend on the stock of defective artifacts as well.
+
+The functional form of $\mu(B)$ is a stipulation. The qualitative conclusion depends only on capacity falling to a value below the arrival rate at sufficiently high backlog, and it would fail if capacity were bounded below by a value exceeding $\lambda$, which is the case of capacity protected from congestion by institutional rules that prioritize or ration intake.

@@ -1,0 +1,48 @@
+% STATUS: draft
+\chapter{The Preservation of Causal Provenance}
+\label{ch:provenance}
+\chaptermark{Causal Provenance}
+
+The evidential force of a record resides in its causal relation to the event that it records, and a procedure that preserves the artifact while losing that relation preserves a depiction and not a record. Publication-centered systems treat the artifact as the unit of evidence. Where artifacts of every kind can be produced without the events they depict, the unit that carries evidential weight is the history that connects the artifact to an observation: the sensor that registered the event, each transformation applied, each custodian that held the result, and each correction or commitment made afterwards. The preservation of these histories is the condition under which representations remain distinguishable from simulations, corrigible and answerable to what occurred.
+
+\section{Records and simulations}
+
+A record differs from a simulation in the causal relation to the event it represents. Say that an artifact $a$ is \defn{causally downstream} of an event $e$ if the artifact would not exist in its actual form had $e$ not occurred, and write $\mathrm{Rec}(a,e)$ when $a$ depicts $e$ and is causally downstream of it.
+
+\begin{proposition}[Records are evidence of occurrence]\label{prop:record}
+$\mathrm{Rec}(a,e)$ implies $\mathrm{Realized}(e,W)$, whereas $\mathrm{Depicts}(a,e)$ alone does not, by \cref{prop:depicts}. The evidential force of an artifact therefore resides in the causal dependence, and a procedure that verifies depiction without verifying dependence has verified nothing about occurrence.
+\end{proposition}
+\begin{proof}
+If $a$ would not exist had $e$ not occurred, and $a$ exists, then $e$ occurred.
+\end{proof}
+
+In an environment where depictions are cheap, the verification effort is concentrated on dependence. Dependence is established through a chain of attestations from the event to the artifact, such as the sensor that registered the event, the transformation applied, and each custodian who held the record. Let a chain have $k$ links, each honest with probability $h$ and independent. The probability that the whole chain is honest is $h^k$. With $h=0.95$ and $k=10$ it is $0.599$, so a long human chain of attestation degrades in evidential value as it lengthens. If each link is bound to the previous one cryptographically, so that each transformation commits to the full preceding history, an alteration anywhere in the history is detectable from the final commitment, and the chain's reliability reduces to that of its origin, $0.95$ in the example, with the proviso that the origin was an observation and not a fabrication, which no later link can repair.
+
+\section{Event-centered corroboration}
+
+An archive organized by artifacts counts documents, and an archive organized by events counts the independent causal paths by which an event came to be recorded. Call a \defn{capture root} of an event $e$ an observation of $e$ from which artifacts descend, such as a camera present at the event or a witness who was there. Artifacts descending from one root are copies and transformations of a single observation, and they corroborate only that one observation.
+
+\begin{proposition}[Corroboration counts roots]\label{prop:captureroots}
+Suppose each capture root of $e$ that is independent of the others carries a likelihood ratio $L>1$ in favor of $\mathrm{Realized}(e,W)$, and that artifacts without a capture root are produced independently of whether $e$ occurred. If the prior odds of $e$ are $o_0$ and $r$ independent capture roots exist, the posterior odds are $o_0L^{r}$, whatever the number of artifacts descending from the roots or lacking a root.
+\end{proposition}
+\begin{proof}
+Copies descending from a root add no information beyond the root, since their content is determined by it. An artifact with no capture root has the same distribution whether or not $e$ occurred, so its likelihood ratio is one. By independence the likelihood ratios of the $r$ roots multiply, and Bayes' rule gives the odds $o_0L^r$.
+\end{proof}
+
+With prior odds $o_0=0.01$ and $L=19$ the posterior probability that the event occurred is $0.0099$ with no root, $0.16$ with one, $0.78$ with two and $0.99$ with three, and it is the same after the addition of any number of synthetic artifacts. The proposition states the sense in which a flood of generated material is epistemically inert: it adds duplicates and no roots. It also states the cost of the flood, which is that it buries the roots, so that their discovery is the problem of \cref{ch:discoverability}, and that its volume cannot be taken as evidence of independent corroboration, a point made for citations in \cref{ch:citation}.
+
+\section{Transformation and the derivation graph}
+
+Artifacts are rarely preserved in the form in which they were captured. They are compressed, cropped, translated, summarized and combined, and a cryptographic commitment to the original bytes does not survive a transformation that alters them. The history of an artifact is therefore a derivation graph whose nodes are artifacts and whose edges are transformations, and its provenance is verifiable only if each edge is attested. If each of $d$ successive transformations is attested with probability $a$, independently, the probability that the final artifact has an unbroken attested history is $a^{d}$, which with $a=0.9$ and $d=5$ is $0.59$. The attrition can be avoided in two ways. Transformations can be performed by procedures that commit to their inputs and outputs, so that the attestation is produced by the transformation itself, or derived artifacts can refer to the original and be accompanied by a means of retrieving it, so that the chain has length one and not $d$. Both have costs that fall on the party who maintains the record, and neither repairs a break once it has occurred, since a missing attestation cannot be supplied afterwards by anyone who was not present.
+
+\section{Selective retention}
+
+Retention is limited by storage and by the attention required to maintain an archive. Suppose authentic items arrive at rate $\lambda_{\mathrm a}$ and generated items at rate $\lambda_{\mathrm g}$. An archive that retains items without discrimination holds an authentic fraction $\lambda_{\mathrm a}/(\lambda_{\mathrm a}+\lambda_{\mathrm g})$. An archive that admits only items carrying verifiable provenance holds a fraction $\lambda_{\mathrm a}/(\lambda_{\mathrm a}+m\lambda_{\mathrm g})$, where $m$ is the fraction of generated items that pass the gate, which is the likelihood-ratio structure of \cref{prop:lrsignal}. With $\lambda_{\mathrm a}=1$ and $\lambda_{\mathrm g}=99$, indiscriminate retention is one percent authentic, and a gate with $m=0.01$ yields a fraction of $0.50$. Provenance gating thereby restores an archive in which authentic items are findable, in the sense of \cref{ch:discoverability}, at the cost of excluding authentic items that cannot show their history, and of maintaining the gate against attempts to pass it.
+
+\section{Generability, authorization and realization}
+
+Three properties of an artifact are separate and are commonly conflated. It may be technically generable, in that a procedure exists that produces it. It may be authorized, in that the persons whose identities it uses have authorized the use for a purpose and a time. And the event it depicts may be realized, in that the event occurred. \Cref{prop:depicts} separates depiction from realization and \cref{prop:sovereignty} separates identification from authorization, and generability implies neither. The three questions are posed to different parties and answered by different evidence. Generability is a property of the technology, authorization a relation between the artifact and the persons depicted, and realization a relation between the artifact and the world, preserved by causal histories. An archive that retains only the first has retained what is cheap. The calculus of \cref{ch:calculus} requires unbroken provenance as one of the conditions of admissibility, and the condition is what the preceding sections require of the institutions that hold records.
+
+\section{Limits}
+
+Provenance establishes the causal history of an artifact and not the truth of what it records. A genuine photograph can be staged and a genuine testimony can be mistaken, and attestation at capture moves the question to the trustworthiness of the capturing device and its custodian. Systems that attest at capture also create records of who was where, with consequences for the surveillance and classification examined in \cref{ch:classification}, and a design that requires provenance of all artifacts would exclude persons who cannot or will not produce it. The likelihood ratio of \cref{prop:captureroots} is assumed and not measured, and independence of roots is an idealization that shared circumstances can violate. The numerical illustrations are arithmetic.

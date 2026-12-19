@@ -1,0 +1,43 @@
+% STATUS: draft
+\chapter{The Collapse of Epistemic Discoverability}
+\label{ch:discoverability}
+
+Authentic knowledge must be found within a population of plausible imitations. Five properties of a document are distinguished. A document \emph{exists} if it has been produced and \emph{is accessible} if a reader can retrieve it once its location is known. It is \emph{discoverable} if the reader can locate it among alternatives at tolerable cost. It is \emph{authenticated} if a reader can establish that it is what it purports to be, and it carries \emph{evidential warrant} if its content is supported by the evidence it presents. A body of knowledge can be fully existent and accessible and still be effectively lost if its discoverability has collapsed.
+
+\section{Base-rate deterioration}
+
+Let a fraction $\pi$ of the items returned by a search process be authentic, and suppose the ranking score is independent of authenticity, as it is when imitations match the surface features the score rewards.
+
+\begin{proposition}[Cost of discovery]\label{prop:discovery}
+Under score independence, the probability that an item in the top $k$ is authentic is $\pi$ for every $k$, and the expected number of items inspected to find the first authentic item is $1/\pi$. If authentication costs $v$ per item, the expected cost of locating one authentic item is $v/\pi$.
+\end{proposition}
+\begin{proof}
+Independence of score and authenticity makes each inspected item authentic with probability $\pi$ regardless of rank. The number inspected until the first success is geometric with mean $1/\pi$, and the cost is $v$ times that.
+\end{proof}
+
+As the fraction authentic falls from $0.5$ to $0.001$, the cost of finding one authentic item rises from $2v$ to $1000v$. Discoverability collapses without any authentic document being removed, since what changes is the denominator. The result is the pool dilution of \cref{ch:opportunity} seen from the reader's side.
+
+\section{Adversarial optimization}
+
+If ranking scores are not independent of authenticity, ranking may help, and imitators have an incentive to restore independence or reverse the dependence. Let scores of authentic items be standard normal and those of imitations normal with mean $\Delta\ge0$ and unit variance, since imitators optimize toward the score. Authentic items are a fraction $\pi$ of the pool and the reader inspects items above a score threshold $t$.
+
+\begin{proposition}[Precision under score optimization]\label{prop:precision}
+The fraction of authentic items above the threshold is
+\[
+\frac{\pi\,\bar\Phi(t)}{\pi\,\bar\Phi(t)+(1-\pi)\,\bar\Phi(t-\Delta)},\qquad\bar\Phi=1-\Phi.
+\]
+It equals $\pi$ if $\Delta=0$, and for $\Delta>0$ it is decreasing in $\Delta$ and is lower than $\pi$ at every threshold.
+\end{proposition}
+\begin{proof}
+The expression is the ratio of the authentic mass above $t$ to the total mass above $t$. Because $\bar\Phi$ is decreasing, $\bar\Phi(t-\Delta)>\bar\Phi(t)$ for $\Delta>0$, so the denominator's second term exceeds $(1-\pi)\bar\Phi(t)$, which gives the comparison with $\pi$. Monotonicity in $\Delta$ follows since $\bar\Phi(t-\Delta)$ increases in $\Delta$.
+\end{proof}
+
+\begin{example}\label{ex:precision}
+Let $\pi=0.1$, $t=2$ and $\Delta=1$. The precision above the threshold is $0.016$, against $0.1$ for $\Delta=0$. The ranking has become worse than random, since the reader who inspects the highest-scoring items finds fewer authentic documents than one who inspects arbitrary ones.
+\end{example}
+
+The same calculation applies to any filter whose criterion can be imitated at lower cost than the property it is meant to indicate, and is an instance of the proxy collapse of \cref{ch:effort}.
+
+\section{Branding as a filter}
+
+Institutional branding restricts the search to items bearing the marks of an institution. Used as a screen, it has likelihood ratio $\Pr[\text{brand}\mid\text{authentic}]/\Pr[\text{brand}\mid\text{imitation}]$, and its effect is by the odds multiplication of \cref{prop:odds}. The ratio is high so long as imitators cannot acquire the brand, and it declines with the rate at which they do. Branding therefore concentrates discoverability in institutions, which shifts the problem to the authentication of institutions, and it excludes authentic items that lack the brand. The exclusion is a cost in the form of knowledge that is accessible and never found, and the balance between the two is determined by the base rate and the mimicry rate and not by the existence of a brand as such.

@@ -1,0 +1,37 @@
+% STATUS: draft
+\chapter{Self-Sealing Models and Performative Classification}
+\label{ch:selfsealing}
+
+A classification can alter the behavior it purports to describe. Institutional action responds to an inferred state, the action changes what is subsequently observed, and the observations are then read as confirming the inference. Consider the dynamics
+\[
+x_{t+1}=F(x_t,a_t),\qquad a_t=\pi(\widehat m_t),
+\]
+where $x_t$ is the observable record of an individual, $\widehat m_t$ is the inferred mental state, $\pi$ is the institutional policy and $a_t$ the action it prescribes. The inference $\widehat m_t$ is computed from $x_t$. A loop therefore connects the classification, the action and the data, and the stability of the classification can come from the loop with no contribution from the individual's underlying state. Such a classification is \defn{self-sealing} when the evidence that it generates is read as independent confirmation.
+
+\section{A threshold model with lock-in}
+
+Let an individual have a fixed latent level $m$ that does not change. In each period a signal $y_t=m+\delta s_{t-1}+\varepsilon_t$ is recorded, where $s_{t-1}\in\{0,1\}$ indicates whether the individual was flagged in the previous period, $\delta\ge0$ is the effect of being flagged on the recorded signal (additional scrutiny records more incidents, for example), and $\varepsilon_t\sim\mathcal N(0,\sigma^2)$ is independent noise. The individual is flagged when $y_t>\tau$, so $s_t=\mathbf 1\{y_t>\tau\}$.
+
+\begin{theorem}[Lock-in]\label{thm:lockin}
+Let $p_0=\Phi((m-\tau)/\sigma)$ and $p_1=\Phi((m+\delta-\tau)/\sigma)$, the probabilities of being flagged in a period following an unflagged and a flagged period. The sequence $(s_t)$ is a two-state Markov chain with stationary flagged fraction $\pi_1=p_0/(p_0+1-p_1)$. This fraction exceeds the fraction $p_0$ that would obtain with $\delta=0$ whenever $\delta>0$ and $p_0<1$, and the expected length of a flagged spell is $1/(1-p_1)$, which increases without bound as $\delta\to\infty$. In the noiseless limit $\sigma\to0$ with $\tau-\delta<m<\tau$, both the flagged and unflagged states are stable and the one occupied is determined by initial conditions.
+\end{theorem}
+\begin{proof}
+The signal depends on the past only through $s_{t-1}$, and the noise is independent, so the chain is Markov with the stated transition probabilities. The stationary distribution of a two-state chain with entry probability $p_0$ and exit probability $1-p_1$ gives $\pi_1$. Since $p_1>p_0$ for $\delta>0$, $\pi_1=p_0/(p_0+1-p_1)>p_0/(p_0+1-p_0)=p_0$ because $1-p_1<1-p_0$. The spell length is geometric with continuation probability $p_1$, and $p_1\to1$ as $\delta\to\infty$. In the noiseless limit $s_t=\mathbf 1\{m+\delta s_{t-1}>\tau\}$, the unflagged state is stable if $m<\tau$ and the flagged state is stable if $m+\delta>\tau$, and both hold in the stated range.
+\end{proof}
+
+\begin{example}\label{ex:lockin}
+Take $\tau=0$, $\sigma=1$, $m=-0.5$ and $\delta=1.5$. The latent level is below the threshold. Then $p_0=0.309$ and $p_1=0.841$, the stationary flagged fraction is $0.660$, and a flagged spell lasts $6.3$ periods in expectation. With $\delta=0$ the flagged fraction is $0.309$ and a spell lasts $1.45$ periods. An individual whose level is the same in both cases is flagged more than twice as often, and for more than four times as long, because flagging has an effect on the record.
+\end{example}
+
+\section{Persistence read as evidence}
+
+The persistence of a classification is commonly treated as evidence of a stable trait. The relevant quantity is the ratio $p_1/p_0$ of the probability of being flagged given a prior flag to that given no prior flag.
+
+\begin{proposition}[Persistence does not identify the trait]\label{prop:persistence}
+In the model of \cref{thm:lockin}, the ratio $p_1/p_0$ exceeds one if and only if $\delta>0$, and the latent level $m$ is the same in both numerator and denominator. The persistence is therefore produced entirely by the effect of the flag on the record, and the observational data $\{s_t\}$ alone cannot distinguish a population with heterogeneous traits and $\delta=0$ from a population with a common level and $\delta>0$.
+\end{proposition}
+\begin{proof}
+The first claim follows from $p_1>p_0$ if and only if $\delta>0$. For the second, a mixture over $m$ of chains with $\delta=0$ produces positive serial correlation in flags, because an individual flagged once is likelier to have a high $m$. A single level with $\delta>0$ also produces positive serial correlation. Matching the marginal flag rate and the first-order autocorrelation of the two models requires two parameters in each, and the observed sequence of flags then has the same low-order statistics, so the two are observationally equivalent at that order in the sense of \cref{def:obsequiv}.
+\end{proof}
+
+The distinction matters because the policy implications differ. If the persistence reflects trait heterogeneity, continued action targets those who differ. If it reflects the effect of the action on the record, then continued action produces the evidence that justifies it. Identification requires variation in the action that is independent of the individual's level, which occurs when the policy is randomized, suspended or applied with a discontinuity at the threshold. Without such variation the effect $\delta$ is not estimable, and the claim that the classification is validated by outcomes cannot be assessed. The model is deliberately simple. The recorded signal depends on the flag by assumption, and whether a particular institution's records have this dependence is an empirical matter that the model specifies how to test.

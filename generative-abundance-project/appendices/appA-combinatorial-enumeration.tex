@@ -1,0 +1,36 @@
+% STATUS: draft
+\chapter{Combinatorial Enumeration of Intellectual Artifacts}
+\label{app:A}
+\chaptermark{Combinatorial Enumeration}
+
+The counting results used in \cref{ch:combinatorial} and \cref{ch:realization} come with bounds that allow the size of recomposition spaces to be estimated without evaluating large binomial coefficients.
+
+\section{Counting regimes}
+
+Let $S$ be a corpus of $n$ distinct components and let a composite artifact select $k$ of them. The count depends on whether order and repetition matter. Ordered selection with repetition gives $n^k$ composites. Ordered selection without repetition gives $n!/(n-k)!$. Unordered selection without repetition gives $\binom nk$, and unordered selection with repetition gives $\binom{n+k-1}{k}$. For $n=500$ and $k=3$ these are $125{,}000{,}000$, $124{,}251{,}000$, $20{,}708{,}500$ and $20{,}958{,}500$. The regimes differ by factors of at most $k!$ for fixed $k$ and large $n$, since each ratio of the unordered to the ordered count tends to $1/k!$, so the growth exponent in $n$ is $k$ in all four.
+
+\section{Bounds on binomial coefficients}
+
+\begin{lemma}[Elementary bounds]\label{lem:binbounds}
+For $1\le k\le n$,
+\[
+\Bigl(\frac nk\Bigr)^k\le\binom nk\le\Bigl(\frac{en}{k}\Bigr)^k .
+\]
+\end{lemma}
+\begin{proof}
+For the lower bound, $\binom nk=\prod_{i=0}^{k-1}\frac{n-i}{k-i}$ and each factor satisfies $\frac{n-i}{k-i}\ge\frac nk$ because $n\ge k$. For the upper bound, $\binom nk\le n^k/k!$ and $k!\ge(k/e)^k$, which follows from $e^k=\sum_jk^j/j!\ge k^k/k!$.
+\end{proof}
+
+For $n=1000$ and $k=8$ the bounds are $5.96\times10^{16}$ and $1.78\times10^{20}$, enclosing the exact value $2.41\times10^{19}$. The bounds are loose by a factor of about four hundred and are used only to establish the order of magnitude and the exponent.
+
+\section{Union over sizes}
+
+If composites of any size up to $K$ are admitted, the count is $\sum_{k=1}^K\binom nk$. For $K\le n/2$ this sum is at most $K\binom nK$, since the terms increase in $k$ in that range, and it is at least $\binom nK$. The sum is therefore within a factor $K$ of the largest term, and the exponent in $n$ is unchanged.
+
+\section{Coverage}
+
+Each component appears in $\binom{n-1}{k-1}$ of the $\binom nk$ unordered composites, a fraction $k/n$. A uniformly drawn composite thus contains any fixed component with probability $k/n$, and the expected number of composites needed before a fixed component appears is $n/k$. The coverage result shows that a vast space of composites does not entail diversity of content: the composites are samples from a corpus whose size is fixed, and every one of them is determined by the $n$ components, which is the sense in which recomposition adds no components.
+
+\section{Constrained composites}
+
+If a constraint excludes composites containing forbidden pairs, the count is reduced by inclusion and exclusion. With a set of $p$ forbidden pairs on disjoint components, the number of $k$-subsets containing no forbidden pair is $\sum_{j}(-1)^j\binom pj\binom{n-2j}{k-2j}$. When $p\ll n$ the reduction is a factor $1-O(pk^2/n^2)$, so that realistic constraints reduce the count by a negligible fraction. Coherence constraints that eliminate most composites are the exception, and the effect of such constraints is to replace $n$ by the number of components compatible with a given choice, which preserves the polynomial exponent when each component is compatible with a fixed fraction of the others.

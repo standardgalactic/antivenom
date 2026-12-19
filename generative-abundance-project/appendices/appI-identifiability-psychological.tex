@@ -1,0 +1,36 @@
+% STATUS: draft
+\chapter{Statistical Identifiability and Psychological Inference}
+\label{app:I}
+\chaptermark{Identifiability and Psychological Inference}
+
+Identifiability results apply to the models of \cref{ch:inverse} and \cref{ch:construct}.
+
+\section{Collinear state and context}
+
+Consider the linear model $O=\beta M+\gamma C+\epsilon$ with $\epsilon$ of mean zero and independent of $(M,C)$. If $C=aM+b$ for constants $a,b$, then $O=(\beta+a\gamma)M+b\gamma+\epsilon$, so the data identify $\beta+a\gamma$ and not $\beta$ and $\gamma$ separately.
+
+\begin{proposition}[Rank condition]\label{prop:rank}
+In the linear model with regressors $Z=(M,C)$ and design matrix of rank $r$, the coefficient vector $(\beta,\gamma)$ is identified if and only if $r=2$. If $r<2$ the set of coefficient vectors that generate the same distribution of $O$ is an affine subspace of dimension $2-r$.
+\end{proposition}
+\begin{proof}
+Two coefficient vectors generate the same mean function exactly when their difference is in the null space of the design matrix, which has dimension $2-r$. With Gaussian noise the same mean function gives the same distribution.
+\end{proof}
+
+When the mental state is not directly observed, the rank condition cannot be checked from the data on $O$ and $C$ alone, since $M$ enters only through $O$. Identification then needs an independent measurement of $M$, such as a criterion or an experimental manipulation of $M$ that is independent of $C$.
+
+\section{Rotational indeterminacy of latent factors}
+
+Psychological constructs are commonly represented as latent factors. In the factor model $x=\Lambda f+u$ with $f\sim\mathcal N(0,I_d)$ and uncorrelated noise $u$ with covariance $\Psi$, the covariance of $x$ is $\Sigma=\Lambda\Lambda^{\top}+\Psi$.
+
+\begin{proposition}[Rotation]\label{prop:rotation}
+For any orthogonal $d\times d$ matrix $Q$ the loadings $\Lambda Q$ give the same $\Sigma$. Loadings are therefore identified at most up to orthogonal rotation, and any interpretation of individual factors, such as one labeled with an emotion, depends on a convention that the data cannot supply.
+\end{proposition}
+\begin{proof}
+$(\Lambda Q)(\Lambda Q)^{\top}=\Lambda QQ^{\top}\Lambda^{\top}=\Lambda\Lambda^{\top}$.
+\end{proof}
+
+With two factors and loadings $\Lambda=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}$, a rotation by forty-five degrees yields loadings with equal weights on both factors for the first two indicators. The covariance is unchanged, but the label attached to the first factor, which loaded on the first indicator alone, now attaches to a mixture.
+
+\section{Mixtures}
+
+A model with a discrete latent state, such as emotion categories, is a finite mixture of distributions of $O$. A mixture of two Gaussians with equal means and different variances is identified, but when components are drawn from the same family and share both mean and variance the mixture weights are not identified, and the label of the components can be permuted without changing the distribution. The posterior over the latent state given an observation is therefore determined only up to the permutation, and an assignment of names to states requires external information, such as labeled calibration data. The results of \cref{thm:twopoint} apply to every case in which two parameter values give the same distribution.

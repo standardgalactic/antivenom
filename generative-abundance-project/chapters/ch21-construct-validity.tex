@@ -1,0 +1,46 @@
+% STATUS: draft
+\chapter{Construct Validity and Computational Precision}
+\label{ch:construct}
+
+A measurement procedure assigns numbers to cases. Whether the numbers measure the construct they are named for is the question of construct validity, which is established by an accumulating network of evidence and not by any single statistic \cite{cronbach1955,messick1989}. The components of the evidence are reliability, criterion validity, convergent validity, discriminant validity and invariance of measurement across groups. A computed score carries a number of digits, and the number of digits is a property of the computation and not of the construct.
+
+\section{Reliability does not bound the wrong way}
+
+Classical test theory writes the observed score as $X=aT+bU+E$, where $T$ is the target construct, $U$ is a construct-irrelevant systematic component, and $E$ is random error, with $T$, $U$ and $E$ uncorrelated, $\mathrm{Var}(T)=\mathrm{Var}(U)=1$ and $\mathrm{Var}(E)=\sigma^2$. Reliability is the proportion of score variance that is systematic, $\rho=(a^2+b^2)/V$ with $V=a^2+b^2+\sigma^2$. The validity coefficient is the correlation of the score with the target.
+
+\begin{proposition}[Validity is bounded by reliability and not conversely]\label{prop:validitybound}
+The squared validity coefficient is $r_{XT}^2=a^2/V$ and satisfies $r_{XT}^2\le\rho$, with equality if and only if $b=0$. Reliability can approach $1$ while $r_{XT}$ approaches $0$.
+\end{proposition}
+\begin{proof}
+The covariance of $X$ and $T$ is $a$, so $r_{XT}^2=a^2/(V\cdot1)$. The bound follows since $a^2\le a^2+b^2$. For the final claim, fix $a$ and let $b\to\infty$ with $\sigma$ fixed: then $\rho\to1$ and $a^2/V\to0$.
+\end{proof}
+
+\begin{example}\label{ex:reliable}
+Take $a=0.3$, $b=0.9$ and $\sigma=0.1$. Then $V=0.91$, the reliability is $0.989$, and $r_{XT}^2=0.099$, so that $r_{XT}=0.314$. Repeated administration yields nearly identical scores, which is the usual evidence offered for a measure, and the scores share about ten percent of their variance with the intended construct.
+\end{example}
+
+Reliability is necessary for validity and is cheap to demonstrate, since it requires only repetition. Validity requires an external criterion or a theoretical network. A system that is self-consistent in its outputs, as automated scoring typically is, has satisfied the cheap condition by construction.
+
+\section{Attenuation}
+
+Random error reduces observed association. If $X$ and $Y$ are measures of true scores $T_X$ and $T_Y$ with reliabilities $\rho_X$ and $\rho_Y$ and independent errors, the observed correlation is $\mathrm{corr}(X,Y)=\sqrt{\rho_X\rho_Y}\,\mathrm{corr}(T_X,T_Y)$, since the covariance is unchanged and each standard deviation is inflated by $1/\sqrt{\rho}$ relative to that of the true score. With $\rho_X=\rho_Y=0.7$ a true correlation of $0.5$ is observed as $0.35$. The effect runs in a single direction and is corrected only when reliabilities are known, so that unmodeled error produces conservative estimates of associations and, in classifying individuals, produces misclassification near thresholds.
+
+\section{False precision}
+
+The resolution at which a score is reported, its number of digits, bears no relation to the information it carries about the target. A Gaussian channel gives an upper bound on the information about $T$ in $X$, which for jointly Gaussian variables equals the mutual information
+\[
+I(X;T)=\tfrac12\log_2\!\left(1+\frac{a^2}{b^2+\sigma^2}\right)\ \text{bits}.
+\]
+
+\begin{proposition}[Information in a score]\label{prop:information}
+For the model above, $I(X;T)=\tfrac12\log_2\bigl(1/(1-r_{XT}^2)\bigr)$, which is increasing in the validity coefficient and independent of the reporting resolution. A score reported at resolution $h$ over a range $R$ encodes $\log_2(R/h)$ bits, and the information about $T$ in it cannot exceed $I(X;T)$.
+\end{proposition}
+\begin{proof}
+For Gaussian variables $I(X;T)=-\tfrac12\log_2(1-r_{XT}^2)$, and $1-r_{XT}^2=(b^2+\sigma^2)/V$, which matches the displayed form. Data processing bounds the information in any function of $X$ by $I(X;T)$.
+\end{proof}
+
+In \cref{ex:reliable}, $I(X;T)=\tfrac12\log_2(1.110)=0.075$ bits, and a score reported to four decimal places over a range of ten units carries about sixteen bits of resolution. The ratio of reported to informative bits is above two hundred. Computation makes this ratio easy to inflate, since software returns as many digits as the arithmetic type holds, and downstream steps that combine, rank or threshold scores treat the digits as meaningful. A threshold applied to a score separates cases whose scores differ in the fourth decimal, and the classification is determined by the error component $E$ and the nuisance component $U$ to a degree that the reported precision conceals.
+
+\section{Invariance across groups}
+
+A single threshold applied to groups whose scores have different intercepts for the same level of the construct produces unequal classification rates. This is the mathematics of \cref{prop:contextshift} with the group in place of the context, and it shows that measurement invariance is a condition for comparing groups through a common cutoff. A difference in classification rates is not evidence of a difference in the construct unless invariance has been tested, and invariance can be tested only with data that include the construct measured independently of the score.

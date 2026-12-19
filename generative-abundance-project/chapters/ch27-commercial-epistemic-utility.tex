@@ -1,0 +1,62 @@
+% STATUS: draft
+\chapter{Commercial Utility Versus Epistemic Utility}
+\label{ch:utility}
+
+Let $U_C$ be the commercial utility of an artifact and $U_E$ its epistemic utility. The sign of
+\[
+\Cov(U_C,U_E)
+\]
+determines whether commercial selection aids or impedes epistemic quality, and cases are developed in which scientifically defective propositions are more commercially attractive than cautious alternatives.
+
+The sign of the covariance has consequences only once the mechanism of selection is specified. Let $\Aspace_0$ be a finite set of candidate artifacts with a baseline distribution $p_0$ giving every artifact positive probability, and suppose selection pressure toward commercial utility of strength $\beta\ge0$ produces the exponentially tilted distribution
+\[
+p_\beta(a)=\frac{p_0(a)\,e^{\beta U_C(a)}}{Z(\beta)},\qquad Z(\beta)=\sum_{a\in\Aspace_0}p_0(a)\,e^{\beta U_C(a)}.
+\]
+Tilting of this form is the distribution of maximum entropy relative to $p_0$ among those with a prescribed mean commercial utility, and it describes selection in which the probability of adoption rises smoothly with commercial return.
+
+\begin{theorem}[Commercial selection and expected epistemic utility]\label{thm:tilt}
+For all $\beta$,
+\[
+\frac{d}{d\beta}\,\Exp_\beta[U_E]=\Cov_\beta(U_E,U_C).
+\]
+Consequently, if $\Cov_\beta(U_E,U_C)<0$ for every $\beta$ in an interval $[0,\beta_1]$, then $\Exp_\beta[U_E]$ is strictly decreasing on that interval, and if the covariance is positive on the interval, $\Exp_\beta[U_E]$ is strictly increasing there.
+\end{theorem}
+\begin{proof}
+This is \cref{lem:tilt} with $f=U_E$, $g=U_C$ and the base distribution $p_0$. The monotonicity statements follow from the sign of the derivative.
+\end{proof}
+
+At $\beta=0$ the derivative is the covariance under the baseline distribution, so the sign of $\Cov_{p_0}(U_E,U_C)$ governs the initial response to commercial selection pressure. The covariance under $p_\beta$ can change sign as $\beta$ grows, since tilting alters the distribution over which the covariance is computed, and a positive covariance at the baseline does not guarantee that commercial selection continues to help at higher intensity.
+
+\section{Sources of the covariance}
+
+The sign of the covariance depends on what makes an artifact commercially attractive. Write commercial utility as $U_C=U_E+N$, where $N$ collects the components of appeal unrelated to epistemic quality, such as confidence, novelty and simplicity.
+
+\begin{proposition}[Covariance decomposition]\label{prop:covdecomp}
+With $U_C=U_E+N$, the covariance of commercial and epistemic utility equals the variance of $U_E$ plus the covariance of $N$ with $U_E$. It is negative if and only if $\Cov(N,U_E)<-\mathrm{Var}(U_E)$, so that appeal beyond epistemic quality must be negatively associated with quality, and strongly enough to outweigh the part of commercial appeal that tracks quality.
+\end{proposition}
+\begin{proof}
+Bilinearity of the covariance gives the decomposition, and the condition rearranges it.
+\end{proof}
+
+The proposition fixes what an empirical claim of adverse selection must establish. A finding that confident or simple artifacts are popular is not enough, since the claim requires that confidence and simplicity be associated with lower quality to a degree that exceeds the variance of quality itself.
+
+\section{A calibration example}
+
+Let each artifact assert a claim with stated confidence $s\in[0,1]$, and let the true reliability of such claims be a fixed $r$. Epistemic utility is the negative expected Brier loss of the stated confidence,
+\[
+U_E(s)=-\bigl[r(1-s)^2+(1-r)s^2\bigr]=-(r-2rs+s^2),
+\]
+which is maximized at $s=r$. Let commercial utility be $U_C(s)=s$, so that confident artifacts are preferred. The baseline $p_0$ is uniform on $[0,1]$.
+
+\begin{proposition}[Selection helps and then harms]\label{prop:calibration}
+Under the baseline, $\Cov(U_E,U_C)=(2r-1)/12$, which is positive for $r>1/2$. Under the tilted distribution the covariance changes sign at a finite intensity $\beta^*$, and $\Exp_\beta[U_E]$ increases on $[0,\beta^*)$ and decreases beyond it, with limit $-(1-r)$ as $\beta\to\infty$.
+\end{proposition}
+\begin{proof}
+Under the uniform baseline $\mathrm{Var}(s)=1/12$ and $\Cov(s^2,s)=\Exp[s^3]-\Exp[s^2]\Exp[s]=1/4-1/6=1/12$, so $\Cov(U_E,s)=2r/12-1/12$. As $\beta\to\infty$ the tilted distribution concentrates at $s=1$, where $U_E=-(1-r)$, which is less than $U_E(0.5)$ and below the values attained at moderate $\beta$; hence the derivative given by \cref{thm:tilt} must become negative, and the expectation attains an interior maximum.
+\end{proof}
+
+\begin{example}\label{ex:calibration}
+Take $r=0.7$. At $\beta=0$ the expected epistemic utility is $-0.333$. It rises to a maximum of about $-0.254$ at $\beta^*\approx5.9$, where the mean stated confidence is $0.83$, and it declines to $-0.275$ at $\beta=20$ and $-0.286$ at $\beta=40$. The maximum possible value, from reporting $s=r$ for every artifact, is $-0.21$. A moderate selection pressure for confidence improves the average because the baseline contains many under-confident artifacts, and strong pressure destroys the improvement. The values are numerical solutions of the tilted expectation and depend on the stipulated form of $U_E$ and $U_C$.
+\end{example}
+
+The example shows that the question whether commercial selection helps or harms has no answer independent of intensity. Whether any actual market operates below or above $\beta^*$ is an empirical question, and the model identifies where in the intensity of selection the sign of the effect changes.

@@ -1,0 +1,57 @@
+% STATUS: draft
+\chapter{The Distinction Between Possibility and Realization}
+\label{ch:realization}
+
+The count of recompositions in \cref{ch:combinatorial} is a count of what could be produced from a corpus if nothing prevented it. What is produced is limited by the resources available to produce it, and a bound on capacity is not a forecast of volume. Treating the first as the second would be an error of the same kind as predicting a nation's output from the number of workers it could in principle employ. The distinction is drawn here formally so that later results can say which of their conclusions rest on capacity and which on realized production.
+
+Each artifact $a\in\Aspace$ requires a vector of resources $r(a)=\bigl(b(a),e(a),\tau(a),s(a)\bigr)\in\mathbb R^4_{>0}$, namely monetary budget, energy, processing time and storage. A set of artifacts is \defn{feasible} with respect to resource limits $B$, $E$, $T$ and $S$ and a degree of parallelism $P\ge1$ if
+\[
+\sum_{a}b(a)\le B,\qquad\sum_{a}e(a)\le E,\qquad\sum_{a}s(a)\le S,\qquad\sum_{a}\tau(a)\le P\,T,
+\]
+where each sum runs over the set. The family of feasible sets is the \defn{feasible production set}, written $\Fspace(B,E,T,S)\subseteq 2^{\Aspace}$. It is closed under taking subsets, so that anything that can be produced together can be produced in part, and it is bounded in cardinality by the scarcest resource.
+
+\begin{proposition}[Resource bound on realized production]\label{prop:resourcebound}
+Suppose every artifact satisfies $b(a)\ge b_{\min}$, $e(a)\ge e_{\min}$, $s(a)\ge s_{\min}$ and $\tau(a)\ge\tau_{\min}$ with all four constants positive. Then every feasible set $X$ satisfies
+\[
+|X|\;\le\;N_F\;:=\;\min\Bigl\{\frac{B}{b_{\min}},\frac{E}{e_{\min}},\frac{S}{s_{\min}},\frac{PT}{\tau_{\min}}\Bigr\}.
+\]
+\end{proposition}
+\begin{proof}
+Each constraint gives $|X|\,b_{\min}\le\sum_{a\in X}b(a)\le B$ and likewise for the other three resources. The cardinality is therefore at most each of the four quotients, hence at most their minimum.
+\end{proof}
+
+Combining this with \cref{thm:abundance}, the number of artifacts produced by one round of recomposition from a corpus of $n$ documents is at most $\min\{G(n,k),N_F\}$, and the corpus size at which the combinatorial bound ceases to be the binding one is the smallest $n$ with $G(n,k)\ge N_F$. For a resource limit of $N_F=10^{9}$ artifacts the crossover occurs at $n=44{,}722$ documents when $k=2$, and at $n=1{,}818$ when $k=3$, as verified by direct computation. A corpus larger than these is a corpus whose recombinatorial space exceeds what the stipulated resources could instantiate, so that increases in the size of the corpus no longer increase the volume of production. The figures are illustrative of the structure and refer to no actual system.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Source set size $k$ & Smallest $n$ with $G(n,k)\ge10^{9}$ & $G(n,k)$ at that $n$\\
+\midrule
+2 & 44,722 & 1,000,006,281\\
+3 & 1,818 & 1,001,452,269\\
+\bottomrule
+\end{tabular}
+\caption{Corpus sizes at which combinatorial capacity first exceeds a stipulated resource limit of $10^{9}$ artifacts.}
+\label{tab:crossover}
+\end{table}
+
+Resources are not fixed over time. If the limits grow with time, the bound grows with them, and the growth rate of realized production is limited by the slowest-growing binding resource.
+
+\begin{proposition}[Growth of the feasible bound]\label{prop:growthbound}
+Suppose the resource limits grow as $B(t)=B_0e^{\beta_1t}$, $E(t)=E_0e^{\beta_2t}$, $S(t)=S_0e^{\beta_3t}$ and $P(t)T=P_0Te^{\beta_4t}$. Then $N_F(t)\le C\,e^{rt}$ for a constant $C$, where $r=\min\{\beta_1,\beta_2,\beta_3,\beta_4\}$.
+\end{proposition}
+\begin{proof}
+Each of the four quotients in \cref{prop:resourcebound} is a constant multiple of $e^{\beta_it}$, and the minimum of the four is at most the one with the smallest exponent, with $C$ the corresponding constant.
+\end{proof}
+
+\begin{corollary}[Defect production under resource limits]\label{cor:defectbound}
+In the time version of \cref{thm:residual}, with $\varepsilon(t)=\varepsilon_0e^{-ht}$ and realized volume $G(t)\le N_F(t)\le Ce^{rt}$, the residual defects satisfy $D(t)\le C\varepsilon_0e^{(r-h)t}$. In particular, if $r\le h$ then $D(t)$ is bounded.
+\end{corollary}
+\begin{proof}
+The expected defects are the product of volume and defective fraction, so $D(t)\le Ce^{rt}\varepsilon_0e^{-ht}=C\varepsilon_0e^{(r-h)t}$. If $r\le h$ the exponent is nonpositive and the bound does not exceed $C\varepsilon_0$.
+\end{proof}
+
+The corollary states the condition under which the divergence of \cref{thm:residual} is prevented by physical limits. It requires that the binding resource grow no faster than the rate at which the defective fraction falls. The condition has an empirical interpretation: it compares the rate at which accuracy improves with the rate at which the scarcest input to generation expands, and it is not satisfied merely because resources are finite, since a finite resource may still grow exponentially for a long time.
+
+Resource limits are not the only constraint separating capacity from realization. Demand limits what is published, and attention limits what is read. Let $H$ be the aggregate attention available over a period and $h_{\mathrm{r}}$ the attention required to assess one artifact. At most $H/h_{\mathrm{r}}$ artifacts can be attended to by human readers, whatever the number produced, and artifacts beyond this number can influence outcomes only through other automated systems or through unexamined retrieval. This is the sense in which a surplus of production is a surplus of unread material, and it motivates the queueing analysis of \cref{ch:queueing}.

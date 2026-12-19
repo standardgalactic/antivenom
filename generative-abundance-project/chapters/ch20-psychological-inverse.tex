@@ -1,0 +1,41 @@
+% STATUS: draft
+\chapter{Psychological Inference as an Inverse Problem}
+\label{ch:inverse}
+
+Mental states are not observed. Observable behavior is, and a claim about a mental state from behavior is an inference against the direction in which the behavior was produced. With observations $O$, mental state $M$, context $C$ and noise $\epsilon$, the production model is
+\[
+O=f(M,C)+\epsilon .
+\]
+Inference inverts $f$. The inversion is well posed only if $f$ is injective in $M$ for the contexts that occur and if the context is known or can be integrated out under a justified prior, and neither condition is guaranteed. Facial configuration, linguistic sentiment and vocal characteristics are the measurement domains most often used in automated inference, and their evidential limits are examined in the psychological literature \cite{barrett2019}.
+
+\section{Noninjectivity and observational equivalence}
+
+\begin{definition}\label{def:obsequiv}
+Two parameter values $\theta,\theta'$ of a model are \defn{observationally equivalent} if they induce the same distribution of $O$.
+\end{definition}
+
+\begin{theorem}[Indistinguishability bound]\label{thm:twopoint}
+If $\theta$ and $\theta'$ are observationally equivalent, then for every test $\varphi$ of $\theta$ against $\theta'$ the error probabilities satisfy $\Pr_\theta[\varphi=1]+\Pr_{\theta'}[\varphi=0]=1$. No procedure can have both error probabilities below one half, and no estimator is consistent at both values.
+\end{theorem}
+\begin{proof}
+Because the distributions of $O$ coincide, $\Pr_{\theta'}[\varphi=0]=\Pr_\theta[\varphi=0]$, and the sum is $\Pr_\theta[\varphi=1]+\Pr_\theta[\varphi=0]=1$. Consistency at both values would require the estimator to converge to two distinct limits under one distribution.
+\end{proof}
+
+The statement concerns identification and is independent of sample size. Observations from a single distribution cannot separate two parameters that generate it, so more data of the same kind, or a more powerful classifier, does not help. The usual ways in which observational equivalence arises are noninjectivity of $f$, as when two mental states produce the same expression, and compensation between $M$ and $C$, as when a change of state and a change of context offset one another in $f$. In the latter case the data identify only the combination.
+
+\section{Context shift}
+
+Suppose $M\in\{0,1\}$ and the context shifts the mean observation. In context $c$, $O\sim\mathcal N(\mu(M)+s_c,\sigma^2)$ with $\mu(1)-\mu(0)=d$. Take $\mu(0)=-d/2$ and $\mu(1)=d/2$, and let a classifier calibrated in the reference context $s=0$ declare $M=1$ when $O>0$.
+
+\begin{proposition}[Error under unmodeled context]\label{prop:contextshift}
+In a context with shift $s$, the false positive rate is $\Phi\bigl((s-d/2)/\sigma\bigr)$ and the false negative rate is $\Phi\bigl(-(d/2+s)/\sigma\bigr)$, where $\Phi$ is the standard normal distribution function. The false positive rate increases and the false negative rate decreases in $s$, and the average error with equal priors is minimized at $s=0$ and increases in $|s|$.
+\end{proposition}
+\begin{proof}
+For $M=0$ the observation has mean $s-d/2$ and the classifier errs if $O>0$, with probability $1-\Phi((d/2-s)/\sigma)=\Phi((s-d/2)/\sigma)$. For $M=1$ the mean is $s+d/2$ and the error event $O<0$ has probability $\Phi(-(d/2+s)/\sigma)$. The average error $\tfrac12[\Phi((s-d/2)/\sigma)+\Phi(-(s+d/2)/\sigma)]$ is symmetric in $s$ and its derivative with respect to $s$ is $\tfrac1{2\sigma}[\phi((s-d/2)/\sigma)-\phi((s+d/2)/\sigma)]$, which has the sign of $s$ because the density $\phi$ is larger at the smaller absolute argument.
+\end{proof}
+
+\begin{example}\label{ex:contextshift}
+Let $d=2$ and $\sigma=1$. At $s=0$ both error rates are $0.159$. At $s=1$ the false positive rate is $0.500$ and the false negative rate is $0.023$, an average error of $0.261$. At $s=2$ the rates are $0.841$ and $0.001$, an average of $0.421$. A classifier that is accurate in the reference context assigns the mental state to most people in a context where the baseline expression is shifted by two units, and its aggregate accuracy statistics, computed in the reference context, say nothing about this.
+\end{example}
+
+The shift $s$ stands for any systematic variation of expression, speech or word choice with culture, setting, language or individual habit. The example is a calculation within the Gaussian model, and the size of $s$ in any application is an empirical question. The structural conclusion is that accuracy reported in one context does not transfer to another unless the invariance of $f$ in $C$ is itself established, and a high accuracy figure is evidence of the invariance only if the evaluation drew on the contexts of use.

@@ -1,0 +1,40 @@
+% STATUS: draft
+\chapter{Asymptotic Analysis of Residual Epistemic Error}
+\label{app:B}
+\chaptermark{Asymptotics of Residual Epistemic Error}
+
+The asymptotic statements underlying \cref{ch:residual} are accompanied by a Poisson approximation that bounds the probability that a large corpus contains no defect.
+
+\section{Elasticity of absolute error}
+
+Let $N$ artifacts be produced with a defect fraction $\varepsilon(N)$, so that absolute error is $D(N)=N\varepsilon(N)$.
+
+\begin{proposition}[Elasticity condition]\label{prop:elasticity}
+If $\varepsilon$ is differentiable, then
+\[
+\frac{d\ln D}{d\ln N}=1+\frac{d\ln\varepsilon}{d\ln N}.
+\]
+Absolute error increases with $N$ if and only if the elasticity of $\varepsilon$ with respect to $N$ exceeds $-1$. For $\varepsilon(N)=\varepsilon_0N^{-\beta}$, $D(N)=\varepsilon_0N^{1-\beta}$, which increases if $\beta<1$, is constant if $\beta=1$ and decreases if $\beta>1$.
+\end{proposition}
+\begin{proof}
+Take logarithms of $D=N\varepsilon$ and differentiate.
+\end{proof}
+
+The fraction of defects can therefore decline indefinitely while the number of defects rises, provided the decline is slower than $1/N$. For the power law with $\beta=0.5$, a hundredfold increase in volume reduces the defect fraction by a factor of ten and multiplies the number of defects by ten.
+
+\section{Probability of a defect-free corpus}
+
+If defects occur independently with probability $\varepsilon$, the probability that a corpus of $N$ artifacts contains none is $(1-\varepsilon)^N$.
+
+\begin{proposition}[Defect-free requirement]\label{prop:defectfree}
+A corpus is defect-free with probability at least $p$ if and only if $\varepsilon\le1-p^{1/N}$, which for large $N$ is approximately $-\ln p/N$. The number of defects is approximately Poisson with mean $N\varepsilon$, and the total variation distance between the binomial and the Poisson law with the same mean is at most $\varepsilon$.
+\end{proposition}
+\begin{proof}
+The first statement solves $(1-\varepsilon)^N\ge p$, and $1-p^{1/N}=1-e^{(\ln p)/N}\approx-(\ln p)/N$. Le Cam's inequality bounds the distance by $N\varepsilon^2$ for a sum of $N$ independent indicators of probability $\varepsilon$, and the Stein--Chen refinement multiplies this by $\min(1,1/(N\varepsilon))$, which gives a bound of at most $\varepsilon$ in every case.
+\end{proof}
+
+For $N=10^9$ and $p=0.99$ the requirement is $\varepsilon\le1.0\times10^{-11}$. A corpus of a billion artifacts with a defect fraction of one in a million contains about one thousand defects, and the probability of none is $e^{-1000}$. Standards of error that are stringent for individual artifacts are therefore inadequate for the corpus, and the requirement on $\varepsilon$ tightens in proportion to the corpus.
+
+\section{Weighted defects}
+
+If defects have consequences $w_i$, the relevant quantity is $\sum_iw_i\mathbf 1\{\text{defect}_i\}$. With independent defects its mean is $\varepsilon\sum_iw_i$ and its variance is $\varepsilon(1-\varepsilon)\sum_iw_i^2$. For weights with a heavy tail, $\sum_iw_i^2$ can be dominated by a few artifacts, so that the typical weighted error is determined by the largest weights and not by the volume. The statement of \cref{thm:residual} for weighted defects accordingly requires two-sided bounds on the weights for the same exponent, as noted in its proof.

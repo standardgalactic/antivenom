@@ -1,0 +1,30 @@
+% STATUS: draft
+\chapter{Information-Theoretic Measures of Evidential Independence}
+\label{app:H}
+\chaptermark{Information-Theoretic Evidential Independence}
+
+Dependence among sources can be measured information-theoretically, and the measures relate to the variance-based effective number of \cref{ch:citation}.
+
+\section{Total correlation}
+
+For random variables $X_1,\dots,X_K$ the \defn{total correlation} is $C=\sum_iH(X_i)-H(X_1,\dots,X_K)$, which is nonnegative and zero if and only if the variables are independent.
+
+\begin{proposition}[Gaussian total correlation]\label{prop:totalcorr}
+If $X$ is jointly Gaussian with unit variances and correlation matrix $R$, then $C=-\tfrac12\ln\det R$ nats. For equal correlation $\rho\in(0,1)$ among $K$ variables,
+\[
+\det R=(1-\rho)^{K-1}\bigl(1+(K-1)\rho\bigr),\qquad C=-\tfrac12\Bigl[(K-1)\ln(1-\rho)+\ln\bigl(1+(K-1)\rho\bigr)\Bigr].
+\]
+\end{proposition}
+\begin{proof}
+The differential entropy of a Gaussian with covariance $\Sigma$ is $\tfrac12\ln\bigl((2\pi e)^K\det\Sigma\bigr)$, and each marginal has entropy $\tfrac12\ln(2\pi e)$, so the difference is $-\tfrac12\ln\det R$. The equicorrelation matrix has eigenvalue $1+(K-1)\rho$ once and $1-\rho$ with multiplicity $K-1$, and the determinant is their product.
+\end{proof}
+
+For $K=10$ and $\rho=0.5$, $\det R=0.0107$ and $C=2.27$ nats, whereas the variance-based effective number is $N_{\mathrm{eff}}=10/(1+9\times0.5)=1.82$.
+
+\section{Relation between the measures}
+
+Both quantities are functions of the eigenvalues $\lambda_1,\dots,\lambda_K$ of $R$, with $\sum\lambda_i=K$. The variance-based effective number with uniform weights is $K^2/\mathbf 1^{\top}R\mathbf 1$, which depends on the projection of the all-ones vector on the eigenvectors, while the total correlation is $-\tfrac12\sum\ln\lambda_i$, which depends on the spectrum alone. The two can disagree. A correlation matrix with one eigenvalue near zero, from a near-duplicate pair among otherwise independent sources, has large total correlation per unit of redundancy while the variance-based number is almost unaffected. Conversely, a block of positively correlated sources can reduce the variance-based number substantially while leaving the determinant moderate. The measures answer different questions: the variance-based number states how well the average of the sources estimates a common quantity, and the total correlation states how much information the sources share. Neither measures whether the sources have a common origin, which requires the genealogy of \cref{prop:roots}.
+
+\section{Information about the claim}
+
+The relevant quantity for evidence is the mutual information $I(\theta;D_1,\dots,D_n)$ with a claim $\theta$. It is subadditive over dependent sources in the sense that $I(\theta;D_1,\dots,D_n)\le\sum_iI(\theta;D_i)$ when the sources are conditionally independent given $\theta$ only in the reverse direction. In general, with sources that are independent conditionally on $\theta$, $I(\theta;D_1,\dots,D_n)=\sum_iI(\theta;D_i)-C'$ where $C'\ge0$ is the total correlation of the sources induced by their common dependence on $\theta$, and with sources that share an origin the sum overstates the information. The sum of individual informations thus gives an upper bound on the information of the corpus when the sources are generated from common roots, a bound that can exceed the information in the roots by an arbitrary factor.

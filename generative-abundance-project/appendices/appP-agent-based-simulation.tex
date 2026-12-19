@@ -1,0 +1,48 @@
+% STATUS: draft
+\chapter{Agent-Based Simulation Protocols}
+\label{app:P}
+\chaptermark{Simulation Protocols}
+
+A simulation accompanying \cref{ch:queueing} and \cref{ch:jevons} tests whether the analytical statements about capacity-bound verification survive discreteness, randomness and reader bypass. The code is \texttt{scripts/simulate\_overproduction.py}, and results are reproducible from the stated seeds.
+
+\section{Model}
+
+Time proceeds in discrete steps. In each step a number of artifacts arrives, drawn from a Poisson distribution with mean $Q(c)=Ac^{-\eta}$, where $c$ is the relative generation cost, $A=100$ and $\eta=1.5$. A fraction $\delta=0.1$ of arrivals is defective, tracked in expectation. Arrivals join a first-in first-out queue served at capacity $\mu=200$ items per step, the oldest items first. An item that has waited more than $\tau=5$ steps is released without verification, which represents a reader or publisher that bypasses the queue after a delay. The run lasts $4000$ steps with the first $500$ discarded, and results are averaged over five seeds, $0$ through $4$.
+
+The model has no strategic behavior, no heterogeneity of items and no feedback from released defects to demand. It is a test of the queueing mechanism and nothing else, and its outputs describe that mechanism, not any real system.
+
+\section{Prediction}
+
+The capacity-bound analysis of \cref{app:D} predicts that all arrivals are verified while $Q(c)\le\mu$, that is for $c\ge c_k=(A/\mu)^{1/\eta}=0.63$, and that for smaller $c$ the verified fraction is $\mu/Q(c)$ in the long run. The release rule adds nothing to this prediction when the queue is stable, and under overload every item beyond capacity is eventually released unverified, so the unscreened share should equal $1-\mu/Q(c)$.
+
+\section{Results}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rrrrr}
+\hline
+$c$ & Arrivals & Screened & Predicted & Defects released\\
+\hline
+1.0000 & 99.9 & 1.000 & 1.000 & 0.00\\
+0.7000 & 170.7 & 1.000 & 1.000 & 0.00\\
+0.5000 & 282.8 & 0.707 & 0.707 & 8.28\\
+0.3500 & 482.8 & 0.414 & 0.414 & 28.28\\
+0.2500 & 799.9 & 0.250 & 0.250 & 59.99\\
+0.1250 & 2262.4 & 0.088 & 0.088 & 206.24\\
+0.0625 & 6399.6 & 0.031 & 0.031 & 619.95\\
+\hline
+\end{tabular}
+\caption{Simulated screening under a fixed verification capacity of $200$ items per step, with $A=100$, $\eta=1.5$, defect probability $0.1$ and release after five steps. Arrivals and defects released unverified are per step. The predicted fraction is $\min\{1,\mu/Q(c)\}$.}
+\label{tab:simulation}
+\end{table}
+
+The simulated screened fraction matches $\min\{1,\mu/Q(c)\}$ to the three digits reported. The number of unscreened defects per step rises from zero at $c=0.7$ to nearly six hundred and twenty at $c=0.0625$, a hundredfold rise in the unscreened defect flow for a roughly tenfold fall in cost from $0.7$, which is the capacity-bound regime of \cref{prop:capbound}, in which expenditure on verification is flat and defects in circulation rise with arrivals. The unscreened share of defects at $c=0.0625$ is $0.969$, which means that the verification institution, working at full capacity, certifies only three percent of what is generated.
+
+\section{Limits of the simulation}
+
+The agreement between simulation and prediction is not independent evidence for the analytical result, since the prediction is a flow balance that the simulation implements. What the simulation adds is that the balance holds under Poisson fluctuation and discrete service, with no transient that changes the long-run fraction. Departures that the model excludes, and that would need a different design to examine, include adaptive capacity, in which institutions expand verification when backlogs grow; selective verification, in which items are screened by an informative signal and not by arrival order; and feedback from circulated defects to future demand. Each of these appears as an analytical qualification in the chapters cited above, and none is tested here.
+
+\section{Reproduction}
+
+Running \texttt{python3 scripts/simulate\_overproduction.py} prints the table above in under a second on a single core. All random draws come from the generator \texttt{numpy.random.}\allowbreak\texttt{default\_rng} seeded with the integers $0$ through $4$. Changing $\mu$, $A$, $\eta$ or $\tau$ requires editing the arguments of the \texttt{run} function.

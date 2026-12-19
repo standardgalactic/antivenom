@@ -1,5 +1,8 @@
 # Antivenom
 
+[Generative Abundance](https://standardgalactic.github.io/antivenom/generative-abundance.pdf)
+* [Profit Without the Burden of Proof](https://standardgalactic.github.io/antivenom/generative-abundance-oscilloscope.html)
+
 [Participatory Economies at Scale](https://standardgalactic.github.io/antivenom/economics/participatory-economies-at-scale.pdf)
 
 * [Paying People for Everyday Science](https://standardgalactic.github.io/antivenom/economics/participatory-economies-oscilloscope.html)

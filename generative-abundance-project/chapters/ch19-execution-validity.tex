@@ -1,0 +1,42 @@
+% STATUS: draft
+\chapter{The Distinction Between Execution and Validity}
+\label{ch:execution}
+
+A program that runs has demonstrated one thing, that its instructions can be carried out. Whether the quantity it outputs corresponds to the quantity a reader takes it to represent is a separate matter, and the apparent authority of computed output tends to merge the two. Three predicates are separated here. Let $p$ be a program, let $D$ be the set of inputs arising in a deployment, and let $T:D\to Y$ be the \defn{target}, the quantity that the output is taken to represent. Let $s_p$ denote the function that $p$ is intended to compute, its specification.
+\emph{Execution} is the predicate $\Exec(p)$, which holds if $p$ halts without error on every input in $D$. \emph{Validity} is $\Valid(p)$, which holds if $s_p(x)=T(x)$ for every $x\in D$, so that the specification itself is correct for the target. \emph{Admissibility} is $\Adm(p)$, which holds if $\Exec(p)$ and $\Valid(p)$ hold and, in addition, the correspondence between $s_p$ and $T$ is supported by evidence that does not consist of running $p$.
+Admissibility is thus the predicate under which output may be relied upon, and the other two are necessary and not sufficient for it.
+
+\section{Independence of the predicates}
+
+\begin{proposition}[Independence of predicates]\label{prop:independence}
+The combination of execution without validity, the combination of validity without execution, and the combination of execution and validity without admissibility are each realized by some program. Consequently neither of $\Exec$ and $\Valid$ implies the other, and together they do not imply $\Adm$.
+\end{proposition}
+\begin{proof}
+(a) Let $T$ be nonconstant and $p$ the program that returns a fixed value $y_0$. It halts everywhere, and $s_p(x)=y_0\ne T(x)$ for some $x$. (b) Let $T(x)=1/x$ on $D=\{1,2,\dots\}\cup\{0\}$ extended by $T(0)=0$, and let the specification be $s_p=T$, implemented by a program that evaluates $1/x$ and raises an error at $x=0$. The specification is correct and the program fails to execute on $D$. (c) Let $s_p=T$ and let the implementation compute $s_p$ correctly, with no information available to the relying party beyond the outputs themselves. The first two conditions hold. The third does not, by definition, since the only evidence of correspondence is the execution.
+\end{proof}
+
+The third case is not artificial. A program can be correct while its correctness is unknowable to those relying on it, and the reliance is then unwarranted although the output is correct, which is the distinction between truth and warrant drawn in \cref{ch:prelim}.
+
+\section{Execution as evidence}
+
+Successful execution can still be evidence of validity if its probability depends on validity. For some classes of defect it does, since a malformed program often fails to run. The relevant question is whether it does so for the defects that matter, and the answer is generally no, because the defects of interest lie in the correspondence with the target and not in the syntax.
+
+\begin{proposition}[Uninformative execution]\label{prop:execevidence}
+If the event $\Exec(p)$ is independent of $\Valid(p)$ under the probability model describing the origin of $p$, then $\Pr[\Valid\mid\Exec]=\Pr[\Valid]$. More generally, the posterior odds of validity after observing successful execution are the prior odds multiplied by $\Pr[\Exec\mid\Valid]/\Pr[\Exec\mid\neg\Valid]$, a factor that equals one when execution is equally probable in the two cases.
+\end{proposition}
+\begin{proof}
+The odds form of Bayes' theorem gives the second statement, and independence makes the factor one.
+\end{proof}
+
+\begin{proposition}[No procedure certifies validity from the program text]\label{prop:rice}
+Let $T$ be a computable function on an infinite computable domain. The set of programs $p$ with $s_p=T$ on all inputs is a nontrivial semantic property of programs and is undecidable. No algorithm takes an arbitrary program and decides whether it computes $T$.
+\end{proposition}
+\begin{proof}
+The property is a nontrivial index set (some programs compute $T$ and some do not), and Rice's theorem applies.
+\end{proof}
+
+The proposition concerns arbitrary programs. Particular programs can be verified, with effort, against a formal specification, and the effort is the verification cost of \cref{ch:abundance}. The result establishes that no general automated step turns execution into validity, and that the extension of verification to a large body of generated code is not obtained by running it. Rice's theorem addresses the relation between a program and a formal specification, and the further relation between the specification and a target in the world, such as a mental state, is not a computational question at all, a point taken up in \cref{ch:inverse}.
+
+\section{Composition of validity}
+
+Pipelines compose stages, each of which may rest on assumptions. Let stage $i$ be valid with probability $v_i$. The probability that all stages are valid is $\prod_iv_i$ if the events are independent and satisfies $\Pr[\bigcap_iV_i]\ge1-\sum_i(1-v_i)$ in general by the union bound. Ten stages each valid with probability $0.95$ give $0.599$ under independence, and a union-bound guarantee of $0.5$. Every stage can execute, and the pipeline's output is then more likely than not to rest on at least one invalid stage when the stage count is high enough, a consequence that execution of the whole yields no signal about.

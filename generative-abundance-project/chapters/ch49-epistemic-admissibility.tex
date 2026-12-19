@@ -1,0 +1,34 @@
+% STATUS: draft
+\chapter{The Calculus of Epistemic Admissibility}
+\label{ch:calculus}
+
+Computational operations are evaluated before execution in a context $\Gamma$ containing evidential, ethical, material and institutional constraints. Four judgments are distinguished:
+\begin{align*}
+\Gamma&\vdash a:\Exec,\\
+\Gamma&\vdash a:\Warr,\\
+\Gamma&\vdash a:\Adm,\\
+\Gamma&\vdash a:\Benef.
+\end{align*}
+Rules govern composition, evidential dependency, defeasibility, resource consumption, provenance preservation and justified refusal. \defn{Epistemic nonproliferation} is the principle that unsupported assumptions are not automatically transformed into consequential computational infrastructure. The calculus gathers the distinctions of the earlier chapters into a form in which they can be applied to a proposed operation before it is carried out.
+
+\section{Contexts and judgments}
+
+A context $\Gamma$ consists of a finite set of assumptions, each carrying a status that is either \emph{evidenced}, meaning that independent evidence for it has been checked, or \emph{assumed}; a set $C(\Gamma)$ of constraints, which may be ethical, material, ecological or institutional; a verification budget $B(\Gamma)$; and a provenance record. An operation $a$ has a dependency set $\mathrm{Dep}(a)$ of assumptions on which its correctness rests, a record of its derivation from earlier operations, and a net benefit $\beta(a)$ assessed in the context. The four judgments are defined as follows. The judgment $\Gamma\vdash a:\Exec$ holds if $a$ can be carried out within the resource limits of $\Gamma$. The judgment $\Gamma\vdash a:\Warr$ holds if every assumption in $\mathrm{Dep}(a)$ is evidenced in $\Gamma$. The judgment $\Gamma\vdash a:\Adm$ holds if $a$ satisfies $\Exec$ and $\Warr$, satisfies every constraint in $C(\Gamma)$, and has an unbroken provenance record. The judgment $\Gamma\vdash a:\Benef$ holds if $a$ satisfies $\Adm$ and $\beta(a)\ge0$.
+The judgments are decidable relative to the data in $\Gamma$ and $a$, and the cost of obtaining those data is the verification cost of \cref{ch:abundance}.
+
+\section{Rules}
+
+Two rules govern composition and refusal. For composition, if $\Gamma\vdash a:\Adm$ and $\Gamma,\mathrm{out}(a)\vdash b:\Adm$, where $\mathrm{out}(a)$ adds the outputs of $a$ to the context with status evidenced exactly when $a$ satisfies $\Warr$, then $\Gamma\vdash(a;b):\Adm$. For refusal, if $\Gamma\vdash a:\Adm$ is not derivable, the operation is declined, and the reason is the first failing condition in the order execution, warrant, constraints and provenance. Refusal is thereby a derived outcome and not an exception.
+
+\begin{theorem}[Properties of the calculus]\label{thm:calculus}
+\emph{(a)} Hierarchy: $\Gamma\vdash a:\Benef$ implies $\Gamma\vdash a:\Adm$, which implies both $\Gamma\vdash a:\Exec$ and $\Gamma\vdash a:\Warr$, and none of these implications reverses. \emph{(b)} Nonproliferation: if $\Gamma\vdash a:\Adm$ then every assumption in $\mathrm{Dep}(a)$ is evidenced in $\Gamma$, and in a composition $a;b$ no assumption of $b$ acquires evidenced status through $a$ unless $a$ satisfies $\Warr$. \emph{(c)} Defeasibility: $\Exec$ is monotone under enlargement of $\Gamma$ by assumptions, while $\Adm$ is not. \emph{(d)} Resource consumption: if $\mathrm{Dep}(a)$ has $m$ assumptions each requiring verification cost at least $v_{\min}$, then deriving $\Gamma\vdash a:\Warr$ costs at least $mv_{\min}$, and a budget $B$ supports at most $\lfloor B/(mv_{\min})\rfloor$ such derivations.
+\end{theorem}
+\begin{proof}
+(a) The implications are read off the definitions. That none reverses follows from \cref{prop:independence}, since a program may execute without warrant, and a warranted operation may violate a constraint, as in the admissibility constraint of \cref{prop:admissible}. (b) The condition for $\Warr$ is the statement. For the composition rule, $\mathrm{out}(a)$ carries evidenced status only when $a$ satisfies $\Warr$ by definition. (c) Executability concerns the resources of $\Gamma$, and adding assumptions does not remove a resource, whereas adding a constraint to $C(\Gamma)$ or demoting an assumption from evidenced to assumed can falsify $\Adm$. (d) Each assumption in $\mathrm{Dep}(a)$ must be evidenced, each costing at least $v_{\min}$, and independent derivations consume disjoint verification budget.
+\end{proof}
+
+\begin{example}\label{ex:calculusbudget}
+With a verification budget of $100$ units, a minimum verification cost of $2$ per assumption and operations resting on five assumptions each, at most ten operations per period can be certified. A pipeline of generated operations that outnumbers this bound cannot all be admissible, however many can be executed.
+\end{example}
+
+The warrant of a composed operation is not the warrant of its parts. If the warrant of each stage is a probability that its assumptions hold, the warrant of the composition is at least the product when assumptions are independent and at least $1-\sum(1-\omega_i)$ in general, as in \cref{ch:execution}, so long compositions require stages with warrant close to one. The principle of epistemic nonproliferation is part (b) of the theorem, and the economic content of the calculus is part (d), which is the bound of \cref{ch:realization} on how much can be certified relative to how much can be produced. Defeasibility, part (c), is the reason that admissibility is a standing judgment and not a one-time certificate. New constraints, such as the ecological limits of \cref{ch:ecological}, or retracted evidence, such as a failed replication, withdraw it.

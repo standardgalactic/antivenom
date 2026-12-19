@@ -1,0 +1,33 @@
+% STATUS: draft
+\chapter{Stochastic Verification Queues and Stability Conditions}
+\label{app:C}
+\chaptermark{Verification Queues and Stability}
+
+Stability and delay results for the verification queue extend those proved in \cref{ch:queueing}.
+
+\section{Stability of the random-walk backlog}
+
+Let arrivals per period be independent with mean $\lambda$ and service per period independent with mean $\mu$, and let $W_t=\max(0,W_{t-1}+X_t)$ with $X_t$ the arrivals less service, of mean $\lambda-\mu$ and finite variance $s^2$.
+
+\begin{proposition}[Three regimes]\label{prop:regimes}
+If $\lambda<\mu$ the backlog is positive recurrent and has a stationary distribution. If $\lambda=\mu$ the backlog is null recurrent, returns to zero with probability one, and its mean return time is infinite, with typical size growing like $s\sqrt t$. If $\lambda>\mu$ the backlog is transient and $W_t/t\to\lambda-\mu$ almost surely.
+\end{proposition}
+\begin{proof}
+The backlog is a reflected random walk. For the third case, the strong law of large numbers gives $\sum_{i\le t}X_i/t\to\lambda-\mu>0$, and $W_t\ge\sum_{i\le t}X_i$. For the first, the walk has negative drift and the Lyapunov function $V(w)=w$ satisfies $\Exp[V(W_t)-V(W_{t-1})\mid W_{t-1}=w]\le\lambda-\mu<0$ for large $w$, which gives positive recurrence by the Foster criterion. For the second, the unreflected walk with zero drift is recurrent and its maximum deviation scales like $s\sqrt t$.
+\end{proof}
+
+\section{Delay near capacity}
+
+For a single-server queue with arrival rate $\lambda$, service rate $\mu$ and utilization $\rho=\lambda/\mu<1$, Kingman's approximation for the mean waiting time is
+\[
+\Exp[W]\approx\frac{\rho}{1-\rho}\cdot\frac{c_a^2+c_s^2}{2}\cdot\frac1\mu,
+\]
+where $c_a$ and $c_s$ are the coefficients of variation of interarrival and service times. At $\rho=0.95$ and $c_a=c_s=1$ the mean wait is $19$ service times, and at $\rho=0.99$ it is $99$. Doubling the variability of service times doubles the wait at a given utilization. The approximation is an upper-bound form for the general case and is exact for the Poisson-arrival case in the Pollaczek--Khinchine formula of \cref{ch:queueing}.
+
+\section{Finite buffers}
+
+If a reader abandons items that wait beyond a buffer of $B$ items, the loss is the probability that the queue is at capacity. For the M/M/1 queue the stationary probability of at least $B$ items is $\rho^B$. For $\rho=0.95$ and $B=100$ it is $0.0059$, and for $\rho=0.9$ and $B=50$ it is $0.0052$. The probability falls geometrically in $B$ for any fixed $\rho<1$ and approaches one as $\rho$ rises past one, so that buffer size protects only in the stable regime, and a rise in arrivals that carries the system past capacity makes the buffer irrelevant within a time of order $B/(\lambda-\mu)$.
+
+\section{Heavy-tailed service}
+
+If the service-time distribution has infinite variance, the Pollaczek--Khinchine mean wait is infinite for every positive arrival rate, however small the utilization, which is \cref{cor:heavyservice}. Verification tasks whose cost has a heavy tail, as when a few artifacts require extensive investigation, thus produce unbounded mean delay in the model even when the system is lightly loaded, and a policy of truncating the effort per item restores finite delay at the cost of leaving the hardest items unresolved.

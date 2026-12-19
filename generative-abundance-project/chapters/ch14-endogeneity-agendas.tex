@@ -1,0 +1,58 @@
+% STATUS: draft
+\chapter{The Endogeneity of Scientific Agendas}
+\label{ch:agendas}
+
+Which questions get studied is a result of a selection process, and the process is shaped by who funds, what can be measured cheaply and what attracts attention. A distortion of the agenda requires no falsified result. Every study may be sound, and the distribution of what has been studied can still diverge from the distribution that public benefit would have chosen.
+
+Let $\mathcal Q$ be a finite set of candidate research questions. Let $W(q)$ denote the public scientific value of answering $q$, and $U_I(q)$ the utility to an institution that influences the choice, such as a funder or a platform. The two maximizers are
+\[
+q_W^{*}=\argmax_{q}W(q),\qquad q_I^{*}=\argmax_{q}U_I(q).
+\]
+Suppose institutional utility is public value plus a bias $\phi(q)$ that records everything else the institution values about a question, including commercial relevance, the suitability of the question to the institution's tools, and reputational return, so that $U_I(q)=W(q)+\phi(q)$.
+
+\begin{proposition}[Agenda distortion without error]\label{prop:agenda}
+The institution's choice coincides with the socially optimal one if and only if, for every $q$,
+\[
+\phi(q)-\phi(q_W^{*})\;\le\;W(q_W^{*})-W(q).
+\]
+Whenever the choice differs, the loss in public value satisfies
+\[
+W(q_W^{*})-W(q_I^{*})\;\le\;\phi(q_I^{*})-\phi(q_W^{*})\;\le\;\max_q\phi-\min_q\phi .
+\]
+\end{proposition}
+\begin{proof}
+The condition says $U_I(q_W^*)\ge U_I(q)$ for all $q$, which is the statement that $q_W^*$ maximizes $U_I$. For the bound, $U_I(q_I^*)\ge U_I(q_W^*)$ means $W(q_I^*)+\phi(q_I^*)\ge W(q_W^*)+\phi(q_W^*)$, which rearranges to the first inequality. The second follows from the definition of the maximum and minimum of $\phi$.
+\end{proof}
+
+The loss is zero when the bias is small relative to the value differences among the best candidate questions, and it is bounded by the range of the bias. No step requires that any result be false, that any researcher act dishonestly, or that the institution intend the distortion. The distortion is a property of the objective being maximized.
+
+\section{Allocation of effort across questions}
+
+Funding rarely selects a single question. It shifts the effort allocated across many. Suppose researchers allocate effort in proportion to a baseline distribution $x_0$ over $\mathcal Q$ tilted toward institutional utility with intensity $\kappa\ge0$, so that
+\[
+x_\kappa(q)=\frac{x_0(q)\,e^{\kappa U_I(q)}}{Z(\kappa)},\qquad Z(\kappa)=\sum_qx_0(q)e^{\kappa U_I(q)}.
+\]
+The expected public value of the research effort is $\Exp_\kappa[W]=\sum_qx_\kappa(q)W(q)$.
+
+\begin{lemma}[Derivative of a tilted expectation]\label{lem:tilt}
+For any real functions $f$ and $g$ on a finite set $\mathcal Q$ with a strictly positive base distribution $x_0$, and the tilted distributions $x_\kappa\propto x_0e^{\kappa g}$,
+\[
+\frac{d}{d\kappa}\Exp_\kappa[f]=\Cov_\kappa(f,g).
+\]
+\end{lemma}
+\begin{proof}
+Write $\Exp_\kappa[f]=N(\kappa)/Z(\kappa)$ with $N(\kappa)=\sum_qx_0fe^{\kappa g}$, so $N'=\sum_qx_0fge^{\kappa g}$ and $Z'=\sum_qx_0ge^{\kappa g}$. Then $\frac{d}{d\kappa}\frac NZ=\frac{N'}{Z}-\frac NZ\frac{Z'}Z=\Exp_\kappa[fg]-\Exp_\kappa[f]\Exp_\kappa[g]$.
+\end{proof}
+
+\begin{corollary}[Direction of the shift in value]\label{cor:agendashift}
+Taking $f=W$ and $g=U_I$, $\dfrac{d}{d\kappa}\Exp_\kappa[W]=\Cov_\kappa(W,U_I)=\operatorname{Var}_\kappa(W)+\Cov_\kappa(W,\phi)$. Strengthening the institution's influence lowers the expected public value if and only if $\Cov_\kappa(W,\phi)<-\operatorname{Var}_\kappa(W)$.
+\end{corollary}
+\begin{proof}
+Substituting $U_I=W+\phi$ gives $\Cov_\kappa(W,U_I)=\Cov_\kappa(W,W)+\Cov_\kappa(W,\phi)$, and the derivative is negative exactly when this sum is negative.
+\end{proof}
+
+The corollary states the condition precisely. Because $U_I$ includes $W$, an institution whose preferences partly track public value raises the expected value of research at low intensity, and the bias must be anticorrelated with value strongly enough to overcome this. The statement identifies the empirical quantity needed to decide the matter, the covariance between the value of questions and the institutional bias toward them, and does not assert its sign. It also shows that the same institution can help or harm depending on the question set. A funder whose biases favor tractable, measurable and commercially relevant questions benefits the agenda where such questions are also valuable and distorts it where valuable questions are intractable, unmeasurable or unprofitable.
+
+\section{Limits}
+
+The model treats $W$ as given, whereas public scientific value is itself contested and revised, and it treats the baseline distribution $x_0$ as the undistorted agenda, which may not exist. It also holds the bias fixed, while institutions respond to the questions that researchers raise, so that the bias and the allocation influence each other. The results are conditional statements about how a stipulated objective propagates into an allocation, and any application to a particular funder requires that its objective be specified.

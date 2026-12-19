@@ -1,0 +1,99 @@
+% STATUS: draft
+\chapter{Classification, Exclusion and Procedural Justice}
+\label{ch:procedural}
+
+Automated classifications influence access, employment, participation and mobility, and a classification that is wrong in a way that excludes someone does harm that the classifier's average accuracy conceals. Whether the harm is corrected depends on the procedure surrounding the classification. Five properties of the procedure are examined: contestability, transparency, proportionality, independent review and the right to correction. Each is expressed through a quantity that the institution or the person affected can change, and each of the results is conditional on the stylized model that yields it.
+
+\section{Contestation and the burden of correction}
+
+A classification error can be corrected only if the person classified contests it. Let the error rate be $e$ for every group, let a successful correction occur with probability $\varrho$ when contested, and let the harm of an uncorrected error be $H$. A person contests if the expected gain exceeds the cost of contesting, $\varrho H>c$, where $c$ is the person's cost in money, time and risk.
+
+\begin{proposition}[Procedural disparity]\label{prop:contest}
+The residual error rate after contestation is $e\,(1-\varrho)$ for groups with $c<\varrho H$ and $e$ for groups with $c\ge\varrho H$. Two groups with identical classifiers and identical error rates therefore experience different residual error whenever their costs of contestation lie on opposite sides of $\varrho H$.
+\end{proposition}
+\begin{proof}
+Persons contest exactly when $\varrho H>c$, and contested errors are corrected with probability $\varrho$.
+\end{proof}
+
+\begin{example}\label{ex:contest}
+Let $e=0.05$, $H=10$ and $\varrho=0.8$, so contesting pays if $c<8$. A group with $c=2$ contests and has residual error $0.05\times0.2=0.01$. A group with $c=9$ does not contest and retains the error rate $0.05$. The disparity is five to one and arises entirely from the procedure. The figures are hypothetical.
+\end{example}
+
+The result places part of the responsibility for the fairness of a classification on the cost of the procedure for contesting it. Reducing $c$ by providing review without charge, by shifting the burden of proof to the institution, or by requiring proactive correction, raises the groups that now fall above the threshold into the correcting regime. Proportionality enters through $H$, since the classifications with the greatest harm are those for which even a high cost of contesting is justified, and for which independent review should not depend on the subject's initiative.
+
+\section{Transparency of grounds}
+
+Contestation needs the person to know why the classification was made, since a contest that cannot identify the error has a low chance of success. Suppose a person who is told the grounds of a decision succeeds in correcting an error with probability $\varrho_1$, and one who is not told succeeds with probability $\varrho_0<\varrho_1$. Let costs of contesting be spread across a population, uniformly on $[0,c_{\max}]$, and let the harm of an uncorrected error be $H$, so a person contests if $\varrho H>c$.
+
+\begin{proposition}[Transparency widens contestation]\label{prop:transparency}
+The fraction of erroneously classified persons who contest is $F(\varrho)=\min\{1,\varrho H/c_{\max}\}$, and the residual error rate is $e\,[1-\varrho F(\varrho)]$. Disclosure of grounds, which raises $\varrho$ from $\varrho_0$ to $\varrho_1$, raises the fraction contesting and lowers the residual error, and while $F<1$ the corrected fraction is $\varrho^2H/c_{\max}$, so that each increment of $\varrho$ is worth more than the last.
+\end{proposition}
+\begin{proof}
+A person with cost $c$ contests if $c<\varrho H$, which for a uniform distribution on $[0,c_{\max}]$ has probability $\min\{1,\varrho H/c_{\max}\}$. Contesting persons are corrected with probability $\varrho$, so the corrected fraction is $\varrho F(\varrho)$. For $F<1$ this equals $\varrho^2H/c_{\max}$, which is convex in $\varrho$.
+\end{proof}
+
+With $e=0.05$, $H=10$ and $c_{\max}=12$, the residual error with $\varrho_0=0.8$ is $0.05\,(1-0.8\times0.667)=0.023$, and with $\varrho_1=0.9$ it is $0.05\,(1-0.9\times0.75)=0.016$. Without any contestation the residual error is $0.05$. Disclosure reduces the residual error by almost a third, through two effects of the same act, a larger number of people contesting and a higher chance that each succeeds. The model assumes that disclosure raises the probability of success and not the chance of manipulation by those who learn the grounds, a qualification that is real where grounds can be gamed, and that bears on what must be disclosed and not on whether anything must be.
+
+\section{Proportionality and automatic review}
+
+Not every decision warrants the same procedure. Consider classes $k$ of decisions with error probability $e_k$ among decisions made, harm $H_k$ if an error stands, and cost $r_k$ of an independent review that corrects an error with probability $\varrho_r$. For decisions that are positive flags from a screen, the relevant $e_k$ is not the classifier's overall error rate. It is the probability that a flagged case is not a true case, which is $1-\mathrm{PPV}$ and is close to one in the rare-event regime of \cref{prop:rareevent}.
+
+\begin{proposition}[Proportionate review]\label{prop:proportion}
+Automatic independent review of class $k$ lowers expected harm by $\varrho_re_kH_k$ per decision at cost $r_k$, and is warranted if and only if
+\[
+e_k\ge\frac{r_k}{\varrho_rH_k}.
+\]
+Classes with high harm are reviewed at low error probabilities and classes with low harm only where error is nearly certain, and for $H_k<r_k/\varrho_r$ no review is warranted whatever the error probability.
+\end{proposition}
+\begin{proof}
+Review is warranted when its expected benefit exceeds its cost, $\varrho_re_kH_k\ge r_k$, which rearranges to the stated threshold. If $H_k<r_k/\varrho_r$ the threshold exceeds one, which no probability reaches.
+\end{proof}
+
+Let $\varrho_r=0.9$ and $r_k=1$. For a low-stakes class with $H=1$ the threshold is $1.11$ and no review is warranted. For a class affecting employment with $H=10$ it is $0.111$. For a class affecting liberty or livelihood with $H=100$ it is $0.0111$. A flag with a positive predictive value of $0.0098$ has error probability $0.99$ and is reviewed in both of the higher classes. A flag with a predictive value of $0.95$ has error probability $0.05$, which is above the threshold in the last class and below it in the employment class. Proportionality in the sense of the proposition is a statement about expected harm and not about the decision's nominal importance, and its operation depends on knowing $e_k$ for flagged decisions, which the base-rate analysis shows differs by orders of magnitude from the headline accuracy of the classifier.
+
+\section{Independent review}
+
+Review corrects errors only to the extent that it does not repeat them. Let the reviewer repeat a classifier's error with probability $\phi$, composed of deference to the classifier's output with probability $d$ and an independent error of probability $f_r$ otherwise, so that $\phi=d+(1-d)f_r$.
+
+\begin{proposition}[Value of independence]\label{prop:review}
+If a classifier errs with probability $e$, the residual error after review is $e\phi$, and the improvement factor is $1/\phi$. The residual error is at least $ed$ however accurate the reviewer is when working independently, so that deference limits the benefit of review to $1/d$ at best.
+\end{proposition}
+\begin{proof}
+An error survives review if the reviewer repeats it, which has probability $\phi$ conditional on its being an error, and $\phi\ge d$ since $f_r\ge0$. The residual is $e\phi$.
+\end{proof}
+
+With $e=0.05$ and an independent reviewer who errs on $10$ percent of cases and never defers, $\phi=0.1$ and the residual error is $0.005$. If the reviewer defers to the classifier on half of the cases, $\phi=0.5+0.5\times0.1=0.55$ and the residual is $0.0275$, a reduction of less than a half instead of ninety percent. A reviewer who sees the classifier's output before deciding is subject to deference, and a reviewer who sees only the underlying evidence is not, a distinction that costs little to enforce and that matters as much as the reviewer's skill. The same dependence between stages governs multi-stage screening, where the second stage adds information only to the extent that it does not repeat the first stage's errors (\cref{app:M}).
+
+\section{The right to correction and its propagation}
+
+A correction made at one place does not remove an error that has been copied. Let an erroneous classification have been transmitted to $m$ downstream systems, and let each downstream copy be corrected with probability $\kappa$ independently once the correction is issued at the source.
+
+\begin{proposition}[Propagation of correction]\label{prop:propagation}
+The probability that every copy is corrected is $\kappa^m$, and the expected number of copies that remain in error is $m(1-\kappa)$. The probability that the error is fully removed falls geometrically in the number of copies, so that a right to correction at the source gives full protection only if $m=1$ or the copies are held by reference to the source and not by transmission.
+\end{proposition}
+\begin{proof}
+Independent corrections each succeed with probability $\kappa$, and all $m$ succeed with probability $\kappa^m$. The expected number of failures is $m(1-\kappa)$ by linearity.
+\end{proof}
+
+With $m=5$ copies and $\kappa=0.8$ the probability of full correction is $0.33$, and one copy remains in error on average. Increasing $\kappa$ to $0.95$ gives $0.77$. The result bears on the design of a right to correction. A duty to notify downstream recipients raises $\kappa$ and a duty to retire copies after a fixed period bounds the time an error persists, but neither makes full correction certain, whereas a design in which recipients consult the source instead of storing its classifications removes the multiplicity altogether. The effective right of correction is the product of the person's power to contest at the source and the architecture of the system that carries the classification.
+
+\section{Unequal enforcement of representational claims}
+
+Formal rights and effective enforcement capacity are distinct quantities. Let $B_i$ be the resources available per period to party $i$ for monitoring and contesting unauthorized representations, and $c_i$ the mean cost of successfully resolving one contested artifact. The number resolved per period is at most
+\[
+M_i\le\Bigl\lfloor\frac{B_i}{c_i}\Bigr\rfloor,
+\]
+and the effective remediation rate is $\mu_i\le B_i/c_i$. Let $\lambda_i$ be the arrival rate of artifacts for which remediation is sought. The unresolved population $Q_i(t)$ follows the fluid dynamics of \cref{ch:queueing},
+\[
+\dot Q_i(t)=\begin{cases}\lambda_i-\mu_i,&Q_i(t)>0,\\ \max(0,\lambda_i-\mu_i),&Q_i(t)=0.\end{cases}
+\]
+
+\begin{proposition}[Backlog and coverage]\label{prop:coverage}
+With $Q_i(0)=0$ and constant rates, $Q_i(t)=\max(0,\lambda_i-\mu_i)\,t$. The fraction of artifacts resolved by time $t$ is $\min(1,\mu_i/\lambda_i)$. If $\lambda_i>\mu_i$ the unresolved population grows without bound and at least the fraction $1-\mu_i/\lambda_i$ of all artifacts is never resolved.
+\end{proposition}
+\begin{proof}
+The dynamics give the backlog. Over $[0,t]$, $\lambda_it$ artifacts arrive and at most $\mu_it$ are resolved, so the resolved fraction is at most $\mu_i/\lambda_i$, with equality while the backlog is positive.
+\end{proof}
+
+Two parties with identical formal rights can have very different effective sovereignty. The following figures are hypothetical and are not estimates. Suppose $100$ new contested artifacts arise each month for each party. A party with a budget of \$2,000 per month and a cost of \$400 per resolution has $\mu=5$ and accumulates a backlog of $95$ per month, $1{,}140$ after a year, with a coverage of $5$ percent. A party with a budget of \$200,000 per month and a cost of \$1,000 per resolution has $\mu=200>\lambda$ and no persistent backlog. An entertainment conglomerate may have the resources to monitor and contest unauthorized representations of its fictional properties, while an individual subjected to comparable manipulation may lack the resources to enforce even the protections formally available. Under such conditions the effective representational sovereignty of a fictional character may exceed that of a biological person. The claim is a structural one about capacity and cost, and the numbers show only that the condition $\lambda_i>\mu_i$ is not exotic when the cost of production is low and the cost of removal is individualized.
+

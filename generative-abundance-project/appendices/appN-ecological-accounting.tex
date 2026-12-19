@@ -1,0 +1,35 @@
+% STATUS: draft
+\chapter{Ecological and Thermodynamic Accounting}
+\label{app:N}
+\chaptermark{Ecological and Thermodynamic Accounting}
+
+The accounting identities used in \cref{ch:ecological} are collected here, with a multi-stock extension of its sustainability condition, and a computation of the thermodynamic floor on the energy cost of computation \cite{landauer1961}. All resource coefficients in the numerical illustrations are stipulated and do not describe any actual system.
+
+\section{Multiple stocks}
+
+Let stocks $r_1,\dots,r_J$ regenerate logistically with growth rates $\rho_j$ and capacities $K_j$, and let activity at level $a\ge0$ extract $\epsilon_ja$ from stock $j$ per unit time, the stocks being otherwise independent.
+
+\begin{proposition}[Sustainable activity]\label{prop:multistock}
+Activity at level $a$ can be sustained indefinitely, in the sense that every stock has an equilibrium, if and only if
+\[
+a\le a^*=\min_{j}\frac{\rho_jK_j}{4\epsilon_j}.
+\]
+At any level above $a^*$ the stock attaining the minimum is exhausted in finite time from every initial level.
+\end{proposition}
+\begin{proof}
+Apply \cref{prop:msy} to each stock separately with extraction $e_j=\epsilon_ja$. Stock $j$ has an equilibrium if and only if $\epsilon_ja\le\rho_jK_j/4$, and all stocks do if and only if $a$ is below the minimum of the ratios. If $a>a^*$ the stock $j^*$ achieving the minimum has extraction exceeding its maximum regeneration, and it reaches zero in finite time by the same proposition.
+\end{proof}
+
+With two stocks of $\rho_1K_1/4=12.5$ and $\epsilon_1=1$, and $\rho_2=0.2$, $K_2=80$ and $\epsilon_2=0.5$, the limits are $12.5$ and $8$, so $a^*=8$ and the second stock is the binding one. The effect of improving the efficiency of use of the first stock is nil: reducing $\epsilon_1$ by half leaves $a^*$ unchanged. This is the Leontief structure of the aggregate constraint, and it implies that an ecological accounting that tracks only one resource, such as energy, can overstate the room for expansion when another resource binds.
+
+\section{Energy per artifact}
+
+Let an artifact require $n_{\mathrm{op}}$ operations at energy $e_{\mathrm{op}}$ per operation, so that its energy cost is $E_a=n_{\mathrm{op}}e_{\mathrm{op}}$. The energy cost of a corpus of $N$ artifacts is $NE_a$. For $n_{\mathrm{op}}=10^{15}$ and $e_{\mathrm{op}}=10^{-11}$ joules, $E_a=10^4$ joules, or $2.8\times10^{-3}$ kilowatt-hours, and a corpus of $10^{12}$ artifacts requires $2.8\times10^9$ kilowatt-hours, about $2.8$ terawatt-hours. Under a stipulated energy supply of $10^9$ kilowatt-hours and a stipulated cooling-water use of $10^{-3}$ liters per artifact against a supply of $2\times10^8$ liters, the energy limit is $3.6\times10^{11}$ artifacts and the water limit is $2\times10^{11}$, so water binds. The artifact count is bounded by the minimum over resources of supply divided by use per artifact, the discrete counterpart of \cref{prop:multistock}.
+
+\section{Thermodynamic floor}
+
+The Landauer bound states that erasing one bit of information dissipates at least $k_BT\ln2$ of energy. At $T=300$ kelvin this is $2.87\times10^{-21}$ joules. The stipulated $10^{-11}$ joules per operation is $3.5\times10^{9}$ times this floor, and the floor is therefore not the operative limit on computation at current efficiencies. Ecological limits on computation bind through the energy, materials and heat of the present technology, not through physics, and they can be relaxed by efficiency improvements up to a factor of about $10^9$ for the stipulated case. An efficiency improvement does not by itself reduce total consumption, because the rebound analysis of \cref{app:D} applies to energy as it does to verification effort: if demand for artifacts has price elasticity $\eta$ and energy per artifact falls in proportion to the cost of generation, total energy use rises when $\eta$ exceeds the elasticity of energy use per artifact with respect to cost.
+
+\section{Entropy accounting}
+
+Georgescu-Roegen's view \cite{georgescu1971} that economic activity converts low-entropy resources into high-entropy waste gives the accounting identity $\dot S_{\mathrm{env}}\ge\dot Q/T$, where $\dot Q$ is the heat rejected at temperature $T$. For a computing facility, essentially all electrical energy is rejected as heat, so $\dot Q$ equals the electrical power and the entropy exported per unit time is at least power divided by temperature. The accounting is not a constraint on its own, since the environment can absorb heat at a bounded rate, and it enters through the heat flux that can be rejected locally, which fixes the density of computation a site can support.

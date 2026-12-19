@@ -1,0 +1,46 @@
+% STATUS: draft
+\chapter{Citation Topology and Evidential Independence}
+\label{ch:citation}
+
+Nominally independent citations must be distinguished from common-source descendants. For normalized evidential weights $w_i$, the \defn{effective number of independent sources} is
+\[
+N_{\mathrm{eff}}=\frac{1}{\sum_i w_i^{2}} .
+\]
+The measure is extended using dependency matrices, genealogical provenance and correlated evidence.
+
+The quantity $N_{\mathrm{eff}}$ measures how concentrated the weights are and nothing more. It does not establish that the sources are independent, since the same value results from independent sources and from sources that merely carry equal weight. Dependence enters through a correlation structure. Let $X_1,\dots,X_n$ be standardized observations, each with mean $0$ and variance $1$, with correlation matrix $R$, and let $\mathbf w$ be a vector of nonnegative weights summing to one. The variance of the weighted mean $\sum_iw_iX_i$ is $\mathbf w^{\top}R\,\mathbf w$, and the \defn{effective number of sources adjusted for correlation} is
+\[
+N_{\mathrm{eff}}^{(R)}=\frac{1}{\mathbf w^{\top}R\,\mathbf w},
+\]
+the ratio of the variance of a single observation to the variance of the weighted mean.
+
+\begin{proposition}[Correlation-adjusted effective number]\label{prop:neffR}
+\emph{(a)} If $R=I$ then $N_{\mathrm{eff}}^{(R)}=1/\sum_iw_i^2=N_{\mathrm{eff}}$. \emph{(b)} If every entry of $R$ equals one, then $N_{\mathrm{eff}}^{(R)}=1$ for any weights. \emph{(c)} If all entries of $R$ are nonnegative, then $1\le N_{\mathrm{eff}}^{(R)}\le N_{\mathrm{eff}}$.
+\end{proposition}
+\begin{proof}
+(a) gives $\mathbf w^{\top}I\mathbf w=\sum_iw_i^2$. (b) gives $\mathbf w^{\top}\mathbf 1\mathbf 1^{\top}\mathbf w=(\sum_iw_i)^2=1$. For (c), nonnegative entries and $R_{ii}=1$ give $\mathbf w^{\top}R\mathbf w\ge\sum_iw_i^2$, since the omitted cross terms are nonnegative. Correlations are at most one in absolute value, so $\mathbf w^{\top}R\mathbf w\le(\sum_iw_i)^2=1$. Taking reciprocals gives the claim.
+\end{proof}
+
+Under perfect dependence, a thousand nominally independent publications contribute the evidential weight of one source, within this variance-based model. The model is a statement about the variance of an average of standardized observations and is not a general theory of evidential dependence, which must also account for shared data, shared method and shared inferential ancestry.
+
+\section{Common-source descendants}
+
+Citation structure records how documents refer to one another and not what evidence they contain. Let a root source be a document whose content derives from observation and not from other documents, and let the evidence in every other document be derived from the roots it descends from, together with noise that carries no information about the claim.
+
+\begin{proposition}[Evidence is bounded by the roots]\label{prop:roots}
+Let $\theta$ be the claim, $R=(R_1,\dots,R_r)$ the root sources, and $D=(D_1,\dots,D_n)$ the documents, with $D$ conditionally independent of $\theta$ given $R$. Then $I(\theta;D)\le I(\theta;R)$. Documents derived from the same roots add no information beyond that in the roots, and the evidence available from $n$ documents is no greater than that from the $r$ roots, however large $n$ is.
+\end{proposition}
+\begin{proof}
+The variables form a Markov chain $\theta\to R\to D$, and the data processing inequality gives the claim.
+\end{proof}
+
+The bound concerns information and not belief: a reader who counts documents rather than roots will be more confident than the evidence warrants. Within the variance model above, a corpus with block structure illustrates the point. Let the documents fall in blocks, with correlation one within a block and zero across blocks, and let each document have equal weight $1/n$.
+
+\begin{corollary}[Block structure]\label{cor:blocks}
+If the blocks have sizes $n_1,\dots,n_b$ with $\sum_jn_j=n$, then $N_{\mathrm{eff}}^{(R)}=1/\sum_j(n_j/n)^2$, which equals $b$ when the blocks are of equal size and is at most $b$ in general.
+\end{corollary}
+\begin{proof}
+With these weights and correlations, $\mathbf w^{\top}R\mathbf w=\sum_j(n_j/n)^2$. By the Cauchy--Schwarz inequality, $\sum_j(n_j/n)^2\ge1/b$.
+\end{proof}
+
+For a thousand documents in three blocks of $600$, $300$ and $100$, the effective number is $1/0.46=2.17$. A thousand-document literature that descends from three roots is evidentially equivalent to a little over two independent sources in this model. Genealogical tracing requires information that is often missing or unreliable, and a generated artifact can cite roots it does not use or conceal those it does, so the dependence structure must itself be established with the care that \cref{ch:synthetic} shows is not guaranteed by the appearance of the graph.

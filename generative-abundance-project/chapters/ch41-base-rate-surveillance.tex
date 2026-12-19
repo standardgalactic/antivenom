@@ -1,0 +1,37 @@
+% STATUS: draft
+\chapter{The Base-Rate Problem of Population Surveillance}
+\label{ch:baserate}
+
+Imperfect classifiers applied to large populations produce many false classifications. For prevalence $\pi$, sensitivity $s$ and false-positive probability $f$,
+\[
+\Pr(H\mid +)=\frac{s\pi}{s\pi+f(1-\pi)}.
+\]
+The relationship among population size, rare-event detection and aggregate false classification is investigated. The formula is Bayes' theorem, and its consequences for surveillance follow from the smallness of $\pi$ for the events of greatest concern.
+
+\section{Positive predictive value}
+
+\begin{proposition}[Rare-event screening]\label{prop:rareevent}
+In a population of size $N$, the expected numbers of true and false positives are $s\pi N$ and $f(1-\pi)N$. The positive predictive value is increasing in $\pi$ and $s$ and decreasing in $f$, and for $\pi\ll f$ it is approximately $s\pi/f$. To reach a positive predictive value of at least $p^*$ the false-positive probability must satisfy
+\[
+f\le\frac{s\pi\,(1-p^*)}{p^*\,(1-\pi)} .
+\]
+\end{proposition}
+\begin{proof}
+The expected counts follow by linearity, and the ratio of true positives to all positives is the formula. The requirement is the rearrangement of $\Pr(H\mid+)\ge p^*$.
+\end{proof}
+
+\begin{example}\label{ex:rareevent}
+Let $\pi=10^{-4}$, $s=0.99$ and $f=0.01$, a classifier that is correct for ninety-nine percent of positives and negatives. In a population of one million there are $99$ true positives and $9{,}999$ false positives, and the positive predictive value is $0.0098$, about one percent. To reach a positive predictive value of one half requires $f\le9.9\times10^{-5}$, a hundredfold improvement in the false-positive probability.
+\end{example}
+
+The false positives grow linearly with the population at fixed $f$, and the true positives grow with the number of real cases, so the population scale of surveillance multiplies the number of people wrongly classified without any change in the quality of the classifier. Where each positive requires review by a person with limited capacity, the arrival of false positives is the queueing load of \cref{ch:queueing}, and the capacity consumed by false positives is unavailable for the true ones, so that the effective detection rate falls as the population grows.
+
+\section{Repeated screening}
+
+A person screened repeatedly faces a cumulative probability of false classification. With independent screenings, each with false-positive probability $f$, the probability of at least one false flag in $T$ screenings is $1-(1-f)^T$. For $f=0.01$ and $T=100$ it is $0.63$, and for $f=0.001$ it is $0.095$. The persistence of a flag, once raised, interacts with the lock-in of \cref{ch:selfsealing}, since a false flag can change the record on which later screenings rest.
+
+\section{Staged screening}
+
+Stages that screen those flagged by a previous stage raise the positive predictive value by multiplying the odds, as in \cref{prop:odds}. In the example the first stage gives a posterior of $0.0098$, and a second independent stage with the same characteristics applied to those flagged raises it to $0.495$. The gain depends on the independence of the stages. A second stage that shares data or method with the first has correlated errors, and by \cref{prop:ceiling} adds less than independent evidence would. A stage that is another view of the same data is likely to repeat the first stage's false positives, and the same people are flagged twice.
+
+The analysis assumes a fixed classifier and a static prevalence. Where those under surveillance adapt, sensitivity falls for the cases of greatest concern, and where the surveilled population is itself heterogeneous in $f$, with some groups more often misclassified, the burden of false positives is concentrated, a point taken up in \cref{ch:procedural}.

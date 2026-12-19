@@ -1,0 +1,52 @@
+% STATUS: draft
+\chapter{Tournament Procurement and Scientific Prizes}
+\label{ch:tournament}
+
+A sponsor who wants a scientific result can pay for effort, as a grant does, or pay for the result, as a prize does. Milestone payments and competitive grants lie between the two. The choice determines who bears the cost of attempts that fail, and the answer matters when generative tools lower the cost of mounting an attempt, since the number of attempts a prize attracts grows with the ease of entry \cite{myerson1981}.
+
+\section{A free-entry model}
+
+Take $n$ teams, each of which attempts the task at cost $c$ and independently succeeds with probability $p$. The sponsor pays a prize $P$ for the result. If several teams succeed, the prize is shared equally among them. A team that has paid its cost therefore receives $P/(1+K)$ if it succeeds, where $K$ is the number of other successful teams, and nothing otherwise.
+
+\begin{lemma}[Expected prize share]\label{lem:share}
+The expected net payoff to a team that enters is
+\[
+\pi(n)=\frac{P\,\bigl(1-(1-p)^n\bigr)}{n}-c .
+\]
+\end{lemma}
+\begin{proof}
+The team receives a share only if it succeeds, with probability $p$, in which case $K\sim\operatorname{Bin}(n-1,p)$ and $\Exp[1/(1+K)]=\sum_{k=0}^{n-1}\binom{n-1}{k}p^k(1-p)^{n-1-k}\frac1{k+1}$. Using $\binom{n-1}{k}\frac1{k+1}=\frac1n\binom{n}{k+1}$ this equals $\frac{1}{np}\sum_{j=1}^{n}\binom nj p^j(1-p)^{n-j}=\frac{1-(1-p)^n}{np}$. Multiplying by $pP$ and subtracting $c$ gives the claim.
+\end{proof}
+
+The function $g(n)=(1-(1-p)^n)/n=\frac pn\sum_{j=0}^{n-1}(1-p)^j$ is the average of the first $n$ terms of a decreasing sequence, multiplied by $p$, and hence strictly decreasing in $n$. If $Pp\ge c$ a single team profits, and the \defn{free-entry equilibrium} $n^*$ is the largest $n$ for which $\pi(n)\ge0$. Let $q_n=1-(1-p)^n$ be the probability that at least one team succeeds.
+
+\begin{proposition}[Leverage under free entry]\label{prop:leverage}
+When entry continues until expected profit is exhausted, so that $nc=Pq_n$, the procurement leverage ratio
+\[
+L=\frac{\sum_ic_i}{P}=\frac{nc}{P}
+\]
+equals the probability $q_n$ that the prize is awarded. The sponsor's expected outlay $Pq_n$ equals the participants' total expenditure $nc$, and with probability $(1-p)^n$ the sponsor pays nothing while the participants have spent $nc$.
+\end{proposition}
+\begin{proof}
+Setting $\pi(n)=0$ in \cref{lem:share} gives $nc=P(1-(1-p)^n)=Pq_n$. The remaining statements are the definition of expected outlay and the probability that no team succeeds.
+\end{proof}
+
+\begin{example}\label{ex:tournament}
+Let $p=0.1$ and $n=20$. Then $q_n=1-0.9^{20}\approx0.878$, so $L\approx0.878$ and each team's cost is $c=Pq_n/n\approx0.044P$. With probability about $0.122$ no team succeeds, and the twenty teams together have spent about $0.878P$ with no payment from the sponsor.
+\end{example}
+
+The cost of unsuccessful effort is carried by the participants. In the equilibrium of this model they are compensated in expectation by the occasional prize, and the prize paid to the winner is cross-subsidized by the failures of the rest. The expected share of participants who succeed is $p$, so a fraction $1-p$ of the effort is spent by teams that receive nothing. A sponsor offering a prize in place of grants has not removed the cost of failure. It has moved it from the sponsor to the entrants.
+
+\section{Benefits that are not the prize}
+
+Participants may gain from entering whether or not they win, through publicity, data, hiring or the development of capabilities. Let each entrant receive a benefit $b\ge0$ independent of the outcome. The zero-profit condition becomes $n(c-b)=Pq_n$, and the leverage ratio is
+\[
+L=\frac{nc}{P}=q_n+\frac{nb}{P}.
+\]
+The ratio exceeds $1$ when $nb>P(1-q_n)$, which can occur when entry is cheap and the incidental benefits are large. In that case the sponsor receives more effort than the prize pays for, since the difference is financed by participants' expectation of incidental gain, and the institution offering the prize gains the output at a fraction of its cost. If generative tools reduce $c$ while the benefits $b$ remain, entry rises, since the equilibrium condition $n(c-b)=Pq_n$ then holds for larger $n$.
+
+\section{Grants and prizes compared}
+
+A grant pays each of $n$ funded teams its cost $c$, so that the sponsor's outlay is $nc$ with certainty and the participants bear no uncompensated cost of failure. The expected number of results is $q_n$ in both regimes when $n$ is the same, and the expected cost per result is $nc/q_n$ under grants and $P$ under prizes. Under free entry $nc=Pq_n$, so the two coincide in expectation. The regimes differ in who bears the uncertainty. Under grants the sponsor's outlay is fixed at $nc$ and the number of results is random, so the sponsor bears the risk that the money buys nothing. Under prizes the sponsor's outlay is $P$ with probability $q_n$ and zero otherwise, and the cost per result is exactly $P$, so the sponsor's uncertainty about what a result costs is removed. The participants' aggregate net payoff, the prize received less the total cost $nc$, then has variance $P^2q_n(1-q_n)$. A prize therefore moves the uncertainty about whether effort will be rewarded from the sponsor to the participants collectively, and its efficiency depends on whether they are better placed to bear it than the sponsor is.
+
+The model assumes that participants are risk neutral, identical and independent, and that no team's effort affects another's probability of success. Where the task is such that teams share a common failure cause, \cref{prop:ceiling} applies to their joint success probability and $q_n$ is smaller than the independent formula states. Where participants are risk averse, fewer enter, and the equilibrium $n^*$ is lower than stated. Both modifications weaken the expansion of entry due to cheaper effort, though neither removes the transfer of unsuccessful cost to the participants.
