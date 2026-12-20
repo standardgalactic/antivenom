@@ -1,5 +1,9 @@
 # Antivenom
 
+[The Privatization of Failure](https://standardgalactic.github.io/antivenom/privatization-of-failure.pdf)
+
+* [Who Pays When Agents Fail](https://standardgalactic.github.io/antivenom/privatization-of-failure-oscilloscope.html)
+
 [Generative Abundance](https://standardgalactic.github.io/antivenom/generative-abundance.pdf)
 * [Profit Without the Burden of Proof](https://standardgalactic.github.io/antivenom/generative-abundance-oscilloscope.html)
 
