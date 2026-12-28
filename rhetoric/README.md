@@ -1,5 +1,13 @@
 # Rhetoric
 
+[Flourishing Under Antagonism](https://standardgalactic.github.io/antivenom/rhetoric/Flourishing-Under-Antagonism.pdf)
+
+* [Why Vulnerability at Work Is a Trap](https://standardgalactic.github.io/antivenom/rhetoric/flourishing-under-antagonism-oscilloscope.html)
+
+[Managed Visibility](https://standardgalactic.github.io/antivenom/rhetoric/Managed-Visibility.pdf)
+
+* [Why Visibility Is Not Capability](https://standardgalactic.github.io/antivenom/rhetoric/managed-visibility-oscilloscope.html)
+
 [Manufactured Leisure and the Neglect of the Living World](https://standardgalactic.github.io/antivenom/rhetoric/manufactured-leisure.pdf)
 
 * [The Price of Getting Away](https://standardgalactic.github.io/antivenom/rhetoric/manufactured-leisure-oscilloscope.html)
@@ -12,7 +20,9 @@ Definitions, Elementary Results, and an Empirical Programme for the Measurement 
 
 [Unauthorized Futures: Possibility, Demonstration, and the Limits of Retroactive Vindication](https://standardgalactic.github.io/antivenom/rhetoric/unauthorized_futures.pdf)
 
+<!--
 [Counterfactual Before Classification: Vaccine Injury and the False Partition of Beneficiaries and Victims](https://standardgalactic.github.io/antivenom/rhetoric/counterfactual-before-comparison.pdf)
+-->
 
 [Epistemic Transport and Its Failure: Fragmentation, Migration, and the Loss of Common Epistemic Authority](https://standardgalactic.github.io/antivenom/rhetoric/epistemic-transport.pdf)
 

@@ -1,5 +1,17 @@
 # Antivenom
 
+[Manufactured Interiority](https://standardgalactic.github.io/antivenom/Manufactured-Interiority.pdf)
+
+* [Why Language Models Cannot Suffer](https://standardgalactic.github.io/antivenom/manufactured-interiority-oscilloscope.html)
+
+[Flourishing Under Antagonism](https://standardgalactic.github.io/antivenom/rhetoric/Flourishing-Under-Antagonism.pdf)
+
+* [Why Vulnerability at Work Is a Trap](https://standardgalactic.github.io/antivenom/rhetoric/flourishing-under-antagonism-oscilloscope.html)
+
+[Managed Visibility](https://standardgalactic.github.io/antivenom/rhetoric/Managed-Visibility.pdf)
+
+* [Why Visibility Is Not Capability](https://standardgalactic.github.io/antivenom/rhetoric/managed-visibility-oscilloscope.html)
+
 [The Privatization of Failure](https://standardgalactic.github.io/antivenom/privatization-of-failure.pdf)
 
 * [Who Pays When Agents Fail](https://standardgalactic.github.io/antivenom/privatization-of-failure-oscilloscope.html)
