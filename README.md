@@ -1,5 +1,9 @@
 # Antivenom
 
+[Hyper-Personalization](https://standardgalactic.github.io/antivenom/hyper-personalization.pdf)
+
+* [When Everything Is Made for You](https://standardgalactic.github.io/antivenom/hyper-personalization-oscilloscope.html)
+
 [Manufactured Interiority](https://standardgalactic.github.io/antivenom/Manufactured-Interiority.pdf)
 
 * [Why Language Models Cannot Suffer](https://standardgalactic.github.io/antivenom/manufactured-interiority-oscilloscope.html)
